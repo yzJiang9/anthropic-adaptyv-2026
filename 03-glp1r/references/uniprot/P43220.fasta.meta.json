@@ -1,0 +1,18 @@
+{
+  "content_type": "text/plain;format=fasta",
+  "fetched_by": "glp1r_design.fetch_structures",
+  "final_url": "https://rest.uniprot.org/uniprotkb/P43220.fasta",
+  "http_status": 200,
+  "note": "UniProtKB REST canonical FASTA, saved untouched",
+  "response_headers": {
+    "Content-Type": "text/plain;format=fasta",
+    "Date": "Tue, 13 Oct 2026 02:59:47 GMT",
+    "X-UniProt-Release": "2026_03",
+    "X-UniProt-Release-Date": "02-September-2026"
+  },
+  "retrieved_utc": "2026-10-13T02:59:48Z",
+  "saved_untouched": true,
+  "sha256": "6387eec7aeceed5a26175a1fcc85a71c7904c806f0654aa35c4879f2fa9c5538",
+  "size_bytes": 570,
+  "source_url": "https://rest.uniprot.org/uniprotkb/P43220.fasta"
+}

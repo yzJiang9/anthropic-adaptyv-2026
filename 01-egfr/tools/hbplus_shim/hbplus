@@ -1,0 +1,56 @@
+#!/gpfs/gibbs/pi/gerstein/yj329/EGFR/tools/pottsmpnn_venv/bin/python
+"""Geometric stand-in for HBPLUS (UCL, academic licence, not available here): reads a PDB WITH hydrogens, writes <name>.hb2 in HBPLUS's fixed-width format.
+Criteria (HBPLUS defaults unless overridden by -h/-d): donor D with covalently bound H, acceptor A (any O, or N without H) in a different residue,
+|D-A| <= DA, |H-A| <= HA, angle D-H...A >= 90. '-E RES " ATM" 1' overrides (carboxyl O treated as donor) are emulated with the angle/H-A undefined (-1).
+NOT HBPLUS: no acceptor-antecedent angle test, no virtual hydrogens, no water. Used only to feed the protonation labeller of tools/ProtonPottsMPNN."""
+import sys, os, numpy as np
+a = sys.argv[1:]; HA, DA = 2.5, 3.9; E = []; pdbs = []; i = 0
+while i < len(a):
+    if a[i] == "-h": HA = float(a[i + 1]); i += 2
+    elif a[i] == "-d": DA = float(a[i + 1]); i += 2
+    elif a[i] == "-E": E.append((a[i + 1], a[i + 2].strip())); i += 4
+    else: pdbs.append(a[i]); i += 1
+pdb = pdbs[0]; at = []
+for l in open(pdb):
+    if l.startswith(("ATOM", "HETATM")):
+        el = l[76:78].strip() or l[12:16].strip().lstrip("0123456789")[:1]
+        at.append(dict(chain=l[21], resi=int(l[22:26]), ins=l[26], resn=l[17:20].strip(), name=l[12:16], nm=l[12:16].strip(), el=el.upper(), xyz=np.array([float(l[30:38]), float(l[38:46]), float(l[46:54])]), line=l))
+heavy = [x for x in at if x["el"] != "H"]; H = [x for x in at if x["el"] == "H"]
+hx = np.array([x["xyz"] for x in heavy]); donors = {}
+for h in H:
+    d = np.linalg.norm(hx - h["xyz"], axis=1); j = int(d.argmin())
+    if d[j] <= 1.25: donors.setdefault(j, []).append(h)
+hasH = set(donors)
+acc = [j for j, x in enumerate(heavy) if x["el"] == "O" or (x["el"] == "N" and j not in hasH)]
+rows = []
+key = lambda x: (x["chain"], x["resi"], x["ins"])
+for j, hs in donors.items():
+    D = heavy[j]
+    if D["el"] not in ("N", "O"): continue
+    for h in hs:
+        for k in acc:
+            A = heavy[k]
+            if key(A) == key(D): continue
+            dda = float(np.linalg.norm(A["xyz"] - D["xyz"]))
+            if dda > DA: continue
+            ha = float(np.linalg.norm(A["xyz"] - h["xyz"]))
+            if ha > HA: continue
+            v1 = D["xyz"] - h["xyz"]; v2 = A["xyz"] - h["xyz"]
+            ang = float(np.degrees(np.arccos(np.clip(v1 @ v2 / (np.linalg.norm(v1) * np.linalg.norm(v2)), -1, 1))))
+            if ang < 90.0: continue
+            rows.append((D, A, dda, ang, ha))
+for resn, atom in E:   # carboxyl-as-donor override pass
+    for D in heavy:
+        if D["resn"] == resn and D["nm"] == atom:
+            for k in acc:
+                A = heavy[k]
+                if key(A) == key(D): continue
+                dda = float(np.linalg.norm(A["xyz"] - D["xyz"]))
+                if dda <= DA: rows.append((D, A, dda, -1.0, -1.0))
+def fmt(D, A, dda, ang, ha):
+    s = f"{D['chain']}{D['resi']:>4d}{D['ins'].replace(' ', '-')}{D['resn']:>3s}{D['name']} {A['chain']}{A['resi']:>4d}{A['ins'].replace(' ', '-')}{A['resn']:>3s}{A['name']}{dda:5.2f}"
+    return s.ljust(46) + f"{ang:5.1f} {ha:5.2f}"
+out = os.path.splitext(pdb)[0] + ".hb2"
+with open(out, "w") as fh:
+    fh.write("\n".join(["HBPLUS shim (geometric stand-in)", "", "", "", "", "", "", "<DON>   <ACC>"]) + "\n")
+    for r in rows: fh.write(fmt(*r) + "\n")

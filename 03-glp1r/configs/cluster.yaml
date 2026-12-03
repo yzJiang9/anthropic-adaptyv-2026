@@ -1,0 +1,22 @@
+# configs/cluster.yaml -- diversity clustering (src/glp1r_design/cluster.py, `glp1r predict cluster`). Every value is a SCREENING CONVENTION (not an
+# evidence-backed constant); thresholds are never tuned to admit preferred candidates and are reported with the cluster counts they produce
+# (reports/clustering.md has the sensitivity table). Missing keys fall back to cluster.DEFAULTS.
+sequence:
+  min_identity: 0.7          # 'closely related' sequences (a looser 0.5 merges all helical PEP2 designs of the first smoke batches into one cluster); identity = matches / max(len) in a global alignment (match 1, mismatch 0, gap open -1, extend -0.5): coverage of the LONGER sequence is built in
+  method: auto               # auto = python leader clustering up to mmseqs_threshold_n sequences, MMseqs2 easy-cluster (set cover) above
+  mmseqs_threshold_n: 3000
+  mmseqs_cov: 0.8            # MMseqs2 -c with --cov-mode 0 (both sequences); short-peptide settings: -k 5, high sensitivity -s 7.5 (default k/s drop sequences < ~30 aa)
+  mmseqs_sensitivity: 7.5
+backbone:                    # method rmsd (default): designed-chain C-alpha RMSD after optimal superposition of the two chains on each other (topology, independent of the receptor)
+  method: rmsd               # rmsd | usalign (usalign = sequence-independent TM-score, for compact B_compact proteins: min(TM1, TM2) >= min_tm)
+  min_tm: 0.5                # [convention] same-topology TM-score cutoff (the Adaptyv novelty blog's 'moderate structural similarity' also uses TM >= 0.5)
+  max_rmsd_A: 3.0
+  min_overlap: 0.8           # an ungapped register must cover >= 80% of the longer chain
+  max_shift: 8               # registers searched: shifts of +-8 residues
+pose:                        # designed-chain C-alpha RMSD with NO superposition, both chains in the 6X18 TMD-core reference frame, index-aligned from the N-terminus
+  max_rmsd_A: 4.0
+  min_overlap: 0.8
+contact:                     # receptor-residue contact sets (UniProt positions); ECD and TMD Jaccard must BOTH reach the threshold
+  min_jaccard: 0.7
+  cutoff_A: null             # null = configs/geometry.yaml contacts.cutoff_A (4.5 A heavy atom)
+max_per_group: 2             # portfolio constraint on clu_pose_group = (backbone cluster, pose cluster); mirrors configs/campaign.yaml max_candidates_per_backbone_cluster

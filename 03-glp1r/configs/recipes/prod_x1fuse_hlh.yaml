@@ -1,0 +1,113 @@
+# x1fuse (experimenter) prod recipe, arm hlh: designed helical hairpin domain (linker L5-7 + H13-17 + L3-5 + H13-17) FUSED C-terminally to the tip.
+# Hypothesis (a computational hypothesis, not a result): a compact designed domain fused behind an accepted pocket tip can anchor on the ECD surface (whole chain passes the frozen early filter).
+# Provenance: every task's file input is a BACKBONE GENERATED IN THIS CAMPAIGN (production stage-1 tip, receptor-only conditioning), copied with its sha256; parent lineage and tip sequence are
+#   recorded in optimization_steps; receptor residues only for hotspots (regions.json); no ligand sequence or coordinates enter any input. Nothing here is experimental evidence.
+recipe_id: prod_x1fuse_hlh
+stage: prod
+role: generation
+family: B_compact_50_90
+backend: boltzgen
+n_tasks_target: 96
+designs_per_task: 32
+seeds:
+  policy: hash
+  base: 7102000
+resources:
+  job_class: gpu_standard
+  time: 02:30:00
+  mem: 24G
+  cpus: 4
+  option: lab_rtx3090
+inputs:
+  receptor_cif: data/processed/structures/6X18_active/design_crop.cif
+  regions: data/processed/structures/6X18_active/regions.json
+  residue_map: data/processed/structures/6X18_active/residue_map.tsv
+  crop_json: data/processed/structures/6X18_active/crop.json
+prepare_command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate prepare-task --task-dir .'
+command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate run-task --task-dir .
+
+  '
+expected_outputs:
+- candidates.tsv
+- lineages.tsv
+- early_filter.tsv
+- task_result.json
+scheduling:
+  max_in_flight: 8
+  active: false
+  submit_mode: array
+  array_concurrency: 8
+description: 'x1fuse PROD arm hlh: designed helical hairpin domain (linker L5-7 + H13-17 + L3-5 + H13-17) FUSED C-terminally to the tip; 96 tips of x1fuse_tipsQ, 32 samples
+  per tip; INACTIVE until the integrator advances the stage'
+hypothesis: a compact designed domain (explicit secondary-structure pattern, 40-80 aa chain) fused behind an accepted pocket tip can anchor on the ECD surface so that the whole
+  chain passes the frozen early filter, with non-single-helix topology
+measurement: early-filter acceptance per diffusion sample and per tip (paired arms, Wilson / tip bootstrap), failure reasons, topology (DSSP), diversity vs the pool inventory,
+  Boltz-2 receptor-template-only triage of >= 24 accepted sequences
+params:
+  model_id: 6X18_active
+  crop: design_crop
+  protocol: protein-anything
+  variant: staged_stage2
+  length:
+    choices:
+    - 12
+  tip:
+    k_choices:
+    - 8
+    ss_choices:
+    - unspecified
+  anchor:
+    ss_choices:
+    - unspecified
+    len:
+    - 8
+    - 12
+  hotspots:
+    anchor:
+      set: anchor_core
+      tiers:
+      - measured_function
+      - observed_contact
+      n:
+      - 4
+      - 8
+  not_binding:
+    exterior_membrane: true
+  inverse_fold_num_sequences: 2
+  diffusion_batch_size: 8
+  budget: 10
+  early_filter:
+    overrides: {}
+  on_missing_filter: stop_after_design
+  stage2:
+    parent_run: _x1fuse_views/x1fuse_tipsQ
+    parent_recipe: prod_tip_stage1_scav
+    hotspot_draw:
+      mode: tip
+      salt: x1fuse_P
+    domain:
+      mode: fuse
+      patterns:
+      - id: HLH
+        segments:
+        - ss: L
+          len:
+          - 5
+          - 7
+        - ss: H
+          len:
+          - 13
+          - 17
+        - ss: L
+          len:
+          - 3
+          - 5
+        - ss: H
+          len:
+          - 13
+          - 17
+notes: 'PRIORITY 2. x1fuse smoke on 12 tips: early filter 209/384 = 54.4% (40-68%), 55% >=3 helices / 45% two helices, 17% KA-rule flag, A+R+E >= 40% in 69% of sequences (low
+  sequence diversity), Boltz-2 triage 17/60 = 28% (11 roots). Chains 50-56 aa. Tips: one task per parent tip (slot k = k-th tip of the frozen view in lineage order); views
+  are disjoint between the four prod_x1fuse_* recipes. Resources 4 CPU / 24 GB (smoke MaxRSS 15.5 GB). Candidates are B_compact_50_90 staged_stage2 chains: independent root
+  lineage = the parent tip (gen_root_lineage_id); the BoltzGen refold of stage-2 chains is assisted (tip templated). Activation is the integrator''s decision (set scheduling.active:
+  true).'

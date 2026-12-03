@@ -1,0 +1,28 @@
+# TNF-alpha BoltzGen spec mouse_E3_center_BA_frag14_ssA_cons
+# epitope E3_center (HYPOTHESIS), groove donor=B neighbour=A third=C, crop=frag14, SS=A
+# hotspots (mouse mature numbering = label_seq_id): {"B": [143, 145], "A": [90, 91]}
+# not_binding = residues artificially exposed by the crop (rSASA gain >= 0.2, final >= 0.3): {"A": [46, 47, 48, 49, 56, 57, 58, 59, 61, 63, 64, 72, 73, 79, 82, 84, 88, 96, 97, 98, 118, 122, 124, 127, 130, 133, 135, 137], "B": [20, 22, 24, 27, 30, 31, 36, 43, 44, 59, 67, 75, 78, 112, 113, 115, 117, 118, 134, 135, 137, 139, 152]}
+entities:
+  - protein:
+      id: Z
+      sequence: 70..100
+      secondary_structure:
+        helix: 3..22,27..46
+  - file:
+      path: ../../../targets/prepared/mouse_trimer.cif
+      include:
+        - chain:
+            id: B
+            res_index: 15..36,43..46,59..67,75..78,112..118,133..152
+        - chain:
+            id: A
+            res_index: 46..50,56..64,72..98,117..137
+      binding_types:
+        - chain:
+            id: B
+            binding: 143,145
+            not_binding: 20,22,24,27,30..31,36,43..44,59,67,75,78,112..113,115,117..118,134..135,137,139,152
+        - chain:
+            id: A
+            binding: 90..91
+            not_binding: 46..49,56..59,61,63..64,72..73,79,82,84,88,96..98,118,122,124,127,130,133,135,137

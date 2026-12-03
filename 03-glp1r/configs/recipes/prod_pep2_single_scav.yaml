@@ -1,0 +1,97 @@
+# PRODUCTION (scavenge_gpu clone: preemptible RTX 3090s, requeue; tasks resume from stage_state.json) single-stage 40-50 aa peptides on A5000s of the shared `gpu` partition (same recipe, distinct seeds, different hardware: BoltzGen is reproducible per GPU model only)
+# Hypothesis (a computational hypothesis, not a result): as prod_pep2_single_lab; adds throughput without touching the lab queue
+# Measurement that will confirm or refute it: acceptance by reason / length bin with Wilson intervals per independent lineage and per task; new qualifying clusters per batch
+# Provenance: receptor coordinates of 6X18_active only (prepared crop, reference ligand chain absent); hotspot residues from regions.json; no ligand
+#   sequence or coordinates enter any input. Filter thresholds are native-relative screening conventions pending the control benchmark.
+recipe_id: prod_pep2_single_scav
+stage: prod
+role: generation
+family: A_ext_peptide_40_50
+backend: boltzgen
+n_tasks_target: 60
+designs_per_task: 192
+seeds:
+  policy: hash
+  base: 79000
+resources:
+  job_class: gpu_standard
+  time: 04:00:00
+  mem: 24G
+  cpus: 4
+  option: scav_rtx3090
+  exclude_nodes: [r103u13n01]
+inputs:
+  receptor_cif: data/processed/structures/6X18_active/design_crop.cif
+  regions: data/processed/structures/6X18_active/regions.json
+  residue_map: data/processed/structures/6X18_active/residue_map.tsv
+  crop_json: data/processed/structures/6X18_active/crop.json
+prepare_command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate prepare-task --task-dir .'
+command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate run-task --task-dir .
+
+  '
+expected_outputs:
+- candidates.tsv
+- lineages.tsv
+- early_filter.tsv
+- task_result.json
+scheduling:
+  max_in_flight: 8
+  active: true
+  submit_mode: single
+description: 'PRODUCTION single-stage 40-50 aa peptides on A5000s of the shared `gpu` partition (same recipe, distinct seeds, different hardware: BoltzGen is reproducible
+  per GPU model only)'
+hypothesis: as prod_pep2_single_lab; adds throughput without touching the lab queue
+measurement: acceptance by reason / length bin with Wilson intervals per independent lineage and per task; new qualifying clusters per batch
+params:
+  model_id: 6X18_active
+  crop: design_crop
+  protocol: protein-anything
+  variant: single_stage
+  length:
+    min: 40
+    max: 50
+  tip:
+    k_choices:
+    - 3
+    - 5
+    - 8
+    ss_choices:
+    - unspecified
+    - loop
+    - helix
+  anchor:
+    ss_choices:
+    - unspecified
+    - helix
+    len:
+    - 8
+    - 12
+  hotspots:
+    activation:
+      set: activation_core
+      tiers:
+      - measured_function
+      - observed_contact
+      n:
+      - 6
+      - 12
+    anchor:
+      set: anchor_core
+      tiers:
+      - measured_function
+      - observed_contact
+      n:
+      - 4
+      - 8
+    literature_text:
+      sets:
+      - deganutti_E364
+      p: 0.5
+  not_binding:
+    exterior_membrane: true
+  inverse_fold_num_sequences: 2
+  diffusion_batch_size: 8
+  budget: 10
+  early_filter:
+    overrides: {}
+  on_missing_filter: stop_after_design

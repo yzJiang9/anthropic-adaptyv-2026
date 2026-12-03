@@ -1,0 +1,211 @@
+# Novelty / provenance / eligibility screen (glp1r novelty ...). Read docs: reports/novelty_policy.md.
+#
+# Every value is labelled:
+#   [evidence]   taken from a verified source (tool documentation, a database's own provenance record, the live challenge page)
+#   [convention] a SCREENING CONVENTION: not a fact, not a challenge rule. Calibrated on fixtures and on real de novo designs
+#                (Proteinbase) and published with sensitivity ranges (reports/novelty_policy.md, section Calibration). They are
+#                never retrofitted to admit preferred candidates and are never described as universal.
+# `sensitivity:` lists named alternative parameter sets; `glp1r novelty run` re-evaluates the decision logic under each of them
+# on the SAME search evidence and writes novelty_sensitivity.tsv (no search is repeated).
+version: 2
+
+# FAQ 8 is the authority. Numerical settings below are SEARCH/REVIEW heuristics,
+# not official acceptance cutoffs. See reports/novelty_policy.md for scope.
+competition_policy:
+  id: glp1r_faq8_2026_10_13
+  source: https://proteinbase.com/competitions/anthropic-adaptyv-2026/challenges/glp1r
+  official_numeric_novelty_cutoffs: null
+  require_from_scratch: true
+  require_adequate_sequence_and_structural_diversity: true
+  require_blog_level_4: false
+  informational_codes:
+    - ORIG_KNOWN_LIGAND_TEXT_IN_RECORD
+    - STRUCT_COMMON_HELIX
+    - STRUCT_MODERATE_SIMILARITY
+    - STRUCT_HIGH_SIMILARITY
+    - STRUCT_SIMILAR_TO_GLP1R_COMPLEX
+    - STRUCT_SIMILAR_TO_CLASS_B_LIGAND
+    - STRUCT_KNOWN_AGONIST_SIMILAR
+  # Heuristic resemblance is evidence for review, not proven derivation.
+  review_only_codes:
+    - ORIG_PARENT_CYCLE
+    - ORIG_KNOWN_LIGAND_NAMED_IN_INPUT
+    - SEQ_GRAFT_WINDOW
+    - SEQ_DERIVATIVE_ALIGNMENT
+    - STRUCT_NEAR_COPY_OF_KNOWN_STRUCTURE
+  review_only_prefixes: [SEQ_NEAR_IDENTICAL_, SEQ_EMBEDS_KNOWN_SEGMENT_]
+
+paths:
+  novelty_db: /gpfs/gibbs/pi/gerstein/yj329/EGFR/db/novelty          # [evidence] built 2026-10-01/02, see PROVENANCE.txt there
+  egfr_db: /gpfs/gibbs/pi/gerstein/yj329/EGFR/db                      # uniref90.dmnd / pdbseqres.dmnd live here
+  provenance_file: /gpfs/gibbs/pi/gerstein/yj329/EGFR/db/novelty/PROVENANCE.txt
+
+tools:                                                                 # [evidence] versions are recorded at run time
+  mmseqs: /gpfs/gibbs/pi/gerstein/yj329/EGFR/tools/mmseqs_static/bin/mmseqs        # commit 564f40d8857f4eca4e1dfe100c67c155b1933e70
+  foldseek: /gpfs/gibbs/pi/gerstein/yj329/EGFR/tools/foldseek_dist/bin/foldseek    # commit 463739e0014a1549a527de589102cde98f802f37
+  usalign: /gpfs/gibbs/pi/gerstein/yj329/EGFR/tools/USalign                        # version 20260527
+  diamond: /vast/palmer/apps/avx2/software/DIAMOND/2.1.24-GCC-13.3.0/bin/diamond   # module DIAMOND/2.1.24-GCC-13.3.0
+
+# ------------------------------------------------------------------------------------------------ searched resources
+# `required: true` => the search must complete, otherwise seq_search_status = incomplete (never a pass).
+# `blog_db: true`  => the database is in the list the Adaptyv novelty blog names for sequence novelty (SwissProt, PDB, patents,
+#                     therapeutic antibody DB, PLAbDab); only these feed the primary approximate Adaptyv-scale annotation.
+databases:
+  sequence:
+    - {label: known_ligands_local, kind: internal_known, category: known_ligand, required: true,
+       note: "exhaustive exact/window/Smith-Waterman comparison against data/processed/novelty/known_glp1r_ligands.json (all Aib->A/G variants)"}
+    - {label: known_ligands_mmseqs, kind: mmseqs, path: data/processed/novelty/mmdb/known_ligands, category: known_ligand, required: true,
+       note: "same expanded known-ligand FASTA searched with MMseqs2 as an independent cross-check"}
+    - {label: proteinbase_union, kind: mmseqs, path: data/processed/novelty/mmdb/proteinbase_union, category: proteinbase, required: true,
+       note: "union (by sequence) of the official 2026-10-12 Proteinbase export and the 2026-10-01 snapshot of unrecorded acquisition (see proteinbase_union.meta.json)"}
+    - {label: swissprot, kind: mmseqs, path: "${novelty_db}/mmdb/swissprot", category: natural, blog_db: true, required: true,
+       note: "UniProt Swiss-Prot downloaded 2026-10-01 (487,277 unique sequences); no TrEMBL"}
+    - {label: pdb_seqres, kind: mmseqs, path: "${novelty_db}/mmdb/pdb", category: natural, blog_db: true, required: true,
+       note: "RCSB pdb_seqres.txt.gz last-modified 2026-09-26, protein chains only, exact duplicates collapsed (185,253 sequences)"}
+    - {label: plabdab, kind: mmseqs, path: "${novelty_db}/mmdb/plabdab", category: antibody, blog_db: true, required: true,
+       note: "PLAbDab paired + unpaired antibody chains (372,631 unique)"}
+    - {label: thpdb, kind: mmseqs, path: "${novelty_db}/mmdb/thpdb", category: therapeutic, blog_db: true, required: true,
+       note: "THPdb v1 (199 unique chains; THPdb2 has no download)"}
+    - {label: patents, kind: mmseqs, path: "${novelty_db}/mmdb/patents", category: patent, blog_db: true, required: true,
+       note: "EBI patent protein FASTA uspto 2026-08-25 / epo 2026-09-29 / jpo 2026-09-15 / kipo 2026-08-25 (9.93 M unique)"}
+    - {label: uniref90, kind: diamond, path: "${egfr_db}/uniref90.dmnd", category: natural, blog_db: false, required: true,
+       note: "UniRef90 from the AlphaFold-2.3 data directory (fasta dated 2023-02-22, UniRef release unverified): STALE; 153,742,194 sequences"}
+  structure:
+    - {label: pdb100, path: "${novelty_db}/fs_pdb/pdb", required: true,
+       positive_control: {query: data/processed/novelty/known_agonist_structures/6X18_E5_E.pdb, target_regex: '^6x18', min_qtm: 0.9, min_fident: 0.95},   # [evidence] the GLP-1 chain of 6X18 must recover its own PDB entry (qTM 1.00, identity 1.00 in calibration), else the search is insensitive => incomplete
+       note: "Foldseek PDB100, PDB_DATE 250101: STALE (no entries after 2025-01-01); 324,204 chains"}
+    - {label: afdb_swissprot, path: "${novelty_db}/fs_afsp/afsp", required: true,
+       positive_control: {query: data/processed/novelty/known_agonist_structures/6X18_E5_E.pdb, target_regex: '^af-p01275-f1', min_qtm: 0.5, min_fident: 0.95},   # [evidence] calibration: the GLP-1 chain recovers its preproglucagon model AF-P01275-F1 (qTM 0.73, identity 1.00, E 1.1) among 590,183 rows
+       note: "Foldseek AlphaFold/Swiss-Prot v6 2025_03 (590,183 entries); NOT AFDB50 (which Adaptyv's stored annotations use)"}
+  known_agonist_structures:
+    dir: data/processed/novelty/known_agonist_structures
+    min_modelled_residues: 10          # [convention] shorter peptide fragments are not used as structural references
+
+# ------------------------------------------------------------------------------------------------ search parameters
+mmseqs:
+  sensitivity: 7.5          # [convention] highest standard sensitivity; short peptides need it
+  evalue: 10000             # [convention] deliberately relaxed: peptide hits have E ~ 1 (calibration); hits are filtered afterwards by identity/coverage/window statistics
+  max_seqs: 1000
+  extra_args: []
+diamond:
+  mode: ultra-sensitive     # [convention] short-peptide sensitivity (calibration in reports/novelty_policy.md)
+  evalue: 1000
+  max_target_seqs: 100
+  block_size: 2.0
+  index_chunks: 4
+  extra_args: ["--comp-based-stats", "0", "--masking", "0"]   # [convention] short helical peptides are compositionally biased; do not suppress their hits
+foldseek:
+  # [evidence: calibration 2026-10-13, reports/novelty_policy.md] stock settings are blind to peptides: TM-align (alignment_type 1) with -e 10 and
+  # prefilter OR exhaustive returned 0 hits for a GLP-1 chain against PDB100, which contains GLP-1-bound structures (6X18, 7KI0, ...). Exhaustive
+  # TM-align with -e 1e6 works but costs ~190 s per query. alignment_type 2 (3Di+AA, the Foldseek default alignment) with exhaustive search and
+  # the E-value filter disabled recovers GLP-1 self hits (qTM 1.00 vs 6X18, 0.98 vs 7KI0) in ~10 s per query. Foldseek returns every target
+  # (324,204 rows per query for PDB100) regardless of --max-seqs, so rows are filtered in a streaming pass (keep: below).
+  alignment_type: 2
+  exhaustive: true
+  exact_tmscore: false      # [evidence] exact TM-score is ~6x slower and changes values by <=0.04 on the calibration queries (qTM 0.94 exact TM-align vs 0.98 approximate for semaglutide)
+  evalue: 1000000           # [evidence] disables the E-value filter; peptide E-values are uninformative (best true hit 0.05, best random helix hit 284)
+  max_seqs: 2000
+  batch_size: 8             # queries per Foldseek call (bounds the transient m8 size to ~300 MB)
+  keep: {by_qtm: 100, by_ttm: 50, by_evalue: 50, fident_min: 0.9, fident_min_alnlen: 15}   # [convention] rows retained per query (union); total row counts are recorded as evidence of an exhaustive search
+threads: {mmseqs: 8, diamond: 16, foldseek: 8}
+
+# ------------------------------------------------------------------------------------------------ provenance policy
+provenance:
+  id_aliases: [cand_id, id_cand_id, name, id, candidate_id]
+  sequence_aliases: [sequence, seq, seq_sequence, sequence_aa]
+  # [convention] fields that must be non-empty to call the ancestry "documented" (aliases accepted with/without the gen_ prefix)
+  required_nonempty: [lineage_id, gen_backend, gen_model_id]
+  required_present: [gen_seed]            # may be 0
+  # documented ligand-free generation input: an explicit false in one of these (or an explicit true in the second list)
+  known_ligand_input_false_fields: [gen_known_ligand_input, gen_known_binder_input, gen_input_has_ligand]
+  ligand_free_true_fields: [gen_input_ligand_free, gen_receptor_only_input]
+  require_explicit_ligand_free_flag: true  # [convention] absence of the flag => review_required (ORIG_LIGAND_FREE_INPUT_NOT_DOCUMENTED)
+  # Names in input fields need context review; explicit known-ligand inputs/parents remain hard failures.
+  # Receptor PDB IDs are excluded: 6X18 chain R is the official target reference.
+  ligand_input_fields: [gen_template, gen_template_ligand, gen_seed_sequence, gen_input_ligand, gen_init_structure,
+                        gen_partial_diffusion_from, optimization_steps, parent_cand_id]
+  review_text_fields: [gen_recipe, gen_notes, gen_settings, gen_hotspots]   # informational: literature and receptor references are allowed
+  known_ligand_name_patterns:               # [convention] case-insensitive; 'glp1r' (the receptor) must not match 'glp-1' peptide patterns
+    - '\bglp-?1(?!r)\b'
+    - 'glucagon-like peptide'
+    - 'exendin|exenatide|\bex-?4\b|\bex4\b'
+    - 'semaglutide|liraglutide|lixisenatide|dulaglutide|albiglutide|taspoglutide|efpeglenatide|tirzepatide|retatrutide|survodutide|mazdutide|cotadutide'
+    - 'oxyntomodulin|\bglucagon\b|\bgip\b'
+  truthy: ["1", "true", "yes", "y", "t", "True", "TRUE"]
+  falsy: ["0", "false", "no", "n", "f", "False", "FALSE"]   # explicit 'false' only: "none"/"null"/"nan"/"" mean MISSING, never a documented ligand-free input (review fix 2026-10-13)
+  max_candidates_local_prepare: 20000       # larger tables must be prepared inside a Slurm job
+
+# ------------------------------------------------------------------------------------------------ sequence decision
+sequence_decision:
+  windows: [8, 10, 12, 15]                  # [convention] window lengths requested by the task (8-15)
+  evalue_significant: 1.0e-3                # [convention] 'significant hit' for homolog / Adaptyv-scale identity
+  background_p0: 0.0596                     # [evidence] sum_a f_a^2 of the Swiss-Prot composition (measured from swissprot.fasta, 2026-10-01)
+  known_ligand:
+    # Historical detector tier `hard`: exact copies reject, while window/alignment
+    # heuristics are REVIEW under competition_policy in every sensitivity scenario.
+    hard:
+      identical: true
+      candidate_is_fragment_of_known: true    # candidate is a contiguous piece of a known ligand
+      known_embedded_min_len: 15              # candidate contains a complete known ligand (>= this length) as a substring (padding/dilution)
+      alignment_tcov_min: 0.70                # local alignment spans >= 70 % of the known ligand ...
+      alignment_pident_min: 80.0              # ... with >= 80 % identity in the aligned region
+      query_identity_min: 0.60                # nident / candidate length vs a single known ligand
+      max_gap_fraction: 0.15                  # [convention] alignments with more gap columns than this are ignored (scattered chance identities)
+      alignment_evalue_max: 1.0e-3            # [convention, calibrated 2026-10-13] an identity/coverage rule counts only if the approximate Karlin-Altschul E-value of the alignment is also <=
+                                              # this; without it 1/108 random natural-composition peptides (10-29 aa) hard-failed by chance (60 % identity over a short best-local alignment)
+      window_identical_min: {10: 10, 12: 10, 15: 12}   # k identical residues in a w-window (ungapped); w=8 is review-only
+    # --- review
+    review:
+      window_identical_min: {8: 8, 10: 8, 12: 9, 15: 10}
+      alignment_pident_min: 40.0
+      alignment_min_alnlen: 20
+      query_identity_min: 0.35
+      alignment_evalue_max: 0.01              # [convention, calibrated 2026-10-13] best-alignment E-values of real Proteinbase designs vs the known set have median ~0.6-3 (chance level);
+                                              # point-mutated GLP-1/exendin-4/D13 derivatives stay <= 0.03 up to ~50 % substituted positions. Without this, 49 % of Proteinbase designs were 'review'.
+    relatives_review_only: true               # class-B natural relatives (VIP, PTH, ...) never cause a hard fail by themselves
+  external:
+    near_identical: {ident_query_min: 0.90, qcov_min: 0.90, min_alnlen: 15, whole_target_tcov_min: 0.70}   # [convention] copy of a known GLP1R ligand, or of >=70 % of a known natural/patent/antibody protein => hard; of a shorter SEGMENT of a larger protein => review; Proteinbase => review
+    embedded: {tcov_min: 0.95, pident_min: 95.0, min_target_len: 15}              # candidate embeds a known sequence => known_ligand hard, others review
+    homolog: {pident_min: 30.0, min_alnlen: 20, qcov_min: 0.5, evalue_max: 1.0e-3}   # Adaptyv blog: ~30 % identity ~ same fold
+    short_local: {window: 12, identical_min: 11, evalue_max: 100.0, ignore_low_complexity: true}  # ambiguous short exact-ish match => review
+    proteinbase_review: {ident_query_min: 0.70, qcov_min: 0.70}                   # close relative of a previously characterised design => review
+  adaptyv_scale:                            # approximate re-implementation of the blog's 1-4 scale (labelled approximate everywhere)
+    seq_identity_basis: pident_aligned       # alt: ident_query
+    evalue_max: 1.0e-3
+    high_seq: 0.70
+    moderate_seq: 0.30
+
+# ------------------------------------------------------------------------------------------------ structure decision
+structure_decision:
+  min_chain_length: 10                      # [convention] shorter chains: struct_search_status = incomplete (unsupported length); calibrated below
+  coverage_basis: core                      # [convention] core = residues spanned by helix/strand assignment (approximates TED-trimmed domains); alt: whole_chain
+  moderate: {tm_min: 0.5, coverage_min: 0.7}   # [evidence: Adaptyv blog] moderate = >70 % coverage at TM-score >= 0.5
+  high: {tm_min: 0.8, coverage_min: 0.7}       # [evidence: Adaptyv blog] high = >=70 % coverage at TM-score >= 0.8
+  tm_normalisation: query                   # query = Foldseek qtmscore; alt 'mutual' = min(qtm, ttm): both always reported
+  near_copy: {fident_min: 0.90, tm_min: 0.80, coverage_min: 0.80, min_alnlen: 15}   # review: joint sequence/structure resemblance
+  known_agonist_similar: {tm_min: 0.5, coverage_min: 0.7}                            # informational structural resemblance
+  common_helix: {helix_fraction_min: 0.80, max_helices: 2}                           # informational common secondary structure
+  domain_segmentation_min_chain: 150        # [convention] shorter chains are treated as one domain (Adaptyv uses a TED-style consensus)
+
+# ------------------------------------------------------------------------------------------------ sensitivity scenarios
+sensitivity:
+  - {name: stricter_windows,  sequence_decision: {known_ligand: {hard: {window_identical_min: {10: 9, 12: 9, 15: 11}}, review: {window_identical_min: {8: 7, 10: 7, 12: 8, 15: 9}}}}}
+  - {name: looser_windows,    sequence_decision: {known_ligand: {hard: {window_identical_min: {10: 10, 12: 11, 15: 13}}, review: {window_identical_min: {8: 8, 10: 9, 12: 10, 15: 11}}}}}
+  - {name: aln_evalue_loose,  sequence_decision: {known_ligand: {hard: {alignment_evalue_max: 0.01}, review: {alignment_evalue_max: 0.1}}}}
+  - {name: aln_evalue_strict, sequence_decision: {known_ligand: {hard: {alignment_evalue_max: 1.0e-5}, review: {alignment_evalue_max: 1.0e-3}}}}
+  - {name: evalue_1e-5,       sequence_decision: {evalue_significant: 1.0e-5, adaptyv_scale: {evalue_max: 1.0e-5}}}
+  - {name: evalue_1e-1,       sequence_decision: {evalue_significant: 0.1, adaptyv_scale: {evalue_max: 0.1}}}
+  - {name: struct_whole_chain, structure_decision: {coverage_basis: whole_chain}}
+  - {name: struct_mutual_tm,   structure_decision: {tm_normalisation: mutual}}
+  - {name: struct_cov_0.5,     structure_decision: {moderate: {coverage_min: 0.5}, high: {coverage_min: 0.5}}}
+  - {name: helix_not_review,   structure_decision: {common_helix: {helix_fraction_min: 1.1}}}
+  - {name: moderate_struct_not_review, structure_decision: {moderate: {tm_min: 1.1}}}     # moderate-only structural similarity (the blog's level-3 axis) would not trigger review; high similarity still does
+  - {name: proteinbase_family_not_review, sequence_decision: {external: {proteinbase_review: {ident_query_min: 1.1}, near_identical: {ident_query_min: 1.1}}}}   # diagnostic only: ignores similarity to other Proteinbase designs
+
+# ------------------------------------------------------------------------------------------------ eligibility text
+review:
+  performed_by_template: "glp1r_design.novelty {version} rule-based screen (config sha256 {config_sha}; code {code_fp}) on {utc}"
+  standing_uncertainties:
+    - "local Foldseek/US-align results approximate, not reproduce, Adaptyv's domain-based annotation (TED-style segmentation, AFDB50/PDB100/CATH50)"
+    - "database versions are stale or incomplete (see run_config.json databases[].note); an absent hit is not proof of absence"
+    - "this is an internal computational screen, not organiser approval; experimental activity is unmeasured"

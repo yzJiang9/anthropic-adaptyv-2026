@@ -1,0 +1,19 @@
+{
+  "content_type": "chemical/x-cif",
+  "fetched_by": "glp1r_design.fetch_structures",
+  "final_url": "https://files.rcsb.org/download/7DUR.cif",
+  "http_status": 200,
+  "note": "RCSB mmCIF for 7DUR, saved untouched (never edited)",
+  "response_headers": {
+    "Content-Length": "228887",
+    "Content-Type": "chemical/x-cif",
+    "Date": "Tue, 13 Oct 2026 03:01:06 GMT",
+    "ETag": "\"934270e4ed078f5d2a8cd4d67bbc45fa-enc\"",
+    "Last-Modified": "Sun, 21 Sep 2025 23:54:25 GMT"
+  },
+  "retrieved_utc": "2026-10-13T03:01:06Z",
+  "saved_untouched": true,
+  "sha256": "ef87583f0ec4dc8476b2462ad0e61e0d40b4835f3884eae542b416e551dfcc82",
+  "size_bytes": 996499,
+  "source_url": "https://files.rcsb.org/download/7DUR.cif"
+}

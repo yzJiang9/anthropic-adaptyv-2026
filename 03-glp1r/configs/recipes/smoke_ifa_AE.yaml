@@ -1,0 +1,103 @@
+# COMPOSITION-ARM SMOKE (reports/composition_arms.md, preregistered 2026-10-16 before any result): arm AE of 6; clone of prod_pep2_single_lab (40-50 aa single-stage BoltzGen, 192 backbones
+#   per task) that differs ONLY in the BoltzGen inverse-folding option inverse_fold_avoid = 'AE' (residues the sequence-design step may not place), the seed base and the task count.
+# Hypothesis (a computational hypothesis, not a result): disallowing A and E at the inverse-folding step shifts the amino-acid composition of the designed sequences and so changes the
+#   pairwise sequence identity among designs, without changing the backbone generator, the frozen early filter or the downstream promotion rule.
+# Measurement that will confirm or refute it: composition, within-arm and arm-vs-baseline union pairwise identity (scripts/pair_identity_reference.py), early-filter acceptance, Boltz-2 triage pass
+#   fraction on a sample, developability descriptors; decision rules are fixed in reports/composition_arms.md.
+# Provenance: receptor coordinates of 6X18_active only (prepared crop, reference ligand chain absent); hotspot residues from regions.json; no ligand sequence or coordinates enter any input; the
+#   chains are generated from scratch (avoiding residues is a design-step option, not a modification of any known binder). Nothing here is experimental evidence.
+recipe_id: smoke_ifa_AE
+stage: smoke
+role: generation
+family: A_ext_peptide_40_50
+backend: boltzgen
+n_tasks_target: 6
+designs_per_task: 192
+seeds:
+  policy: hash
+  base: 7416002
+resources:
+  job_class: gpu_standard
+  time: 04:00:00
+  mem: 24G
+  cpus: 4
+  option: lab_rtx3090
+inputs:
+  receptor_cif: data/processed/structures/6X18_active/design_crop.cif
+  regions: data/processed/structures/6X18_active/regions.json
+  residue_map: data/processed/structures/6X18_active/residue_map.tsv
+  crop_json: data/processed/structures/6X18_active/crop.json
+prepare_command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate prepare-task --task-dir .'
+command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate run-task --task-dir .
+
+  '
+expected_outputs:
+- candidates.tsv
+- lineages.tsv
+- early_filter.tsv
+- task_result.json
+scheduling:
+  max_in_flight: 6
+  active: true
+  submit_mode: array
+  array_concurrency: 6
+description: 'COMPOSITION-ARM SMOKE AE: single-stage 40-50 aa peptides, inverse_fold_avoid = AE; 6 tasks x 192 backbones on the lab RTX 3090s (about 1 GPU-h per task)'
+hypothesis: disallowing A, E at the inverse-folding step lowers the median pairwise union identity among designs and/or makes the arm compositionally complementary to the baseline
+measurement: composition and union pairwise identity (within arm and versus the prod_pep2_single_* baseline), early-filter acceptance (Wilson, per task), Boltz-2 triage pass fraction on a sample,
+  developability descriptors; rules in reports/composition_arms.md
+notes: 'Own seeds (hash policy, base 7416002); backbones of different arms are therefore independent draws. BoltzGen 0.3.2 inverse folding samples at a fixed temperature (0.1); the restriction is a
+  hard exclusion of the listed residues at every designed position. protocol protein-anything has no default restriction, so the control arm equals the production recipe (no flag is passed).'
+params:
+  model_id: 6X18_active
+  crop: design_crop
+  protocol: protein-anything
+  variant: single_stage
+  length:
+    min: 40
+    max: 50
+  tip:
+    k_choices:
+    - 3
+    - 5
+    - 8
+    ss_choices:
+    - unspecified
+    - loop
+    - helix
+  anchor:
+    ss_choices:
+    - unspecified
+    - helix
+    len:
+    - 8
+    - 12
+  hotspots:
+    activation:
+      set: activation_core
+      tiers:
+      - measured_function
+      - observed_contact
+      n:
+      - 6
+      - 12
+    anchor:
+      set: anchor_core
+      tiers:
+      - measured_function
+      - observed_contact
+      n:
+      - 4
+      - 8
+    literature_text:
+      sets:
+      - deganutti_E364
+      p: 0.5
+  not_binding:
+    exterior_membrane: true
+  inverse_fold_num_sequences: 2
+  diffusion_batch_size: 8
+  budget: 10
+  early_filter:
+    overrides: {}
+  on_missing_filter: stop_after_design
+  inverse_fold_avoid: 'AE'

@@ -1,0 +1,103 @@
+# x4topo (experimenter) PRODUCTION PROPOSAL, arm ctlL. INACTIVE (scheduling.active: false): the integrator decides activation (the controller reads recipes every tick).
+# Stage-2 extension of campaign-generated, containment >= 0.95 stage-1 tips that NO other frozen view / stage-2 task / recipe claims (x3scale rule, tier-1 clusters first);
+# one task = one tip x designs_per_task samples; the tips are the independent units. Provenance: parent lineage and tip sequence are recorded in optimization_steps; receptor residues only
+# for hotspots (regions.json); no ligand sequence or coordinates enter any input. Nothing here is experimental evidence; acceptance = the frozen early filter (a screening convention).
+recipe_id: prod_x4topo_s2_ctlL
+stage: prod
+role: generation
+family: B_compact_50_90
+backend: boltzgen
+n_tasks_target: 20
+designs_per_task: 16
+seeds:
+  policy: hash
+  base: 7441600
+resources:
+  job_class: gpu_standard
+  time: 03:00:00
+  mem: 24G
+  cpus: 4
+  option: scav_a5000
+  exclude_nodes:
+  - r103u13n01
+  - r106u37n01
+inputs:
+  receptor_cif: data/processed/structures/6X18_active/design_crop.cif
+  regions: data/processed/structures/6X18_active/regions.json
+  residue_map: data/processed/structures/6X18_active/residue_map.tsv
+  crop_json: data/processed/structures/6X18_active/crop.json
+prepare_command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate prepare-task --task-dir .'
+command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate run-task --task-dir .
+
+  '
+expected_outputs:
+- candidates.tsv
+- lineages.tsv
+- early_filter.tsv
+- task_result.json
+scheduling:
+  max_in_flight: 3
+  active: true
+  submit_mode: array
+  array_concurrency: 3
+description: 'x4topo PRODUCTION stage 2, arm ctlL: LONG CONTROL: plain design_insertions extension, secondary structure unspecified, 56-76 aa (chain 66-90 aa); 40 tips of view
+  x4t_w2_ctlL, 24 samples per tip'
+hypothesis: loop-rich and longer chains (not a single continuous helix) behind or around a campaign-generated pocket tip can still anchor on the ECD surface and pass the frozen
+  early filter, and they are less similar to generic helices / known-agonist chains by the offline structural descriptors than the single-helix pool
+measurement: early-filter acceptance per diffusion sample (Wilson, optimistic) and per tip/task (bootstrap), paired differences vs smoke_x1fuse_ctl on the same tips, failure
+  reasons, topology (DSSP segment pattern, helix fraction), conditioning adherence, TM-score/coverage to GLP-1/exendin-4 chains (US-align), offline STRUCT_* rules, Boltz-2
+  receptor-template-only triage of >= 24 accepted sequences per arm, glp1r novelty (--skip-db uniref90) on a small sample
+params:
+  model_id: 6X18_active
+  crop: design_crop
+  protocol: protein-anything
+  variant: staged_stage2
+  length:
+    choices:
+    - 12
+  tip:
+    k_choices:
+    - 8
+    ss_choices:
+    - unspecified
+  anchor:
+    ss_choices:
+    - unspecified
+    len:
+    - 8
+    - 12
+  hotspots:
+    anchor:
+      set: anchor_core
+      tiers:
+      - measured_function
+      - observed_contact
+      n:
+      - 4
+      - 8
+  not_binding:
+    exterior_membrane: true
+  inverse_fold_num_sequences: 2
+  diffusion_batch_size: 8
+  budget: 10
+  early_filter:
+    overrides: {}
+  on_missing_filter: stop_after_design
+  stage2:
+    parent_run: _x4topo_views/x4t_w2_ctlL
+    extension_len:
+      choices:
+      - 56
+      - 60
+      - 64
+      - 68
+      - 72
+      - 76
+    extension_ss_choices:
+    - unspecified
+x_x4topo:
+  group: S2
+  arm: ctlL
+  view: x4t_w2_ctlL
+  smoke_recipe: smoke_x4topo_ctlL
+  status: 'PROPOSAL: inactive; activation is the integrator''s decision'

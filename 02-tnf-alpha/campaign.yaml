@@ -1,0 +1,103 @@
+# TNF-alpha campaign record (Anthropic x Adaptyv 2026, Challenge 02)
+# Unknown values are null on purpose. Update in place; keep history in reports/STATUS.md.
+campaign:
+  name: tnf_alpha_conditional_binder
+  created_utc: "2026-10-06T02:20:00Z"          # 2026-10-05 22:20 America/New_York
+  project_root: /gpfs/gibbs/pi/gerstein/yj329/TNF-alpha
+  language: {reports: en, methods: en}
+
+track: 2
+max_designs_planned: 20
+min_novelty_level_required: 3        # Submission form minimum. Local estimates are preliminary.
+submit_automatically: false         # never auto-upload / submit
+
+# NOTE (2026-11-03): the official close for this challenge is 2026-10-18 23:59 AoE (challenge page; confirmed by the owner).
+# The block below is a snapshot recorded on 2026-10-06 and still shows the earlier 2026-10-11 date; it is kept as a historical record and is not read by any script in this repo.
+deadline:
+  official_text: "Submissions are open until Sunday, October 11, 23:59 AoE."   # page fetched 2026-10-06T02:14Z
+  aoe_local: "2026-10-11T23:59:00-12:00"
+  utc: "2026-10-12T11:59:00Z"
+  america_new_york: "2026-10-12T07:59:00-04:00"
+  asia_shanghai: "2026-10-12T19:59:00+08:00"
+  status_at_last_check: "open (page says 'Submissions open')"
+  last_checked_utc: "2026-10-06T02:14:40Z"
+
+targets:
+  human:
+    uniprot: P01375-1
+    uniprot_range: [77, 233]
+    length: 157
+    assay_construct: "Acro TNA-H4211, tag-free (per challenge page)"
+    structure_reference: "1TNF chains A-C"
+  mouse:
+    uniprot: P06804
+    uniprot_range: [80, 235]
+    length: 156
+    assay_construct: "Acro TNA-M52H3, C-terminal polyhistidine tag in assay construct (design sequence excludes tag)"
+    structure_reference: "2TNF"
+  states:
+    H7: {species: human, pH: 7.4, goal: bind}
+    M7: {species: mouse, pH: 7.4, goal: bind}
+    H6: {species: human, pH: 6.0, goal: no_detectable_binding}
+    M6: {species: mouse, pH: 6.0, goal: diagnostic_only}   # NOT an official objective
+  ranking_order_official: [ph_selectivity, mouse_cross_reactivity, human_affinity]   # no published formula
+
+molecule:
+  class: protein
+  main_length_range: [70, 100]
+  exploratory_length_range: [101, 130]   # separate category if used
+
+compute:
+  scheduler: slurm
+  cluster: mccleary
+  interactive_session_job: {id: 12010899, cpus: 2, mem_gb: 16, time_limit: "06:00:00", partition: devel, account: gerstein}
+  gpu_pilot:                            # phase 1 (finished): probe1 + pilot1 + val1 = 1.094 GPU-h
+    authorized_by: "Pilot allocation approved on 2026-10-05"
+    account: gerstein
+    partition: pi_gerstein_gpu
+    max_gpus: 1
+    max_gpu_hours_total: 2.0
+    gpu_hours_used: 1.0936
+  gpu_campaign:                         # phase 2 (from 2026-10-06 ~19:20Z)
+    authorized_by: "Campaign allocation approved on 2026-10-06"
+    account: gerstein
+    partition: pi_gerstein_gpu          # lab-owned; 4x A100-80G (r813u29n03) + 12x RTX3090 (r109u24n01, r109u32n01); other lab members also use it
+    max_gpu_hours_total: null           # no campaign quota; every job is still logged in tables/compute_usage.csv
+    max_concurrent_gpus_self_imposed: 12   # leave >=4 GPUs for colleagues; raise only if the queue is empty
+    qos_note: "partition QOS mcc_pi: MaxWall 7 days, no per-user GPU cap seen; priority_gpu/prio_gerstein (billing) NOT used; no paid cloud; compute nodes have no internet"
+    gpu_type_preference: [a100, rtx3090]
+  large_scale_budget: unlimited_gpu_per_user_2026-10-06
+  compute_usage_ledger: tables/compute_usage.csv
+
+phases:
+  phase1_pilot:      {status: finished, window_utc: ["2026-10-05T22:20:00Z", "2026-10-06T19:20:00Z"], gpu_hours: 1.0936, jobs: [probe1 12012588, pilot1 12012966, val1 12014680], purpose: "tool/convention validation and first 10-design check; report reports/pilot_report.md"}
+  phase2_campaign:   {status: running, started_utc: "2026-10-06T19:20:00Z", note: "formal design campaign under the Track 2 campaign allocation; independent external review 2026-10-08 (reports/independent_review_20261008/) -> response reports/review_response_20261008.md", gpu_hours_ledger: tables/compute_usage.csv}
+
+models:           # verified versions (environment/tool_versions.tsv)
+  generator_primary: "BoltzGen 0.3.2 (protein-anything; boltzgen1_diverse/adherence design checkpoints, boltzgen1_ifold, Boltz-2 refold)"
+  generator_secondary: "BindCraft2 1.0.1 (AF2-multimer hallucination + ProteinMPNN), low yield; ProteinMPNN redesign (ColabDesign 1.1.3, soluble v_48_020) as sequence-resampling tool"
+  inverse_folding: "BoltzGen built-in boltzgen1_ifold (--inverse_fold_avoid C); ProteinMPNN soluble v_48_020 via ColabDesign for redesign"
+  structure_predictor_primary: "Boltz-2 2.2.1 (single sequence, forced template, 3 recycles, 200 sampling steps)"
+  structure_predictor_independent: "AF2-multimer v3 (BindCraft2 1.0.1 AF2 module; fused_template protocol; chains_template held out)"
+  ph_tools: "PROPKA 3.5.1, pdb2pqr 3.7.1, APBS 1.4.2.1 (diagnostic only, uncalibrated)"
+  novelty_tools: "MMseqs2 git 564f40d, Foldseek git 463739e, DIAMOND 2.1.24, ESMFold v1"
+
+seeds:
+  boltz2: {main: 1, replicates: [2, 3]}
+  af2_multimer: {main: 0, replicate: 1}
+  boltzgen: "not seedable (independent replicate runs)"
+  mpnn: "per-unit seeds derived from sha256(seed|complex|strategy|temperature) in scripts/design/mpnn_redesign.py"
+filter_version: "campaign-v1 (configs/filters_campaign_v1.yaml); pilot-stage filters configs/filters.yaml 0.1-pilot are superseded"
+ranking_version: "selection_rules_v1 (reports/selection_rules_v1.md, fixed 2026-10-08 before the final checks); v2 amends G7 only (reports/selection_rules_v2.md); v3 (G3 majority-of-seeds) exists only if the pre-registered adoption test passes (reports/g3_seed_calibration_plan.md); final_select.py --rules v1|v2|v3 --g8 strict|seqonly"
+research_set: "tables/research_set_v2.tsv (v1 = 22 designs frozen 2026-10-08 + 8 further AF2-gate-passing designs; scripts/campaign/freeze_research_set_v2.py)"
+
+paths:
+  rules: rules/
+  targets: targets/
+  configs: configs/
+  designs: designs/
+  tables: tables/
+  reports: reports/
+  submission: submission/
+  analysis_python: environment/venv_analysis/bin/python
+  egfr_toolchain_readonly: /gpfs/gibbs/pi/gerstein/yj329/EGFR/tools

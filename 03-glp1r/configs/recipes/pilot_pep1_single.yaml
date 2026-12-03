@@ -1,0 +1,94 @@
+# PILOT single-stage 25-39 aa peptides (protein-anything), 64 independent backbones, lengths uniform over the bin
+# Hypothesis (a computational hypothesis, not a result): acceptance of the early geometric filter is length dependent (smoke: 0/100 N-terminus-first in 25-39 aa) and rises with chain length
+# Measurement that will confirm or refute it: acceptance by reason and by length bin with Wilson intervals over lineages and tasks (reports/generation_funnel.tsv, generation_orientation.tsv)
+# Provenance: receptor coordinates of 6X18_active only (prepared crop, reference ligand chain absent); hotspot residues from regions.json; no ligand
+#   sequence or coordinates enter any input. Filter thresholds are native-relative screening conventions pending the control benchmark.
+recipe_id: pilot_pep1_single
+stage: pilot
+role: generation
+family: A_ext_peptide_25_39
+backend: boltzgen
+n_tasks_target: 8
+designs_per_task: 8
+seeds:
+  policy: sequential
+  base: 5100
+resources:
+  job_class: gpu_boltzgen_full
+  time: 03:00:00
+  mem: 64G
+  cpus: 8
+inputs:
+  receptor_cif: data/processed/structures/6X18_active/design_crop.cif
+  regions: data/processed/structures/6X18_active/regions.json
+  residue_map: data/processed/structures/6X18_active/residue_map.tsv
+  crop_json: data/processed/structures/6X18_active/crop.json
+prepare_command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate prepare-task --task-dir .'
+command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate run-task --task-dir .
+
+  '
+expected_outputs:
+- candidates.tsv
+- lineages.tsv
+- early_filter.tsv
+- task_result.json
+scheduling:
+  max_in_flight: 8
+  active: false
+  submit_mode: single
+description: PILOT single-stage 25-39 aa peptides (protein-anything), 64 independent backbones, lengths uniform over the bin
+hypothesis: 'acceptance of the early geometric filter is length dependent (smoke: 0/100 N-terminus-first in 25-39 aa) and rises with chain length'
+measurement: acceptance by reason and by length bin with Wilson intervals over lineages and tasks (reports/generation_funnel.tsv, generation_orientation.tsv)
+params:
+  model_id: 6X18_active
+  crop: design_crop
+  protocol: protein-anything
+  variant: single_stage
+  length:
+    min: 25
+    max: 39
+  tip:
+    k_choices:
+    - 3
+    - 5
+    - 8
+    ss_choices:
+    - unspecified
+    - loop
+    - helix
+  anchor:
+    ss_choices:
+    - unspecified
+    - helix
+    len:
+    - 8
+    - 12
+  hotspots:
+    activation:
+      set: activation_core
+      tiers:
+      - measured_function
+      - observed_contact
+      n:
+      - 6
+      - 12
+    anchor:
+      set: anchor_core
+      tiers:
+      - measured_function
+      - observed_contact
+      n:
+      - 4
+      - 8
+    literature_text:
+      sets:
+      - deganutti_E364
+      p: 0.5
+  not_binding:
+    exterior_membrane: true
+  inverse_fold_num_sequences: 2
+  diffusion_batch_size: 2
+  budget: 10
+  early_filter:
+    overrides: {}
+  on_missing_filter: stop_after_design

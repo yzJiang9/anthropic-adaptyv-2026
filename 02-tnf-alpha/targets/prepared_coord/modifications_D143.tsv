@@ -1,0 +1,4 @@
+chain	mature_position	old	new	donor	local_backbone_rmsd_A	min_dist_graft_to_other_atoms_A
+A	143	LEU	ASP	4TWT:B	0.017	2.58
+B	143	LEU	ASP	4TWT:B	0.013	3.14
+C	143	LEU	ASP	4TWT:B	0.033	2.76

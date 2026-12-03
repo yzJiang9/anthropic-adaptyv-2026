@@ -1,0 +1,22 @@
+{
+ "G12Dm_7OW3_c1": {
+  "modeled": true,
+  "source_state": "WT_7OW3_c1",
+  "edit": "peptide position 6 Gly->Asp; CB placed (ideal geometry); CG/OD1/OD2 absent",
+  "path": "data/processed/modeled/G12Dm_7OW3_c1.cif",
+  "sha256": "8894a3806ad684c0c451ebd45cb34920ae31bd3cc36624bdc2f04b685b173bc8",
+  "peptide_sequence": "VVVGADGVGK",
+  "cb_dist_to_arg114_NH": null,
+  "cb_min_dist_to_hla_b2m": ">4.0 (exposed)"
+ },
+ "G12Dm_7OW3_c4": {
+  "modeled": true,
+  "source_state": "WT_7OW3_c4",
+  "edit": "peptide position 6 Gly->Asp; CB placed (ideal geometry); CG/OD1/OD2 absent",
+  "path": "data/processed/modeled/G12Dm_7OW3_c4.cif",
+  "sha256": "3a65aa468ab8dc1bc3171abe779fc44acc0d5d371f4591f06eb88ca4d8c9890c",
+  "peptide_sequence": "VVVGADGVGK",
+  "cb_dist_to_arg114_NH": null,
+  "cb_min_dist_to_hla_b2m": ">4.0 (exposed)"
+ }
+}

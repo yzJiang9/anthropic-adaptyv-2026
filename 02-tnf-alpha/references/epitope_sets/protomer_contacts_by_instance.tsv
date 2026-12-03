@@ -1,0 +1,293 @@
+pdb_id	assembly_id	binder_class	binder_name	binder_instance	tnf_instance	tnf_chain	tnf_protomer_role	groove_side	frame_chain_1TNF	n_contact_residues_4p5	n_buried_residues_dSASA_ge1	protomer_dSASA_A2	n_atom_pairs_4p5	fraction_of_binder_dSASA
+3ALQ	asm1	receptor	TNFR2 (P20333) ECD	R|1	A|1	A	primary	R	B	15	18	665.7	200	0.531
+3ALQ	asm1	receptor	TNFR2 (P20333) ECD	R|1	B|1	B	secondary	L	A	15	22	589.0	141	0.469
+3ALQ	asm1	receptor	TNFR2 (P20333) ECD	S|1	B|1	B	primary	R	B	15	17	646.6	188	0.538
+3ALQ	asm1	receptor	TNFR2 (P20333) ECD	S|1	C|1	C	secondary	L	A	13	19	555.1	129	0.462
+3ALQ	asm1	receptor	TNFR2 (P20333) ECD	T|1	A|1	A	secondary	L	A	15	20	596.7	139	0.483
+3ALQ	asm1	receptor	TNFR2 (P20333) ECD	T|1	C|1	C	primary	R	B	15	18	638.7	199	0.517
+3ALQ	asm2	receptor	TNFR2 (P20333) ECD	U|1	D|1	D	primary	R	B	14	16	655.3	190	0.535
+3ALQ	asm2	receptor	TNFR2 (P20333) ECD	U|1	E|1	E	secondary	L	A	15	21	570.6	125	0.465
+3ALQ	asm2	receptor	TNFR2 (P20333) ECD	V|1	E|1	E	primary	R	B	15	17	646.3	186	0.519
+3ALQ	asm2	receptor	TNFR2 (P20333) ECD	V|1	F|1	F	secondary	L	A	14	21	598.0	149	0.481
+3ALQ	asm2	receptor	TNFR2 (P20333) ECD	W|1	D|1	D	secondary	L	A	13	21	573.2	126	0.466
+3ALQ	asm2	receptor	TNFR2 (P20333) ECD	W|1	F|1	F	primary	R	B	15	18	655.8	165	0.534
+7KP7	asm1	receptor	TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	D|1	B|1	B	primary	R	B	18	22	773.5	225	0.578
+7KP7	asm1	receptor	TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	D|1	C|1	C	secondary	L	A	14	21	565.2	125	0.422
+7KP7	asm1	receptor	TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	E|1	B|1	B	secondary	L	A	19	21	625.0	168	0.448
+7KP7	asm1	receptor	TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	E|1	A|1	A	primary	R	B	17	23	771.2	222	0.552
+7KP7	asm1	receptor	TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	F|1	A|1	A	secondary	L	A	15	18	568.9	148	0.432
+7KP7	asm1	receptor	TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	F|1	C|1	C	primary	R	B	17	22	749.4	214	0.568
+7KPB	asm1	receptor	TNFR1 (P19438) ECD	E|1	A|1	A	primary	R	B	19	22	801.9	243	0.603
+7KPB	asm1	receptor	TNFR1 (P19438) ECD	E|1	B|1	B	secondary	L	A	11	17	527.4	121	0.397
+7KPB	asm1	receptor	TNFR1 (P19438) ECD	F|1	B|1	B	primary	R	B	15	21	763.0	194	0.583
+7KPB	asm1	receptor	TNFR1 (P19438) ECD	F|1	C|1	C	secondary	L	A	12	17	545.8	126	0.417
+7KPB	asm1	antibody	Fab1974 (H,L)	H+L|1	A|1	A	primary	L	A	21	27	830.9	295	0.7
+7KPB	asm1	antibody	Fab1974 (H,L)	H+L|1	C|1	C	secondary	R	B	10	10	356.5	76	0.3
+7KPB	asm1	small_molecule	D84	C|1|D84201	A|1	A	primary	L	A	15	12	161.7	87	0.405
+7KPB	asm1	small_molecule	D84	C|1|D84201	B|1	B	tertiary	third	C	6	7	105.2	62	0.264
+7KPB	asm1	small_molecule	D84	C|1|D84201	C|1	C	secondary	R	B	10	9	132.3	126	0.331
+8ZUI	asm1	receptor	TNFR1 (P19438) ECD (cryo-EM binary cluster)	D|1	A|1	A	secondary	L	A	14	19	555.2	123	0.408
+8ZUI	asm1	receptor	TNFR1 (P19438) ECD (cryo-EM binary cluster)	D|1	C|1	C	primary	R	B	18	21	804.1	193	0.592
+8ZUI	asm1	receptor	TNFR1 (P19438) ECD (cryo-EM binary cluster)	E|1	B|1	B	primary	R	B	19	21	799.5	203	0.585
+8ZUI	asm1	receptor	TNFR1 (P19438) ECD (cryo-EM binary cluster)	E|1	C|1	C	secondary	L	A	14	20	568.3	135	0.415
+8ZUI	asm1	receptor	TNFR1 (P19438) ECD (cryo-EM binary cluster)	F|1	A|1	A	primary	R	B	17	20	805.8	184	0.588
+8ZUI	asm1	receptor	TNFR1 (P19438) ECD (cryo-EM binary cluster)	F|1	B|1	B	secondary	L	A	14	20	564.9	140	0.412
+8ZUI	asm1	receptor	TNFR1 (P19438) ECD (cryo-EM binary cluster)	J|1	G|1	G	secondary	L	A	14	19	556.8	124	0.41
+8ZUI	asm1	receptor	TNFR1 (P19438) ECD (cryo-EM binary cluster)	J|1	I|1	I	primary	R	B	18	21	802.8	196	0.59
+8ZUI	asm1	receptor	TNFR1 (P19438) ECD (cryo-EM binary cluster)	K|1	H|1	H	primary	R	B	19	22	799.2	201	0.584
+8ZUI	asm1	receptor	TNFR1 (P19438) ECD (cryo-EM binary cluster)	K|1	I|1	I	secondary	L	A	14	20	569.3	136	0.416
+8ZUI	asm1	receptor	TNFR1 (P19438) ECD (cryo-EM binary cluster)	L|1	G|1	G	primary	R	B	17	21	807.8	184	0.587
+8ZUI	asm1	receptor	TNFR1 (P19438) ECD (cryo-EM binary cluster)	L|1	H|1	H	secondary	L	A	14	20	568.2	143	0.413
+4G3Y	asm1	antibody	infliximab Fab	H+L|1	C|1	C	primary	primary_only	A	23	25	949.2	249	0.959
+4G3Y	asm1	antibody	infliximab Fab	H+L|1	C|2	C	minor	other	B	2	5	40.6	4	0.041
+4G3Y	asm1	antibody	infliximab Fab	H+L|2	C|2	C	primary	primary_only	A	23	24	948.6	249	0.958
+4G3Y	asm1	antibody	infliximab Fab	H+L|2	C|3	C	minor	other	B	2	5	41.5	4	0.042
+4G3Y	asm1	antibody	infliximab Fab	H+L|3	C|1	C	minor	other	B	2	5	41.7	4	0.042
+4G3Y	asm1	antibody	infliximab Fab	H+L|3	C|3	C	primary	primary_only	A	23	25	947.6	249	0.958
+3WD5	crystal_trimer	antibody	adalimumab Fab	H+L|1	A|1	A	primary	R	B	17	19	758.2	252	0.679
+3WD5	crystal_trimer	antibody	adalimumab Fab	H+L|1	A|sym2	A	secondary	L	A	14	13	357.9	113	0.321
+3WD5	crystal_trimer	antibody	adalimumab Fab	H+L|sym2	A|sym2	A	primary	R	B	17	19	761.0	252	0.679
+3WD5	crystal_trimer	antibody	adalimumab Fab	H+L|sym2	A|sym3	A	secondary	L	A	14	13	359.2	113	0.321
+3WD5	crystal_trimer	antibody	adalimumab Fab	H+L|sym3	A|1	A	secondary	L	A	14	13	359.6	113	0.321
+3WD5	crystal_trimer	antibody	adalimumab Fab	H+L|sym3	A|sym3	A	primary	R	B	17	19	759.5	252	0.679
+5WUX	ASU	antibody	certolizumab Fab	A+B|1	E|1	E	minor	other	B	0	1	1.2	0	0.001
+5WUX	ASU	antibody	certolizumab Fab	A+B|1	F|1	F	primary	primary_only	A	23	24	989.7	345	0.999
+5WUX	ASU	antibody	certolizumab Fab	C+D|1	F|1	F	minor	other	B	1	3	41.1	5	0.039
+5WUX	ASU	antibody	certolizumab Fab	C+D|1	G|1	G	primary	primary_only	A	22	26	1007.8	361	0.961
+5WUX	ASU	antibody	certolizumab Fab	H+L|1	E|1	E	primary	primary_only	A	23	27	1014.3	300	0.935
+5WUX	ASU	antibody	certolizumab Fab	H+L|1	G|1	G	minor	other	B	1	5	70.0	3	0.065
+5YOY	asm1	antibody	golimumab Fv	D+G|1	B|1	B	primary	primary_only	A	23	29	894.0	332	1.0
+5YOY	asm1	antibody	golimumab Fv	E+H|1	C|1	C	primary	primary_only	A	23	29	900.0	328	1.0
+5YOY	asm1	antibody	golimumab Fv	F+I|1	A|1	A	primary	primary_only	A	24	28	886.1	327	1.0
+5YOY	asm2	antibody	golimumab Fv	M+P|1	K|1	K	primary	primary_only	A	23	28	896.7	334	1.0
+5YOY	asm2	antibody	golimumab Fv	N+Q|1	L|1	L	primary	primary_only	A	23	29	875.0	328	1.0
+5YOY	asm2	antibody	golimumab Fv	O+R|1	J|1	J	primary	primary_only	A	25	30	893.8	337	1.0
+5M2I	asm1	nanobody	VHH1	G|1	B|1	B	primary	L	A	22	24	873.9	289	0.759
+5M2I	asm1	nanobody	VHH1	G|1	C|1	C	secondary	R	B	6	11	277.0	70	0.241
+5M2I	asm1	nanobody	VHH1	H|1	A|1	A	primary	primary_only	A	22	28	913.0	278	0.808
+5M2I	asm1	nanobody	VHH1	H|1	B|1	B	minor	other	B	6	10	217.0	42	0.192
+5M2I	asm1	nanobody	VHH1	I|1	A|1	A	secondary	R	B	7	10	285.6	69	0.25
+5M2I	asm1	nanobody	VHH1	I|1	C|1	C	primary	L	A	22	26	858.1	283	0.75
+5M2I	asm2	nanobody	VHH1	J|1	E|1	E	primary	L	A	22	24	873.1	287	0.767
+5M2I	asm2	nanobody	VHH1	J|1	F|1	F	secondary	R	B	6	11	265.9	67	0.233
+5M2I	asm2	nanobody	VHH1	K|1	D|1	D	primary	L	A	22	28	907.7	280	0.794
+5M2I	asm2	nanobody	VHH1	K|1	E|1	E	secondary	R	B	7	9	235.6	44	0.206
+5M2I	asm2	nanobody	VHH1	L|1	D|1	D	secondary	R	B	7	12	287.9	71	0.252
+5M2I	asm2	nanobody	VHH1	L|1	F|1	F	primary	L	A	22	26	854.1	279	0.748
+5M2J	crystal_trimer	nanobody	VHH2 (PDB entity 'Anti-(ED-B) scFV')	D|1	A|1	A	primary	L	A	14	15	565.0	186	0.784
+5M2J	crystal_trimer	nanobody	VHH2 (PDB entity 'Anti-(ED-B) scFV')	D|1	A|sym3	A	secondary	R	B	3	6	155.7	38	0.216
+5M2J	crystal_trimer	nanobody	VHH2 (PDB entity 'Anti-(ED-B) scFV')	D|sym2	A|1	A	secondary	R	B	3	6	154.8	38	0.215
+5M2J	crystal_trimer	nanobody	VHH2 (PDB entity 'Anti-(ED-B) scFV')	D|sym2	A|sym2	A	primary	L	A	14	15	564.6	186	0.785
+5M2J	crystal_trimer	nanobody	VHH2 (PDB entity 'Anti-(ED-B) scFV')	D|sym3	A|sym2	A	secondary	R	B	3	6	157.1	38	0.217
+5M2J	crystal_trimer	nanobody	VHH2 (PDB entity 'Anti-(ED-B) scFV')	D|sym3	A|sym3	A	primary	L	A	14	15	567.3	186	0.783
+5M2M	asm1	nanobody	VHH3	D|1	B|1	B	primary	primary_only	A	19	26	746.0	269	1.0
+5M2M	asm1	nanobody	VHH3	E|1	C|1	C	primary	primary_only	A	20	25	744.9	270	1.0
+5M2M	asm1	nanobody	VHH3	F|1	A|1	A	primary	primary_only	A	20	25	734.8	276	1.0
+5M2M	asm2	nanobody	VHH3	H|1	G|1	G	primary	primary_only	A	21	26	790.7	278	1.0
+5M2M	asm2	nanobody	VHH3	J|1	I|1	I	primary	primary_only	A	18	26	734.0	272	1.0
+5M2M	asm2	nanobody	VHH3	N|1	M|1	M	primary	primary_only	A	19	25	783.1	240	1.0
+8Z8M	asm1	nanobody	TNF30 VHH	B|1	A|1	A	primary	L	A	14	15	597.4	193	0.772
+8Z8M	asm1	nanobody	TNF30 VHH	B|1	E|1	E	secondary	R	B	4	8	176.8	33	0.228
+8Z8M	asm1	nanobody	TNF30 VHH	D|1	A|1	A	secondary	R	B	3	7	159.5	27	0.214
+8Z8M	asm1	nanobody	TNF30 VHH	D|1	C|1	C	primary	L	A	14	15	585.3	200	0.786
+8Z8M	asm1	nanobody	TNF30 VHH	F|1	C|1	C	secondary	R	B	4	6	176.7	39	0.233
+8Z8M	asm1	nanobody	TNF30 VHH	F|1	E|1	E	primary	L	A	14	15	581.9	202	0.767
+8Z8M	asm2	nanobody	TNF30 VHH	H|1	G|1	G	primary	L	A	14	17	575.7	179	0.78
+8Z8M	asm2	nanobody	TNF30 VHH	H|1	K|1	K	secondary	R	B	4	6	162.0	47	0.22
+8Z8M	asm2	nanobody	TNF30 VHH	J|1	G|1	G	secondary	R	B	3	6	159.2	33	0.21
+8Z8M	asm2	nanobody	TNF30 VHH	J|1	I|1	I	primary	L	A	14	15	600.3	192	0.79
+8Z8M	asm2	nanobody	TNF30 VHH	L|1	I|1	I	secondary	R	B	3	7	171.1	40	0.227
+8Z8M	asm2	nanobody	TNF30 VHH	L|1	K|1	K	primary	L	A	14	15	583.5	183	0.773
+9BN7	asm1	nanobody	VNAR C4	D|1	A|1	A	primary	primary_only	A	22	23	770.9	336	0.911
+9BN7	asm1	nanobody	VNAR C4	D|1	C|1	C	minor	other	B	1	2	74.9	13	0.089
+9BN7	asm1	nanobody	VNAR C4	E|1	B|1	B	primary	primary_only	A	22	25	733.9	298	1.0
+9BN7	asm1	nanobody	VNAR C4	F|1	B|1	B	minor	other	B	0	1	10.2	0	0.014
+9BN7	asm1	nanobody	VNAR C4	F|1	C|1	C	primary	primary_only	A	22	25	732.4	308	0.986
+9DJW	asm1	nanobody	VNAR D1	0|1	x|1	x	secondary	L	A	6	7	311.4	103	0.428
+9DJW	asm1	nanobody	VNAR D1	0|1	y|1	y	primary	R	B	10	16	416.8	106	0.572
+9DJW	asm1	nanobody	VNAR D1	1|1	w|1	w	secondary	L	A	7	8	301.2	123	0.402
+9DJW	asm1	nanobody	VNAR D1	1|1	x|1	x	primary	R	B	14	17	447.6	117	0.598
+9DJW	asm1	nanobody	VNAR D1	5|1	2|1	2	primary	R	B	14	16	477.7	111	0.587
+9DJW	asm1	nanobody	VNAR D1	5|1	4|1	4	secondary	L	A	8	8	336.3	124	0.413
+9DJW	asm1	nanobody	VNAR D1	6|1	3|1	3	secondary	L	A	6	9	326.5	105	0.428
+9DJW	asm1	nanobody	VNAR D1	6|1	4|1	4	primary	R	B	14	18	437.1	108	0.572
+9DJW	asm1	nanobody	VNAR D1	7|1	2|1	2	secondary	L	A	7	8	337.5	125	0.431
+9DJW	asm1	nanobody	VNAR D1	7|1	3|1	3	primary	R	B	11	15	445.3	97	0.569
+9DJW	asm1	nanobody	VNAR D1	D|1	A|1	A	primary	R	B	15	18	644.2	159	0.669
+9DJW	asm1	nanobody	VNAR D1	D|1	C|1	C	secondary	L	A	6	9	318.5	123	0.331
+9DJW	asm1	nanobody	VNAR D1	E|1	B|1	B	secondary	L	A	6	8	299.2	101	0.386
+9DJW	asm1	nanobody	VNAR D1	E|1	C|1	C	primary	R	B	14	17	476.8	139	0.614
+9DJW	asm1	nanobody	VNAR D1	F|1	A|1	A	secondary	L	A	7	10	342.9	97	0.417
+9DJW	asm1	nanobody	VNAR D1	F|1	B|1	B	primary	R	B	15	17	479.9	146	0.583
+9DJW	asm1	nanobody	VNAR D1	J|1	G|1	G	primary	R	B	14	16	419.7	96	0.554
+9DJW	asm1	nanobody	VNAR D1	J|1	I|1	I	secondary	L	A	7	9	337.3	130	0.446
+9DJW	asm1	nanobody	VNAR D1	K|1	H|1	H	secondary	L	A	7	8	328.2	124	0.426
+9DJW	asm1	nanobody	VNAR D1	K|1	I|1	I	primary	R	B	13	16	442.6	112	0.574
+9DJW	asm1	nanobody	VNAR D1	L|1	G|1	G	secondary	L	A	7	7	324.0	137	0.445
+9DJW	asm1	nanobody	VNAR D1	L|1	H|1	H	primary	R	B	13	17	405.0	100	0.555
+9DJW	asm1	nanobody	VNAR D1	P|1	M|1	M	primary	R	B	14	16	429.2	111	0.566
+9DJW	asm1	nanobody	VNAR D1	P|1	O|1	O	secondary	L	A	6	10	329.1	136	0.434
+9DJW	asm1	nanobody	VNAR D1	Q|1	N|1	N	secondary	L	A	7	9	351.3	124	0.46
+9DJW	asm1	nanobody	VNAR D1	Q|1	O|1	O	primary	R	B	12	14	413.0	118	0.54
+9DJW	asm1	nanobody	VNAR D1	R|1	M|1	M	secondary	L	A	7	9	315.5	113	0.425
+9DJW	asm1	nanobody	VNAR D1	R|1	N|1	N	primary	R	B	13	15	426.9	116	0.575
+9DJW	asm1	nanobody	VNAR D1	V|1	S|1	S	primary	R	B	16	18	473.2	142	0.591
+9DJW	asm1	nanobody	VNAR D1	V|1	U|1	U	secondary	L	A	7	9	328.1	133	0.409
+9DJW	asm1	nanobody	VNAR D1	W|1	T|1	T	primary	L	A	7	10	359.8	133	0.511
+9DJW	asm1	nanobody	VNAR D1	W|1	U|1	U	secondary	R	B	12	13	344.0	101	0.489
+9DJW	asm1	nanobody	VNAR D1	X|1	S|1	S	secondary	L	A	6	8	320.1	103	0.376
+9DJW	asm1	nanobody	VNAR D1	X|1	T|1	T	primary	R	B	15	20	530.5	110	0.624
+9DJW	asm1	nanobody	VNAR D1	b|1	Y|1	Y	primary	R	B	13	17	442.2	92	0.562
+9DJW	asm1	nanobody	VNAR D1	b|1	a|1	a	secondary	L	A	7	9	344.1	120	0.438
+9DJW	asm1	nanobody	VNAR D1	c|1	Z|1	Z	secondary	L	A	8	9	336.4	108	0.443
+9DJW	asm1	nanobody	VNAR D1	c|1	a|1	a	primary	R	B	14	18	422.6	119	0.557
+9DJW	asm1	nanobody	VNAR D1	d|1	Y|1	Y	secondary	L	A	6	8	347.3	119	0.44
+9DJW	asm1	nanobody	VNAR D1	d|1	Z|1	Z	primary	R	B	14	16	442.1	125	0.56
+9DJW	asm1	nanobody	VNAR D1	h|1	e|1	e	primary	R	B	15	17	434.9	109	0.566
+9DJW	asm1	nanobody	VNAR D1	h|1	g|1	g	secondary	L	A	7	9	333.0	132	0.434
+9DJW	asm1	nanobody	VNAR D1	i|1	e|1	e	secondary	L	A	7	9	329.5	116	0.334
+9DJW	asm1	nanobody	VNAR D1	i|1	f|1	f	primary	R	B	15	19	657.9	178	0.666
+9DJW	asm1	nanobody	VNAR D1	j|1	f|1	f	secondary	L	A	7	8	338.3	117	0.438
+9DJW	asm1	nanobody	VNAR D1	j|1	g|1	g	primary	R	B	9	16	434.6	92	0.562
+9DJW	asm1	nanobody	VNAR D1	n|1	k|1	k	primary	R	B	17	19	658.4	191	0.668
+9DJW	asm1	nanobody	VNAR D1	n|1	m|1	m	secondary	L	A	8	10	327.9	131	0.332
+9DJW	asm1	nanobody	VNAR D1	o|1	l|1	l	secondary	L	A	6	10	338.4	122	0.486
+9DJW	asm1	nanobody	VNAR D1	o|1	m|1	m	primary	R	B	9	12	358.5	113	0.514
+9DJW	asm1	nanobody	VNAR D1	p|1	k|1	k	secondary	L	A	6	9	313.5	102	0.408
+9DJW	asm1	nanobody	VNAR D1	p|1	l|1	l	primary	R	B	12	19	454.1	103	0.592
+9DJW	asm1	nanobody	VNAR D1	t|1	q|1	q	primary	R	B	11	13	335.1	83	0.507
+9DJW	asm1	nanobody	VNAR D1	t|1	s|1	s	secondary	L	A	7	9	325.8	130	0.493
+9DJW	asm1	nanobody	VNAR D1	u|1	r|1	r	secondary	L	A	7	9	349.0	123	0.469
+9DJW	asm1	nanobody	VNAR D1	u|1	s|1	s	primary	R	B	14	16	395.1	98	0.531
+9DJW	asm1	nanobody	VNAR D1	v|1	q|1	q	secondary	L	A	6	8	307.6	104	0.409
+9DJW	asm1	nanobody	VNAR D1	v|1	r|1	r	primary	R	B	14	17	444.2	130	0.591
+9DJW	asm1	nanobody	VNAR D1	z|1	w|1	w	primary	R	B	16	19	614.0	151	0.637
+9DJW	asm1	nanobody	VNAR D1	z|1	y|1	y	secondary	L	A	7	9	350.6	132	0.363
+3L9J	crystal_trimer	other_binder	tetranectin-derived TNF antagonist	C|1	T|1	T	primary	primary_only	A	23	26	828.4	296	1.0
+3L9J	crystal_trimer	other_binder	tetranectin-derived TNF antagonist	C|sym2	T|sym2	T	primary	primary_only	A	23	26	829.0	296	1.0
+3L9J	crystal_trimer	other_binder	tetranectin-derived TNF antagonist	C|sym3	T|sym3	T	primary	primary_only	A	23	25	829.6	296	1.0
+3IT8	asm1	other_binder	Yaba-like disease virus 2L protein	D|1	A|1	A	primary	R	B	14	18	693.2	158	0.695
+3IT8	asm1	other_binder	Yaba-like disease virus 2L protein	D|1	B|1	B	secondary	L	A	6	9	304.3	85	0.305
+3IT8	asm1	other_binder	Yaba-like disease virus 2L protein	E|1	B|1	B	primary	R	B	13	18	661.2	155	0.681
+3IT8	asm1	other_binder	Yaba-like disease virus 2L protein	E|1	C|1	C	secondary	L	A	7	9	309.4	95	0.319
+3IT8	asm1	other_binder	Yaba-like disease virus 2L protein	F|1	A|1	A	secondary	L	A	6	9	290.2	76	0.294
+3IT8	asm1	other_binder	Yaba-like disease virus 2L protein	F|1	C|1	C	primary	R	B	14	18	696.6	186	0.706
+3IT8	asm2	other_binder	Yaba-like disease virus 2L protein	J|1	G|1	G	primary	R	B	13	18	674.5	182	0.696
+3IT8	asm2	other_binder	Yaba-like disease virus 2L protein	J|1	I|1	I	secondary	L	A	6	9	294.2	71	0.304
+3IT8	asm2	other_binder	Yaba-like disease virus 2L protein	K|1	G|1	G	secondary	L	A	7	9	307.7	91	0.32
+3IT8	asm2	other_binder	Yaba-like disease virus 2L protein	K|1	H|1	H	primary	R	B	12	17	652.5	125	0.68
+3IT8	asm2	other_binder	Yaba-like disease virus 2L protein	L|1	H|1	H	secondary	L	A	6	9	300.7	84	0.305
+3IT8	asm2	other_binder	Yaba-like disease virus 2L protein	L|1	I|1	I	primary	R	B	14	18	686.5	187	0.695
+4TWT	asm1	other_binder	bicyclic peptide M21	E|1	A|1	A	secondary	R	B	7	9	189.1	27	0.339
+4TWT	asm1	other_binder	bicyclic peptide M21	E|1	B|1	B	primary	L	A	12	15	368.5	116	0.661
+4TWT	asm2	other_binder	bicyclic peptide M21	F|1	C|1	C	secondary	R	B	6	8	184.6	21	0.336
+4TWT	asm2	other_binder	bicyclic peptide M21	F|1	D|1	D	primary	L	A	11	15	364.8	108	0.664
+7TA3	asm1	other_binder	alpha-peptide-3	A|1	B|1	B	primary	primary_only	A	24	27	780.1	257	1.0
+7TA3	asm2	other_binder	alpha-peptide-3	C|1	D|1	D	primary	primary_only	A	26	29	859.5	309	1.0
+2AZ5	asm1	small_molecule	SPD304 (CCD 307)	A|1|3071	A|1	A	primary	L	A	10	9	147.0	70	0.57
+2AZ5	asm1	small_molecule	SPD304 (CCD 307)	A|1|3071	B|1	B	secondary	R	B	8	7	110.8	79	0.43
+2AZ5	asm1	small_molecule	SPD304 (CCD 307)	C|1|3072	C|1	C	primary	L	A	10	9	147.7	72	0.576
+2AZ5	asm1	small_molecule	SPD304 (CCD 307)	C|1|3072	D|1	D	secondary	R	B	8	7	108.8	81	0.424
+5MU8	asm1	small_molecule	JNJ525 (CCD JNI)	A|1|JNI201	A|1	A	primary	L	A	11	12	223.5	102	0.684
+5MU8	asm1	small_molecule	JNJ525 (CCD JNI)	A|1|JNI201	B|1	B	secondary	R	B	6	7	103.3	37	0.316
+5MU8	asm1	small_molecule	JNJ525 (CCD JNI)	A|1|JNI202	A|1	A	primary	primary_only	A	4	10	182.1	21	0.848
+5MU8	asm1	small_molecule	JNJ525 (CCD JNI)	A|1|JNI202	B|1	B	minor	other	B	1	1	32.5	1	0.152
+5MU8	asm2	small_molecule	JNJ525 (CCD JNI)	C|1|JNI201	C|1	C	secondary	L	A	1	3	81.2	34	0.415
+5MU8	asm2	small_molecule	JNJ525 (CCD JNI)	C|1|JNI201	D|1	D	primary	R	B	5	7	114.6	30	0.585
+5MU8	asm2	small_molecule	JNJ525 (CCD JNI)	C|1|JNI202	C|1	C	primary	primary_only	A	10	14	288.1	76	1.0
+5MU8	asm2	small_molecule	JNJ525 (CCD JNI)	D|1|JNI201	C|1	C	primary	L	A	6	10	190.3	24	0.546
+5MU8	asm2	small_molecule	JNJ525 (CCD JNI)	D|1|JNI201	D|1	D	secondary	R	B	6	8	158.2	41	0.454
+5MU8	asm3	small_molecule	JNJ525 (CCD JNI)	F|1|JNI201	F|1	F	primary	L	A	12	11	220.1	91	0.673
+5MU8	asm3	small_molecule	JNJ525 (CCD JNI)	F|1|JNI201	G|1	G	secondary	R	B	6	6	106.8	38	0.327
+5MU8	asm3	small_molecule	JNJ525 (CCD JNI)	F|1|JNI202	F|1	F	primary	primary_only	A	4	9	193.5	12	0.817
+5MU8	asm3	small_molecule	JNJ525 (CCD JNI)	F|1|JNI202	G|1	G	minor	other	B	1	2	43.3	3	0.183
+5MU8	asm4	small_molecule	JNJ525 (CCD JNI)	H|1|JNI201	H|1	H	primary	L	A	7	9	213.9	22	0.592
+5MU8	asm4	small_molecule	JNJ525 (CCD JNI)	H|1|JNI201	I|1	I	secondary	R	B	5	9	147.3	33	0.408
+5MU8	asm4	small_molecule	JNJ525 (CCD JNI)	H|1|JNI202	H|1	H	secondary	L	A	3	7	117.1	34	0.483
+5MU8	asm4	small_molecule	JNJ525 (CCD JNI)	H|1|JNI202	I|1	I	primary	R	B	4	9	125.3	24	0.517
+5MU8	asm5	small_molecule	JNJ525 (CCD JNI)	J|1|JNI201	J|1	J	primary	L	A	11	11	215.6	110	0.665
+5MU8	asm5	small_molecule	JNJ525 (CCD JNI)	J|1|JNI201	K|1	K	secondary	R	B	6	6	108.5	47	0.335
+5MU8	asm5	small_molecule	JNJ525 (CCD JNI)	J|1|JNI202	J|1	J	primary	L	A	3	9	166.8	15	0.748
+5MU8	asm5	small_molecule	JNJ525 (CCD JNI)	J|1|JNI202	K|1	K	secondary	R	B	1	2	56.2	8	0.252
+5MU8	asm6	small_molecule	JNJ525 (CCD JNI)	L|1|JNI201	L|1	L	secondary	L	A	3	7	106.3	66	0.437
+5MU8	asm6	small_molecule	JNJ525 (CCD JNI)	L|1|JNI201	M|1	M	primary	R	B	8	10	136.8	40	0.563
+5MU8	asm6	small_molecule	JNJ525 (CCD JNI)	M|1|JNI201	L|1	L	primary	L	A	8	10	208.5	36	0.553
+5MU8	asm6	small_molecule	JNJ525 (CCD JNI)	M|1|JNI201	M|1	M	secondary	R	B	6	8	168.8	47	0.447
+5MU8	asm7	small_molecule	JNJ525 (CCD JNI)	N|1|JNI201	N|1	N	primary	L	A	11	11	214.7	117	0.687
+5MU8	asm7	small_molecule	JNJ525 (CCD JNI)	N|1|JNI201	O|1	O	secondary	R	B	6	6	98.0	44	0.313
+5MU8	asm8	small_molecule	JNJ525 (CCD JNI)	P|1|JNI201	P|1	P	primary	primary_only	A	2	8	108.4	13	1.0
+5MU8	asm8	small_molecule	JNJ525 (CCD JNI)	P|1|JNI202	P|1	P	secondary	L	A	1	3	85.3	34	0.412
+5MU8	asm8	small_molecule	JNJ525 (CCD JNI)	P|1|JNI202	Q|1	Q	primary	R	B	3	7	121.7	27	0.588
+5MU8	asm8	small_molecule	JNJ525 (CCD JNI)	Q|1|JNI201	P|1	P	primary	L	A	7	12	208.6	39	0.564
+5MU8	asm8	small_molecule	JNJ525 (CCD JNI)	Q|1|JNI201	Q|1	Q	secondary	R	B	6	10	161.4	45	0.436
+5MU8	asm9	small_molecule	JNJ525 (CCD JNI)	R|1|JNI201	R|1	R	primary	L	A	10	11	215.0	88	0.682
+5MU8	asm9	small_molecule	JNJ525 (CCD JNI)	R|1|JNI201	S|1	S	secondary	R	B	4	6	100.2	28	0.318
+5MU8	asm10	small_molecule	JNJ525 (CCD JNI)	U|1|JNI201	T|1	T	primary	L	A	6	12	214.2	24	0.564
+5MU8	asm10	small_molecule	JNJ525 (CCD JNI)	U|1|JNI201	U|1	U	secondary	R	B	5	8	165.5	40	0.436
+5MU8	asm11	small_molecule	JNJ525 (CCD JNI)	V|1|JNI201	V|1	V	primary	L	A	9	11	202.8	84	0.654
+5MU8	asm11	small_molecule	JNJ525 (CCD JNI)	V|1|JNI201	W|1	W	secondary	R	B	7	6	107.3	49	0.346
+5MU8	asm11	small_molecule	JNJ525 (CCD JNI)	V|1|JNI202	V|1	V	primary	primary_only	A	4	9	188.6	14	0.851
+5MU8	asm11	small_molecule	JNJ525 (CCD JNI)	V|1|JNI202	W|1	W	minor	other	B	1	3	33.1	2	0.149
+5MU8	asm12	small_molecule	JNJ525 (CCD JNI)	X|1|JNI201	X|1	X	primary	L	A	9	10	206.0	34	0.56
+5MU8	asm12	small_molecule	JNJ525 (CCD JNI)	X|1|JNI201	Y|1	Y	secondary	R	B	5	8	161.8	47	0.44
+5MU8	asm12	small_molecule	JNJ525 (CCD JNI)	X|1|JNI202	X|1	X	secondary	L	A	1	5	83.9	32	0.361
+5MU8	asm12	small_molecule	JNJ525 (CCD JNI)	X|1|JNI202	Y|1	Y	primary	R	B	4	9	148.8	36	0.639
+5MU8	asm13	small_molecule	JNJ525 (CCD JNI)	Z|1|JNI201	Z|1	Z	primary	L	A	11	11	232.0	111	0.702
+5MU8	asm13	small_molecule	JNJ525 (CCD JNI)	Z|1|JNI201	a|1	a	secondary	R	B	5	6	98.5	38	0.298
+5MU8	asm13	small_molecule	JNJ525 (CCD JNI)	Z|1|JNI202	Z|1	Z	primary	primary_only	A	3	8	175.9	4	0.807
+5MU8	asm13	small_molecule	JNJ525 (CCD JNI)	Z|1|JNI202	a|1	a	minor	other	B	1	3	42.1	4	0.193
+5MU8	asm14	small_molecule	JNJ525 (CCD JNI)	b|1|JNI201	b|1	b	primary	L	A	7	13	231.5	39	0.607
+5MU8	asm14	small_molecule	JNJ525 (CCD JNI)	b|1|JNI201	c|1	c	secondary	R	B	5	8	150.1	40	0.393
+5MU8	asm14	small_molecule	JNJ525 (CCD JNI)	b|1|JNI202	b|1	b	secondary	L	A	1	7	105.3	34	0.456
+5MU8	asm14	small_molecule	JNJ525 (CCD JNI)	b|1|JNI202	c|1	c	primary	R	B	3	10	125.7	24	0.544
+5MU8	asm15	small_molecule	JNJ525 (CCD JNI)	d|1|JNI201	d|1	d	primary	L	A	10	11	200.2	87	0.654
+5MU8	asm15	small_molecule	JNJ525 (CCD JNI)	d|1|JNI201	e|1	e	secondary	R	B	5	6	106.1	35	0.346
+5MU8	asm16	small_molecule	JNJ525 (CCD JNI)	f|1|JNI201	f|1	f	primary	primary_only	A	3	7	114.8	8	0.976
+5MU8	asm16	small_molecule	JNJ525 (CCD JNI)	f|1|JNI201	g|1	g	minor	other	B	0	1	2.8	0	0.024
+5MU8	asm16	small_molecule	JNJ525 (CCD JNI)	f|1|JNI202	f|1	f	primary	primary_only	A	9	14	294.0	58	1.0
+5MU8	asm17	small_molecule	JNJ525 (CCD JNI)	h|1|JNI201	h|1	h	primary	L	A	9	10	188.0	59	0.642
+5MU8	asm17	small_molecule	JNJ525 (CCD JNI)	h|1|JNI201	i|1	i	secondary	R	B	6	6	104.7	40	0.358
+5MU8	asm17	small_molecule	JNJ525 (CCD JNI)	h|1|JNI202	h|1	h	primary	primary_only	A	2	7	149.5	12	0.777
+5MU8	asm17	small_molecule	JNJ525 (CCD JNI)	h|1|JNI202	i|1	i	minor	other	B	0	3	42.9	0	0.223
+5MU8	asm18	small_molecule	JNJ525 (CCD JNI)	j|1|JNI201	j|1	j	primary	L	A	11	12	227.8	42	0.581
+5MU8	asm18	small_molecule	JNJ525 (CCD JNI)	j|1|JNI201	k|1	k	secondary	R	B	5	9	164.5	29	0.419
+5MU8	asm18	small_molecule	JNJ525 (CCD JNI)	j|1|JNI202	j|1	j	secondary	L	A	1	5	77.5	24	0.356
+5MU8	asm18	small_molecule	JNJ525 (CCD JNI)	j|1|JNI202	k|1	k	primary	R	B	3	8	139.9	28	0.644
+5MU8	asm19	small_molecule	JNJ525 (CCD JNI)	l|1|JNI201	l|1	l	primary	L	A	12	11	230.2	94	0.718
+5MU8	asm19	small_molecule	JNJ525 (CCD JNI)	l|1|JNI201	m|1	m	secondary	R	B	5	5	90.6	34	0.282
+5MU8	asm20	small_molecule	JNJ525 (CCD JNI)	n|1|JNI201	n|1	n	primary	primary_only	A	4	6	113.7	18	1.0
+5MU8	asm20	small_molecule	JNJ525 (CCD JNI)	n|1|JNI202	n|1	n	secondary	L	A	1	5	78.0	25	0.342
+5MU8	asm20	small_molecule	JNJ525 (CCD JNI)	n|1|JNI202	o|1	o	primary	R	B	4	9	150.1	42	0.658
+5MU8	asm20	small_molecule	JNJ525 (CCD JNI)	o|1|JNI201	n|1	n	primary	L	A	9	10	218.4	41	0.557
+5MU8	asm20	small_molecule	JNJ525 (CCD JNI)	o|1|JNI201	o|1	o	secondary	R	B	5	9	173.9	43	0.443
+5MU8	asm21	small_molecule	JNJ525 (CCD JNI)	p|1|JNI201	p|1	p	primary	L	A	8	11	215.5	87	0.621
+5MU8	asm21	small_molecule	JNJ525 (CCD JNI)	p|1|JNI201	q|1	q	secondary	R	B	6	8	131.4	45	0.379
+5MU8	asm21	small_molecule	JNJ525 (CCD JNI)	p|1|JNI202	p|1	p	primary	primary_only	A	1	7	111.7	14	0.811
+5MU8	asm21	small_molecule	JNJ525 (CCD JNI)	p|1|JNI202	q|1	q	minor	other	B	1	1	26.1	1	0.189
+5MU8	asm22	small_molecule	JNJ525 (CCD JNI)	r|1|JNI201	r|1	r	primary	L	A	12	11	211.4	71	0.604
+5MU8	asm22	small_molecule	JNJ525 (CCD JNI)	r|1|JNI201	s|1	s	secondary	R	B	5	9	138.9	27	0.396
+5MU8	asm22	small_molecule	JNJ525 (CCD JNI)	r|1|JNI202	r|1	r	secondary	L	A	1	5	110.8	55	0.474
+5MU8	asm22	small_molecule	JNJ525 (CCD JNI)	r|1|JNI202	s|1	s	primary	R	B	4	8	123.1	32	0.526
+5MU8	asm23	small_molecule	JNJ525 (CCD JNI)	t|1|JNI201	t|1	t	primary	L	A	10	11	209.8	101	0.665
+5MU8	asm23	small_molecule	JNJ525 (CCD JNI)	t|1|JNI201	u|1	u	secondary	R	B	5	6	105.6	43	0.335
+5MU8	asm23	small_molecule	JNJ525 (CCD JNI)	t|1|JNI202	t|1	t	primary	primary_only	A	2	8	167.4	15	0.794
+5MU8	asm23	small_molecule	JNJ525 (CCD JNI)	t|1|JNI202	u|1	u	minor	other	B	1	2	43.4	2	0.206
+5MU8	asm24	small_molecule	JNJ525 (CCD JNI)	v|1|JNI201	v|1	v	primary	L	A	10	12	220.5	35	0.584
+5MU8	asm24	small_molecule	JNJ525 (CCD JNI)	v|1|JNI201	w|1	w	secondary	R	B	5	9	157.4	28	0.416
+5MU8	asm24	small_molecule	JNJ525 (CCD JNI)	v|1|JNI202	v|1	v	secondary	L	A	1	4	96.8	41	0.401
+5MU8	asm24	small_molecule	JNJ525 (CCD JNI)	v|1|JNI202	w|1	w	primary	R	B	4	11	144.9	30	0.599
+6OOZ	asm1	small_molecule	UCB benzimidazole A6Y	C|1|A6Y202	A|1	A	primary	L	A	7	7	89.8	46	0.363
+6OOZ	asm1	small_molecule	UCB benzimidazole A6Y	C|1|A6Y202	B|1	B	tertiary	third	C	7	6	75.3	44	0.305
+6OOZ	asm1	small_molecule	UCB benzimidazole A6Y	C|1|A6Y202	C|1	C	secondary	R	B	8	7	82.0	97	0.332
+6X82	asm1	small_molecule	isoquinoline cpd 4 (UTM)	A|1|UTM901	A|1	A	primary	L	A	11	13	158.6	100	0.366
+6X82	asm1	small_molecule	isoquinoline cpd 4 (UTM)	A|1|UTM901	B|1	B	secondary	R	B	9	9	141.0	92	0.325
+6X82	asm1	small_molecule	isoquinoline cpd 4 (UTM)	A|1|UTM901	C|1	C	tertiary	third	C	7	9	133.8	58	0.309
+6X82	asm2	small_molecule	isoquinoline cpd 4 (UTM)	D|1|UTM201	D|1	D	primary	L	A	11	13	164.3	102	0.375
+6X82	asm2	small_molecule	isoquinoline cpd 4 (UTM)	D|1|UTM201	E|1	E	secondary	R	B	9	9	139.5	90	0.318
+6X82	asm2	small_molecule	isoquinoline cpd 4 (UTM)	D|1|UTM201	F|1	F	tertiary	third	C	6	9	134.5	53	0.307
+7JRA	asm1	small_molecule	quinoline VGY	B|1|VGY301	A|1	A	primary	L	A	8	8	131.0	69	0.38
+7JRA	asm1	small_molecule	quinoline VGY	B|1|VGY301	B|1	B	tertiary	third	C	6	7	97.8	44	0.284
+7JRA	asm1	small_molecule	quinoline VGY	B|1|VGY301	C|1	C	secondary	R	B	8	9	115.8	88	0.336
+9OJO	asm1	small_molecule	compound 1 (A1CB1)	B|1|A1CB14000	A|1	A	secondary	third	C	7	7	132.6	35	0.37
+9OJO	asm1	small_molecule	compound 1 (A1CB1)	B|1|A1CB14000	B|1	B	primary	L	A	9	9	136.2	88	0.38
+9OJO	asm1	small_molecule	compound 1 (A1CB1)	B|1|A1CB14000	C|1	C	tertiary	R	B	7	6	89.5	34	0.25

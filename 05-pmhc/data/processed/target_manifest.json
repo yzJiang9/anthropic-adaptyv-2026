@@ -1,0 +1,474 @@
+{
+ "assay_construct": {
+  "B2M": {
+   "length": 99,
+   "sequence": "IQRTPKIQVYSRHPAENGKSNFLNCYVSGFHPSDIEVDLLKNGERIEKVEHSDLSFSKDWSFYLLYYTEFTPTEKDEYACRVNHVTLSQPKIVKWDRDM",
+   "sha256": "19916695f0fea2713c1617e79f23e054164c645cadbd8c368d7a9f44fdd20624",
+   "uniprot": "P61769",
+   "uniprot_range": "21-119"
+  },
+  "HLA": {
+   "length": 281,
+   "sequence": "GSHSMRYFYTSVSRPGRGEPRFIAVGYVDDTQFVRFDSDAASQRMEPRAPWIEQEGPEYWDQETRNVKAQSQTDRVDLGTLRGYYNQSEDGSHTIQIMYGCDVGPDGRFLRGYRQDAYDGKDYIALNEDLRSWTAADMAAQITKRKWEAAHAAEQQRAYLEGRCVEWLRRYLENGKETLQRTDPPKTHMTHHPISDHEATLRCWALGFYPAEITLTWQRDGEDQTQDTELVETRPAGDGTFQKWAAVVVPSGEEQRYTCHVQHEGLPKPLTLRWELSSQPT",
+   "sha256": "77f7825c0d673572048dadac819f4a73166acc3e1f1fda5ea1b441f247c9ba19",
+   "uniprot": "Q5S3G3",
+   "uniprot_range": "25-305"
+  },
+  "PEPTIDE_G12D": {
+   "length": 10,
+   "sequence": "VVVGADGVGK",
+   "sha256": "6909a59fdaec58efd61388dbac885325f6bc4038d8f5324418fb816791e405af",
+   "uniprot": "P01116",
+   "uniprot_range": "7-16 (G12D)"
+  },
+  "PEPTIDE_WT": {
+   "length": 10,
+   "sequence": "VVVGAGGVGK",
+   "sha256": "c04b93c3d3845086801893b7e2a7af4a67d96ede6225e7b7cee15b0093449b6c",
+   "uniprot": "P01116",
+   "uniprot_range": "7-16"
+  },
+  "mutation": "G12D",
+  "mutation_kras_residue": 12,
+  "mutation_peptide_position": 6
+ },
+ "created_utc": "2026-11-01T08:42:19Z",
+ "provenance": {
+  "challenge_page_sha256": "eac6a7df02007df8f68966ded5abc9036bec0f1c941e04c77e04113bc38dac1f",
+  "challenge_page_snapshot": "rules/raw/challenge_pmhc.html",
+  "challenge_page_url": "https://proteinbase.com/competitions/anthropic-adaptyv-2026/challenges/pmhc",
+  "note": "Assay-construct sequences are parsed from the saved page text; tags (His, Avi) are not shown on the page and are not modelled.",
+  "snapshot_utc": "2026-11-01T08:33:49Z",
+  "uniprot_files": {
+   "P01116": {
+    "path": "data/raw/uniprot/P01116.fasta",
+    "sha256": "be58c42a464baafed08805898078839b0b47b559cec93fdb3cd7f8d95ab95ea6"
+   },
+   "P61769": {
+    "path": "data/raw/uniprot/P61769.fasta",
+    "sha256": "0e4ee90a5d0e1bde555a5c13345e83f81d17429ce56764c661693bfc80cbd0dd"
+   },
+   "Q5S3G3": {
+    "path": "data/raw/uniprot/Q5S3G3.fasta",
+    "sha256": "adcfe4b6749cf58404bc8bc4c09d001dc071c467809daa3610c38898286969ba"
+   }
+  }
+ },
+ "schema_version": 1,
+ "states": {
+  "G12D_7OW4_c1": {
+   "auth": {
+    "B2M": "B",
+    "HLA": "A",
+    "PEPTIDE": "C"
+   },
+   "copy_id": "7OW4_c1",
+   "n_residues_written": {
+    "A": 275,
+    "B": 99,
+    "C": 8
+   },
+   "peptide_state": "G12D",
+   "processed_path": "data/processed/structures/G12D_7OW4_c1.cif",
+   "processed_sha256": "8589f4bfc01c7732ee91d58d3168fd1e6f98e0cadb45fdf2abe272e41b278be5",
+   "source_pdb": "7OW4",
+   "tcr_in_source": false,
+   "variant": "pmhc"
+  },
+  "G12D_7OW4_c2": {
+   "auth": {
+    "B2M": "E",
+    "HLA": "D",
+    "PEPTIDE": "F"
+   },
+   "copy_id": "7OW4_c2",
+   "n_residues_written": {
+    "A": 275,
+    "B": 99,
+    "C": 8
+   },
+   "peptide_state": "G12D",
+   "processed_path": "data/processed/structures/G12D_7OW4_c2.cif",
+   "processed_sha256": "aec6d565fbaa2e5ccecd19aa560450dd44149b0eb39482485f7b63c1742df17a",
+   "source_pdb": "7OW4",
+   "tcr_in_source": false,
+   "variant": "pmhc"
+  },
+  "G12D_7OW4_c3": {
+   "auth": {
+    "B2M": "H",
+    "HLA": "G",
+    "PEPTIDE": "I"
+   },
+   "copy_id": "7OW4_c3",
+   "n_residues_written": {
+    "A": 274,
+    "B": 99,
+    "C": 8
+   },
+   "peptide_state": "G12D",
+   "processed_path": "data/processed/structures/G12D_7OW4_c3.cif",
+   "processed_sha256": "a44e7e8a28335d763fa41a019f67e4cfb16ede5d1d0fe910d493f73ce8aa9ea0",
+   "source_pdb": "7OW4",
+   "tcr_in_source": false,
+   "variant": "pmhc"
+  },
+  "G12D_7OW4_c4": {
+   "auth": {
+    "B2M": "K",
+    "HLA": "J",
+    "PEPTIDE": "L"
+   },
+   "copy_id": "7OW4_c4",
+   "n_residues_written": {
+    "A": 274,
+    "B": 99,
+    "C": 8
+   },
+   "peptide_state": "G12D",
+   "processed_path": "data/processed/structures/G12D_7OW4_c4.cif",
+   "processed_sha256": "4752a825b96414b1a129b572148efb872655a0f2f3a3dda8cae63914c34a438f",
+   "source_pdb": "7OW4",
+   "tcr_in_source": false,
+   "variant": "pmhc"
+  },
+  "G12D_7OW6_c1": {
+   "auth": {
+    "B2M": "B",
+    "HLA": "A",
+    "PEPTIDE": "C"
+   },
+   "copy_id": "7OW6_c1",
+   "n_residues_written": {
+    "A": 275,
+    "B": 99,
+    "C": 10
+   },
+   "peptide_state": "G12D",
+   "processed_path": "data/processed/structures/G12D_7OW6_c1.cif",
+   "processed_sha256": "8565f44f9d8a47e9566ef26d724af1c1907407162b02048e8f22ae5e95198aed",
+   "source_pdb": "7OW6",
+   "tcr_in_source": true,
+   "variant": "pmhc"
+  },
+  "NOPEP_7OW6_c1": {
+   "auth": {
+    "B2M": "B",
+    "HLA": "A",
+    "PEPTIDE": "C"
+   },
+   "copy_id": "7OW6_c1",
+   "n_residues_written": {
+    "A": 275,
+    "B": 99
+   },
+   "peptide_state": "none",
+   "processed_path": "data/processed/structures/NOPEP_7OW6_c1.cif",
+   "processed_sha256": "a5a5587140a8b8acf74d403b491d871dc6094926a645363ce15bcdd8b46025a1",
+   "source_pdb": "7OW6",
+   "tcr_in_source": true,
+   "variant": "nopep"
+  },
+  "WT_7OW3_c1": {
+   "auth": {
+    "B2M": "B",
+    "HLA": "A",
+    "PEPTIDE": "C"
+   },
+   "copy_id": "7OW3_c1",
+   "n_residues_written": {
+    "A": 274,
+    "B": 99,
+    "C": 10
+   },
+   "peptide_state": "WT",
+   "processed_path": "data/processed/structures/WT_7OW3_c1.cif",
+   "processed_sha256": "3388b850c41460d2eb3a9d058b830ea98284441db2c822a913a8721dd59d8366",
+   "source_pdb": "7OW3",
+   "tcr_in_source": false,
+   "variant": "pmhc"
+  },
+  "WT_7OW3_c2": {
+   "auth": {
+    "B2M": "E",
+    "HLA": "D",
+    "PEPTIDE": "F"
+   },
+   "copy_id": "7OW3_c2",
+   "n_residues_written": {
+    "A": 274,
+    "B": 99,
+    "C": 7
+   },
+   "peptide_state": "WT",
+   "processed_path": "data/processed/structures/WT_7OW3_c2.cif",
+   "processed_sha256": "d8508247dfe65f864822712bc5186d9dab3a09bcd5edc769ec58357d80475150",
+   "source_pdb": "7OW3",
+   "tcr_in_source": false,
+   "variant": "pmhc"
+  },
+  "WT_7OW3_c3": {
+   "auth": {
+    "B2M": "H",
+    "HLA": "G",
+    "PEPTIDE": "I"
+   },
+   "copy_id": "7OW3_c3",
+   "n_residues_written": {
+    "A": 274,
+    "B": 99,
+    "C": 6
+   },
+   "peptide_state": "WT",
+   "processed_path": "data/processed/structures/WT_7OW3_c3.cif",
+   "processed_sha256": "bf569423cc829c9bc97cc145f27c2105dcb4d5b3f94d60b82bd958e3824bbbfb",
+   "source_pdb": "7OW3",
+   "tcr_in_source": false,
+   "variant": "pmhc"
+  },
+  "WT_7OW3_c4": {
+   "auth": {
+    "B2M": "K",
+    "HLA": "J",
+    "PEPTIDE": "L"
+   },
+   "copy_id": "7OW3_c4",
+   "n_residues_written": {
+    "A": 275,
+    "B": 99,
+    "C": 10
+   },
+   "peptide_state": "WT",
+   "processed_path": "data/processed/structures/WT_7OW3_c4.cif",
+   "processed_sha256": "3724a91afdf4d3951543ade46756c40f66f2745a03879d0e28ae659ff71705c8",
+   "source_pdb": "7OW3",
+   "tcr_in_source": false,
+   "variant": "pmhc"
+  },
+  "WT_7OW5_c1": {
+   "auth": {
+    "B2M": "B",
+    "HLA": "A",
+    "PEPTIDE": "C"
+   },
+   "copy_id": "7OW5_c1",
+   "n_residues_written": {
+    "A": 274,
+    "B": 99,
+    "C": 10
+   },
+   "peptide_state": "WT",
+   "processed_path": "data/processed/structures/WT_7OW5_c1.cif",
+   "processed_sha256": "6c364ce9be5696ef411cb473445a24efa3116644314506624d7b07e1591c2856",
+   "source_pdb": "7OW5",
+   "tcr_in_source": true,
+   "variant": "pmhc"
+  }
+ },
+ "structures": {
+  "7OW3": {
+   "copies": [
+    {
+     "b2m_chain": "B",
+     "contacts_hla_b2m": 526,
+     "contacts_pep_hla": 293,
+     "copy_id": "7OW3_c1",
+     "hla_chain": "A",
+     "label_asym": {
+      "B2M": "B",
+      "HLA": "A",
+      "PEPTIDE": "C"
+     },
+     "peptide_chain": "C"
+    },
+    {
+     "b2m_chain": "E",
+     "contacts_hla_b2m": 513,
+     "contacts_pep_hla": 270,
+     "copy_id": "7OW3_c2",
+     "hla_chain": "D",
+     "label_asym": {
+      "B2M": "E",
+      "HLA": "D",
+      "PEPTIDE": "F"
+     },
+     "peptide_chain": "F"
+    },
+    {
+     "b2m_chain": "H",
+     "contacts_hla_b2m": 480,
+     "contacts_pep_hla": 245,
+     "copy_id": "7OW3_c3",
+     "hla_chain": "G",
+     "label_asym": {
+      "B2M": "H",
+      "HLA": "G",
+      "PEPTIDE": "I"
+     },
+     "peptide_chain": "I"
+    },
+    {
+     "b2m_chain": "K",
+     "contacts_hla_b2m": 522,
+     "contacts_pep_hla": 301,
+     "copy_id": "7OW3_c4",
+     "hla_chain": "J",
+     "label_asym": {
+      "B2M": "K",
+      "HLA": "J",
+      "PEPTIDE": "L"
+     },
+     "peptide_chain": "L"
+    }
+   ],
+   "entity_roles": {
+    "1": "HLA",
+    "2": "B2M",
+    "3": "PEPTIDE"
+   },
+   "has_tcr": false,
+   "n_copies": 4,
+   "path": "data/raw/structures/7OW3.cif",
+   "peptide_state": "WT",
+   "resolution": 2.46,
+   "sha256": "eb49401962ff5aed16b6a0942124ab3d98fcf90296da012e72311e4a5a4b11fd",
+   "url": "https://files.rcsb.org/download/7OW3.cif"
+  },
+  "7OW4": {
+   "copies": [
+    {
+     "b2m_chain": "B",
+     "contacts_hla_b2m": 559,
+     "contacts_pep_hla": 331,
+     "copy_id": "7OW4_c1",
+     "hla_chain": "A",
+     "label_asym": {
+      "B2M": "B",
+      "HLA": "A",
+      "PEPTIDE": "C"
+     },
+     "peptide_chain": "C"
+    },
+    {
+     "b2m_chain": "E",
+     "contacts_hla_b2m": 566,
+     "contacts_pep_hla": 319,
+     "copy_id": "7OW4_c2",
+     "hla_chain": "D",
+     "label_asym": {
+      "B2M": "E",
+      "HLA": "D",
+      "PEPTIDE": "F"
+     },
+     "peptide_chain": "F"
+    },
+    {
+     "b2m_chain": "H",
+     "contacts_hla_b2m": 559,
+     "contacts_pep_hla": 320,
+     "copy_id": "7OW4_c3",
+     "hla_chain": "G",
+     "label_asym": {
+      "B2M": "H",
+      "HLA": "G",
+      "PEPTIDE": "I"
+     },
+     "peptide_chain": "I"
+    },
+    {
+     "b2m_chain": "K",
+     "contacts_hla_b2m": 583,
+     "contacts_pep_hla": 330,
+     "copy_id": "7OW4_c4",
+     "hla_chain": "J",
+     "label_asym": {
+      "B2M": "K",
+      "HLA": "J",
+      "PEPTIDE": "L"
+     },
+     "peptide_chain": "L"
+    }
+   ],
+   "entity_roles": {
+    "1": "HLA",
+    "2": "B2M",
+    "3": "PEPTIDE"
+   },
+   "has_tcr": false,
+   "n_copies": 4,
+   "path": "data/raw/structures/7OW4.cif",
+   "peptide_state": "G12D",
+   "resolution": 1.81,
+   "sha256": "26af06049f32a9d626d015800443f3545220b37815c871daa579cd66842a2bdb",
+   "url": "https://files.rcsb.org/download/7OW4.cif"
+  },
+  "7OW5": {
+   "copies": [
+    {
+     "b2m_chain": "B",
+     "contacts_hla_b2m": 441,
+     "contacts_pep_hla": 290,
+     "copy_id": "7OW5_c1",
+     "hla_chain": "A",
+     "label_asym": {
+      "B2M": "B",
+      "HLA": "A",
+      "PEPTIDE": "C"
+     },
+     "peptide_chain": "C"
+    }
+   ],
+   "entity_roles": {
+    "1": "HLA",
+    "2": "B2M",
+    "3": "PEPTIDE",
+    "4": "TCR",
+    "5": "TCR"
+   },
+   "has_tcr": true,
+   "n_copies": 1,
+   "path": "data/raw/structures/7OW5.cif",
+   "peptide_state": "WT",
+   "resolution": 2.58,
+   "sha256": "e7600f194cdb4e3eb33034fd34f4cc5d1924cff9073f0324ffaec7b23d0cd171",
+   "url": "https://files.rcsb.org/download/7OW5.cif"
+  },
+  "7OW6": {
+   "copies": [
+    {
+     "b2m_chain": "B",
+     "contacts_hla_b2m": 454,
+     "contacts_pep_hla": 329,
+     "copy_id": "7OW6_c1",
+     "hla_chain": "A",
+     "label_asym": {
+      "B2M": "B",
+      "HLA": "A",
+      "PEPTIDE": "C"
+     },
+     "peptide_chain": "C"
+    }
+   ],
+   "entity_roles": {
+    "1": "HLA",
+    "2": "B2M",
+    "3": "PEPTIDE",
+    "4": "TCR",
+    "5": "TCR"
+   },
+   "has_tcr": true,
+   "n_copies": 1,
+   "path": "data/raw/structures/7OW6.cif",
+   "peptide_state": "G12D",
+   "resolution": 2.64,
+   "sha256": "8ce7adf9495d3d8c7d79da690bba9be08f1aee83ba63b409e8b2a0cb35957b0e",
+   "url": "https://files.rcsb.org/download/7OW6.cif"
+  }
+ },
+ "uniprot_crosscheck": {
+  "b2m_equals_P61769_21_119": true,
+  "g12d_is_single_substitution_at_peptide_pos6": true,
+  "hla_equals_Q5S3G3_25_305": true,
+  "wt_peptide_equals_P01116_7_16": true
+ }
+}

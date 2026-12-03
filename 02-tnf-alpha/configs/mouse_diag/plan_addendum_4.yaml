@@ -1,0 +1,7 @@
+# Plan addendum 4 (mouse track). Written 2026-10-08 ~05:46Z, after the A1 (chains_template) log lines showed ptm ~0.39 and before any A1 result was analysed:
+# the pre-registered rules had no category for 'the factor breaks the predictor itself'. Added (descriptive, applies to every factor alike):
+classification_additions:
+  human_control_collapse: >
+    flag = (mean human ipSAE of the 12 human binders falls by >= 0.15 relative to the baseline of the same predictor) OR (human PASS count of the 12 binders falls by >= 4).
+    A factor with the flag can never be called IMPROVES_*; it is labelled DEGRADES_PREDICTOR (human control collapses). Its mouse R / FP are then uninformative
+    (a predictor that no longer recognises the 12 human binders cannot say anything about mouse).

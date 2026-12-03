@@ -1,0 +1,926 @@
+# Evidence catalogue behind the molecular-format decision records (hand-written authoring source).
+#
+# `python -m glp1r_design.rules build-decisions` fills url / retrieved_utc / sha256 from the saved snapshot, REFUSES any quote that is not
+# found verbatim (modulo typography) in the saved text of its source, REFUSES any 'unknown' item whose search patterns match, and writes
+# configs/format_decisions/<family>.json. Nothing here is experimental evidence about any design.
+#
+# status   documented = the sentence/number is in the cited source;  inferred = a reasoned consequence of documented items (stated in
+#          `note`);  unknown = looked for and not found (reproducible negative search).
+# scope    challenge_03 (organiser's own Proteinbase pages only) | adaptyv_standard_platform (Adaptyv documentation / data of its normal
+#          service: NOT confirmed for this challenge) | reagent | general_biochemistry | native_glp1 | organiser_rules | public_data
+# tier     primary (organiser / vendor / literature) | secondary (third-party mirror) | derived (computed from public data)
+schema: glp1r.format_evidence_catalog/1
+
+items:
+  # ===================================================================== Q1  sequence -> tested protein
+  - id: E01
+    question: 1
+    topic: construct_default
+    status: documented
+    scope: adaptyv_standard_platform
+    source_tier: primary
+    source: adaptyv_doc_construct_tag_design
+    claim: >-
+      Adaptyv's standard service takes a bare sequence (no tags needed) and appends a standard tag construct before expression.
+    quote: >-
+      You submit your binder as a bare sequence (no tags needed). Before expression, we append a standard tag construct that handles
+      three jobs at once: expression quantification, purification, and immobilization on the assay instrument.
+    note: Documented for the standard service; the challenge pages do not say that the competition uses the same construct (see E20).
+
+  - id: E02
+    question: 1
+    topic: tag_position_default
+    status: documented
+    scope: adaptyv_standard_platform
+    source_tier: primary
+    source: adaptyv_doc_construct_tag_design
+    claim: The standard tag construct is appended at the C-terminus of the binder through flexible GGGS linkers.
+    quote: >-
+      By default we append the following to the C-terminus of your binder, connected by flexible GGGS linkers
+
+  - id: E03
+    question: 1
+    topic: tag_sequence
+    status: documented
+    scope: adaptyv_standard_platform
+    source_tier: primary
+    source: adaptyv_doc_binding_characterization
+    claim: >-
+      The full appended C-terminal tail is the 64-residue sequence GGGSGGGS-RDHMVLHEYVNAAGIT (split-GFP11)-GGGSGGGS-GGSAWSHPQFEK-
+      GGGSGGGS-GGSAWSHPQFEK (two Strep-tag II copies); Adaptyv asks that all of it be included when modelling the tagged construct.
+    quote: >-
+      The full C-terminal tag, starting with the GGGSGGGS linker that joins it to your protein, is
+      `GGGSGGGSRDHMVLHEYVNAAGITGGGSGGGSGGSAWSHPQFEKGGGSGGGSGGSAWSHPQFEK`. Include all of it when you model the tagged construct.
+
+  - id: E04
+    question: 1
+    topic: sequence_as_submitted
+    status: documented
+    scope: adaptyv_standard_platform
+    source_tier: primary
+    source: adaptyv_doc_supported_formats
+    claim: The platform expresses the submitted sequence exactly as given, plus the standard tag; it does not clone designs into scaffolds.
+    quote: No. You submit the full sequence you want expressed and we express exactly that, plus the standard tag described in
+
+  - id: E05
+    question: 1
+    topic: tag_not_cleaved
+    status: documented
+    scope: adaptyv_standard_platform
+    source_tier: primary
+    source: adaptyv_doc_split_gfp
+    claim: Tags are not cleaved between expression and the binding assay; binding is measured on the tagged protein.
+    quote: >-
+      Yes. We do not cleave the tag between expression and binding, so the reported binding data is measured on the tagged protein.
+
+  - id: E06
+    question: 1
+    topic: expression_system
+    status: documented
+    scope: adaptyv_standard_platform
+    source_tier: primary
+    source: adaptyv_doc_cell_free_expression
+    claim: Designs are made in a fully reconstituted cell-free E. coli transcription-translation system from linear dsDNA (T7 RNA polymerase).
+    quote: >-
+      Adaptyv uses a fully reconstituted, cell-free protein expression system made from individually purified components of the E. coli
+      transcription–translation machinery.
+
+  - id: E07
+    question: 1
+    topic: dna_design
+    status: documented
+    scope: adaptyv_standard_platform
+    source_tier: primary
+    source: adaptyv_doc_bli_methods
+    claim: >-
+      DNA is designed by reverse-translating the protein sequence with codon optimisation; the 3' fragment carries linker and tags and is
+      assembled with the design gene fragment (no mention of a start codon or N-terminal element).
+    quote: >-
+      DNA constructs encoding the ligands, each fused to a C-terminal assay tag, were designed by reverse-translating the target protein
+      sequences.
+
+  - id: E08
+    question: 1
+    topic: pure_composition
+    status: documented
+    scope: general_biochemistry
+    source_tier: primary
+    source: pmc_pure_system_review
+    claim: >-
+      A peer-reviewed review of the PURE cell-free system lists methionyl-tRNA formyltransferase and the formyl donor 10-formyl-tetrahydrofolate
+      among its components (the initiator is N-formyl-Met); it lists no peptide deformylase, methionine aminopeptidase or signal peptidase.
+    quote: >-
+      4500 U/mL methionyl-tRNA-formyltransferase, and 2 U/mL pyrophosphatase). Maintaining the PURE system’s reactions also requires energy
+      and other component buffers
+    search:
+      patterns: ['deformylase', 'aminopeptidase', 'signal peptidase']
+      sources: [pmc_pure_system_review]
+    note: Statement about the generic PURE system as reviewed, not a statement about Adaptyv's exact reaction mix.
+
+  - id: E09
+    question: 1
+    topic: pure_type_system
+    status: inferred
+    scope: adaptyv_standard_platform
+    source_tier: primary
+    source: adaptyv_doc_cell_free_expression
+    claim: >-
+      Adaptyv describes its system as a PURE system, so the generic PURE properties of E08 are expected to apply; Adaptyv lists no
+      deformylase or aminopeptidase among its components.
+    quote: By using full-length dsDNA with the PURE system, Adaptyv accelerates the design-test-learn loop
+    note: >-
+      Inference only: Adaptyv's component list (ribosomes, tRNAs and synthetases, transcription and translation factors, T7 RNA polymerase,
+      nucleotides, amino acids, energy sources, DsbC, glutathione) is generic and does not name every enzyme.
+    search:
+      patterns: ['deformylase', 'aminopeptidase', 'signal peptidase', 'formyl']
+      sources: [adaptyv_doc_cell_free_expression, adaptyv_docs_llms_full]
+
+  - id: E10
+    question: 1
+    topic: start_codon_supplied
+    status: inferred
+    scope: public_data
+    source_tier: derived
+    source: proteinbase_dataset_csv
+    derived: {path: derived/proteinbase_dataset_stats.json, kind: initial_residue_le50}
+    claim_template: >-
+      Public Proteinbase table (designs <= 50 aa with an expression call): {n_not_M_expressed} of {n_not_M} designs whose listed sequence
+      does NOT begin with Met have a positive expression call ({not_M_pct:.1f}%), versus {n_M_expressed} of {n_M} that begin with Met
+      ({M_pct:.1f}%). Expression is read through the C-terminal split-GFP11 tag, so translation must start upstream of residue 1 for
+      designs without an initial Met: the platform supplies a start codon (and therefore at least an N-terminal Met) for such designs.
+    note: >-
+      Inference. Does not show whether Met is retained, formylated or removed, nor what the platform does with a design that already
+      begins with Met. The table is not a random sample and mixes many campaigns.
+
+  - id: E11
+    question: 1
+    topic: tested_form_n_terminus
+    status: unknown
+    scope: challenge_03
+    source_tier: primary
+    source: proteinbase_challenge_glp1r
+    claim: >-
+      No public statement says whether an initiator Met is added, kept, formylated or removed, or whether any other N-terminal residue
+      or tag is present, for designs tested in Challenge 03 (or anywhere on Adaptyv's documentation, blog or the competition pages).
+    search:
+      patterns: ['methionine', '\bMet\b', 'start codon', '\bATG\b', 'initiator', 'formyl', 'N-terminal M\b', 'signal peptide',
+                 'deformylase', 'aminopeptidase', 'leading M\b']
+      sources: [proteinbase_challenge_glp1r, proteinbase_competition_terms, proteinbase_competition_main, adaptyv_docs_llms_full,
+                adaptyv_services_binding, adaptyv_services_expression, adaptyv_blog_anthropic_case_study, adaptyv_blog_novelty]
+    note: Negative search over the saved visible text of the listed sources (the three organiser pages and Adaptyv's documentation/blog).
+
+  # ===================================================================== Q2  termini exposure, immobilised side
+  - id: E12
+    question: 2
+    topic: immobilised_side
+    status: documented
+    scope: adaptyv_standard_platform
+    source_tier: primary
+    source: adaptyv_doc_construct_tag_design
+    claim: >-
+      In Adaptyv's BLI/SPR binding service the Twin-Strep tag captures the design as the immobilised ligand on a Strep-Tactin surface;
+      the target is the analyte in solution.
+    quote: >-
+      On both, the Twin-Strep-tag is the capture handle: it immobilizes your binder as the ligand on a Strep-Tactin surface
+
+  - id: E13
+    question: 2
+    topic: immobilised_side
+    status: documented
+    scope: adaptyv_standard_platform
+    source_tier: primary
+    source: adaptyv_services_binding
+    file: raw
+    claim: Adaptyv's service page states which partner is immobilised in its binding assay.
+    quote: We immobilize the protein design. The target protein is in solution.
+
+  - id: E14
+    question: 2
+    topic: immobilised_side
+    status: documented
+    scope: adaptyv_standard_platform
+    source_tier: primary
+    source: anthropic_claude_protein_design_report_pdf
+    claim: >-
+      An Anthropic technical report (Aug 2026) describing 1,320 designs tested at Adaptyv confirms the same orientation for that campaign:
+      cell-free expressed designs immobilised on the sensor, target in solution.
+    quote: >-
+      synthesis and immobilized it on the sensor, one design copy per site, with the target in solution as analyte
+
+  - id: E15
+    question: 2
+    topic: immobilised_side
+    status: documented
+    scope: adaptyv_standard_platform
+    source_tier: primary
+    source: adaptyv_doc_target_proteins
+    claim: Adaptyv's target-supply rules are written around the binder being immobilised through its own tag.
+    quote: Tags on the target matter, because our binders are immobilized through their own tag.
+
+  - id: E16
+    question: 2
+    topic: binding_format_challenge_03
+    status: inferred
+    scope: challenge_03
+    source_tier: primary
+    source: proteinbase_challenge_glp1r
+    claim: >-
+      For Challenge 03 the design is expected to be the immobilised ligand (via its C-terminal tail) and the detergent-solubilised receptor
+      the analyte, but the challenge page only says the affinity is measured 'using the human receptor, supplied in detergent'.
+    quote: We'll measure its binding affinity using the human receptor, supplied in detergent.
+    note: Inference from E12-E15; the challenge pages state neither instrument (BLI/SPR), orientation, receptor concentrations nor running buffer.
+
+  - id: E17
+    question: 2
+    topic: binding_format_unstated
+    status: unknown
+    scope: challenge_03
+    source_tier: primary
+    source: proteinbase_challenge_glp1r
+    claim: >-
+      The challenge pages do not name the binding instrument, the immobilised partner, the receptor concentration series or the running
+      buffer for Challenge 03.
+    search:
+      patterns: ['\bBLI\b', '\bSPR\b', 'biolayer', 'surface plasmon', 'immobili', 'analyte', 'sensor', 'Strep']
+      sources: [proteinbase_challenge_glp1r, proteinbase_competition_terms, proteinbase_competition_main]
+
+  - id: E18
+    question: 2
+    topic: tag_position_option
+    status: documented
+    scope: adaptyv_standard_platform
+    source_tier: primary
+    source: adaptyv_doc_construct_tag_design
+    claim: >-
+      C-terminal placement is the default; N-terminal placement can be requested in the standard service (at submission), but no such
+      option is documented for the competition.
+    quote: >-
+      C-terminal is the default. In our hands it gives the most consistent expression across protein types. You can request N-terminal
+      placement instead if the C-terminus is functionally important for your design; just flag it at submission.
+
+  - id: E19
+    question: 2
+    topic: tag_position_policy
+    status: documented
+    scope: adaptyv_standard_platform
+    source_tier: primary
+    source: adaptyv_doc_affinity_tag_purification
+    claim: Adaptyv uses C-terminal tags for about 90% of proteins; N-terminal placement is on request through the Foundry portal.
+    quote: >-
+      C-terminal placement (default): We use C-terminal tags for 90% of proteins because the tag only gets expressed if the entire
+      protein gets expressed.
+
+  - id: E20
+    question: 2
+    topic: tested_form_c_terminus
+    status: inferred
+    scope: challenge_03
+    source_tier: primary
+    source: proteinbase_challenge_glp1r
+    claim: >-
+      The Challenge 03 submission CSV has only name, sequence and molecule_class columns (no tag-position field), so the default
+      (C-terminal) tail is the expected form for every design; this is not stated for the competition.
+    quote: >-
+      Submit your designs as a CSV ordered by how you would rank your molecules (top row higher) with, at minimum, the following columns:
+    note: Inference from the CSV schema and E18-E19.
+
+  - id: E21
+    question: 2
+    topic: standard_running_buffer
+    status: documented
+    scope: adaptyv_standard_platform
+    source_tier: primary
+    source: adaptyv_doc_bli_methods
+    claim: >-
+      Adaptyv's standard BLI running buffer contains 0.2% Tween-20 and no DDM/CHS; the buffer used for the detergent-solubilised GLP1R
+      is not documented.
+    quote: 'Running buffer was 10 mM HEPES, 150 mM NaCl, 3 mM EDTA, 0.2% Tween-20, pH 7.4.'
+
+  - id: E22
+    question: 2
+    topic: native_terminal_sensitivity
+    status: documented
+    scope: native_glp1
+    source_tier: primary
+    source: pubmed_2684616_efetch
+    claim: >-
+      For native GLP-1 in the isolated perfused rat pancreas, N-terminal extension by one residue (GLP-1(6-37) amide) or truncation by
+      one residue (8-37) abolished insulinotropic activity at 10 nM, whereas 0.1-1 nM GLP-1(7-37) amide was active.
+    quote: >-
+      GLP-1(7-37) amide elicited a clear insulinotropic activity at 0.1 or 1 nM with the perfusate containing 5.5 mM glucose and 5 mM
+      arginine, while 10 nM GLP-1-(1-37) amide, -(6-37) amide, and -(8-37) amide did not.
+    note: >-
+      Evidence about the native hormone (Suzuki et al., Endocrinology 1989; PMID 2684616), not about de novo activation segments; it
+      motivates, but does not decide, the N-terminal sensitivity analysis.
+
+  - id: E23
+    question: 2
+    topic: native_terminal_sensitivity
+    status: documented
+    scope: native_glp1
+    source_tier: primary
+    source: pubmed_2684616_efetch
+    claim: >-
+      The same study concludes that His7 as a FREE N-terminal amino acid is very important for native GLP-1 activity, while C-terminal
+      amidation and the last three residues are less important.
+    quote: >-
+      From these results it is concluded that histidine at position 7 of GLP-1 as a free N-terminal amino acid is very important in
+      GLP-1's insulinotropic activity and probably in glucagon-inhibiting activity, and that C-terminal amidation and three C-terminal
+      amino acids are less important for these activities.
+
+  # ===================================================================== Q3  minimum length, short peptides
+  - id: E24
+    question: 3
+    topic: platform_length_range
+    status: documented
+    scope: adaptyv_standard_platform
+    source_tier: primary
+    source: adaptyv_doc_supported_formats
+    claim: The standard service supports constructs of roughly 8 to 700 amino acids; peptides are run routinely, the shortest with measured binding being 8 aa.
+    quote: Constructs of roughly 8 to 700 amino acids are supported.
+
+  - id: E25
+    question: 3
+    topic: platform_length_range
+    status: documented
+    scope: adaptyv_standard_platform
+    source_tier: primary
+    source: adaptyv_doc_supported_formats
+    claim: Peptide format row of the supported-formats table.
+    quote: Run routinely. The shortest design we have measured binding on is 8 amino acids.
+
+  - id: E26
+    question: 3
+    topic: yield_warning
+    status: documented
+    scope: adaptyv_standard_platform
+    source_tier: primary
+    source: adaptyv_doc_expression
+    claim: >-
+      Another Adaptyv page gives a narrower range (roughly 50 to 700 aa) and warns that very short peptides are usually limited by yield
+      rather than folding; this contradicts the 8-700 aa statement of E24.
+    quote: >-
+      We support roughly 50 to 700 amino acids, covering antibody-derived formats, engineered scaffolds, and de novo proteins. Longer
+      constructs cost more to synthesize; very short peptides are usually limited by yield rather than folding.
+
+  - id: E27
+    question: 3
+    topic: challenge_length_limits
+    status: documented
+    scope: challenge_03
+    source_tier: primary
+    source: proteinbase_challenge_glp1r
+    claim: The challenge allows single-chain proteins of 10 to 250 amino acids.
+    quote: For single chain proteins, the minimum length is 10 amino acids and the maximum length is 250 amino acids.
+
+  - id: E28
+    question: 3
+    topic: size_categories
+    status: documented
+    scope: challenge_03
+    source_tier: primary
+    source: proteinbase_challenge_glp1r
+    claim: The organisers stratify results by size; designs below 40 aa are 'protein microbinders' and 40-100 aa 'protein minibinders'.
+    quote: >-
+      Protein microbinders: Proteins consisting of <40 amino acids
+
+  - id: E29
+    question: 3
+    topic: short_peptide_expression
+    status: documented
+    scope: public_data
+    source_tier: derived
+    source: proteinbase_dataset_csv
+    derived: {path: derived/proteinbase_dataset_stats.json, kind: by_length, length_min: 10, length_max: 20}
+    claim_template: >-
+      Public Proteinbase table (Adaptyv experiments of many campaigns; not GLP1R, not this competition): {n_expressed_any_replicate} of
+      {n_with_expression_call} designs of {length_min}-{length_max} aa have a positive split-GFP-based expression call
+      ({expressed_pct:.1f}%, Wilson 95% interval {wilson_lo_pct:.1f}-{wilson_hi_pct:.1f}%).
+
+  - id: E30
+    question: 3
+    topic: short_peptide_expression
+    status: documented
+    scope: public_data
+    source_tier: derived
+    source: proteinbase_dataset_csv
+    derived: {path: derived/proteinbase_dataset_stats.json, kind: by_length, length_min: 21, length_max: 30}
+    claim_template: >-
+      Same table, {length_min}-{length_max} aa: {n_expressed_any_replicate} of {n_with_expression_call} expressed ({expressed_pct:.1f}%,
+      Wilson 95% interval {wilson_lo_pct:.1f}-{wilson_hi_pct:.1f}%).
+
+  - id: E31
+    question: 3
+    topic: short_peptide_expression
+    status: documented
+    scope: public_data
+    source_tier: derived
+    source: proteinbase_dataset_csv
+    derived: {path: derived/proteinbase_dataset_stats.json, kind: by_length, length_min: 31, length_max: 40}
+    claim_template: >-
+      Same table, {length_min}-{length_max} aa: {n_expressed_any_replicate} of {n_with_expression_call} expressed ({expressed_pct:.1f}%,
+      Wilson 95% interval {wilson_lo_pct:.1f}-{wilson_hi_pct:.1f}%).
+
+  - id: E32
+    question: 3
+    topic: short_peptide_expression
+    status: documented
+    scope: public_data
+    source_tier: derived
+    source: proteinbase_dataset_csv
+    derived: {path: derived/proteinbase_dataset_stats.json, kind: by_length, length_min: 41, length_max: 50}
+    claim_template: >-
+      Same table, {length_min}-{length_max} aa: {n_expressed_any_replicate} of {n_with_expression_call} expressed ({expressed_pct:.1f}%,
+      Wilson 95% interval {wilson_lo_pct:.1f}-{wilson_hi_pct:.1f}%).
+
+  - id: E33
+    question: 3
+    topic: compact_expression
+    status: documented
+    scope: public_data
+    source_tier: derived
+    source: proteinbase_dataset_csv
+    derived: {path: derived/proteinbase_dataset_stats.json, kind: by_length, length_min: 51, length_max: 60}
+    claim_template: >-
+      Same table, {length_min}-{length_max} aa: {n_expressed_any_replicate} of {n_with_expression_call} expressed ({expressed_pct:.1f}%,
+      Wilson 95% interval {wilson_lo_pct:.1f}-{wilson_hi_pct:.1f}%).
+
+  - id: E34
+    question: 3
+    topic: compact_expression
+    status: documented
+    scope: public_data
+    source_tier: derived
+    source: proteinbase_dataset_csv
+    derived: {path: derived/proteinbase_dataset_stats.json, kind: by_length, length_min: 61, length_max: 80}
+    claim_template: >-
+      Same table, {length_min}-{length_max} aa: {n_expressed_any_replicate} of {n_with_expression_call} expressed ({expressed_pct:.1f}%,
+      Wilson 95% interval {wilson_lo_pct:.1f}-{wilson_hi_pct:.1f}%).
+
+  - id: E35
+    question: 3
+    topic: compact_expression
+    status: documented
+    scope: public_data
+    source_tier: derived
+    source: proteinbase_dataset_csv
+    derived: {path: derived/proteinbase_dataset_stats.json, kind: by_length, length_min: 81, length_max: 100}
+    claim_template: >-
+      Same table, {length_min}-{length_max} aa: {n_expressed_any_replicate} of {n_with_expression_call} expressed ({expressed_pct:.1f}%,
+      Wilson 95% interval {wilson_lo_pct:.1f}-{wilson_hi_pct:.1f}%).
+
+  - id: E36
+    question: 3
+    topic: short_peptide_yield
+    status: documented
+    scope: public_data
+    source_tier: derived
+    source: proteinbase_dataset_csv
+    derived: {path: derived/proteinbase_dataset_stats.json, kind: yield_by_length, length_min: 21, length_max: 30}
+    claim_template: >-
+      Same table, split-GFP expression yield for {length_min}-{length_max} aa: n = {n_with_yield} designs with a yield value, median
+      {yield_median:.0f} ug/ml (n is small: the yield warning of E26 can be neither confirmed nor excluded for this length).
+
+  - id: E37
+    question: 3
+    topic: yield_typical
+    status: documented
+    scope: adaptyv_standard_platform
+    source_tier: primary
+    source: adaptyv_doc_cell_free_expression
+    claim: Adaptyv quotes typical cell-free yields for scFvs and small de novo proteins only; none is given for peptides.
+    quote: 'Typical yield: 50-300 µg/mL for scFvs and 50-600 µg/mL for small de novo proteins.'
+
+  - id: E38
+    question: 3
+    topic: sequence_expression_advice
+    status: documented
+    scope: adaptyv_standard_platform
+    source_tier: primary
+    source: adaptyv_doc_improve_expression
+    claim: >-
+      Adaptyv advises against long hydrophobic patches because they often drive aggregation; a design with a long hydrophobic
+      activation segment may be in tension with this advice (reasoning, not a documented outcome).
+    quote: >-
+      High hydrophobic content and long hydrophobic patches often drive aggregation. Prefer balanced hydropathy and short, flexible
+      linkers between domains.
+
+  # ===================================================================== Q4  modifications
+  - id: E39
+    question: 4
+    topic: canonical_only
+    status: documented
+    scope: adaptyv_standard_platform
+    source_tier: primary
+    source: adaptyv_doc_cell_free_expression
+    claim: The standard cell-free system uses the 20 canonical amino acids; non-canonical residues need specialised, non-standard protocols.
+    quote: >-
+      Our standard PURE system uses the 20 canonical amino acids
+
+  - id: E40
+    question: 4
+    topic: noncanonical
+    status: documented
+    scope: adaptyv_standard_platform
+    source_tier: primary
+    source: adaptyv_doc_cell_free_expression
+    claim: Non-canonical incorporation is described as possible only with specialised protocols (to be discussed with Adaptyv); nothing for the competition.
+    quote: Non-canonical amino acid incorporation is possible but requires specialized protocols
+
+  - id: E41
+    question: 4
+    topic: disulfides
+    status: documented
+    scope: adaptyv_standard_platform
+    source_tier: primary
+    source: adaptyv_doc_cell_free_expression
+    claim: Disulfide-bonded peptides are supported through DsbC and a glutathione redox couple.
+    quote: 'Disulfide-bonded peptides: Supported through DsbC and glutathione system'
+
+  - id: E42
+    question: 4
+    topic: cyclisation
+    status: documented
+    scope: adaptyv_standard_platform
+    source_tier: primary
+    source: adaptyv_doc_cell_free_expression
+    claim: Cyclic peptides need post-translational chemistry and custom development.
+    quote: Traditional cyclic peptides require post-translational cyclization
+
+  - id: E43
+    question: 4
+    topic: glycosylation
+    status: documented
+    scope: adaptyv_standard_platform
+    source_tier: primary
+    source: adaptyv_doc_faq
+    claim: The cell-free system adds no glycosylation.
+    quote: the system does not add glycosylation
+
+  - id: E44
+    question: 4
+    topic: terminal_modifications
+    status: unknown
+    scope: adaptyv_standard_platform
+    source_tier: primary
+    source: adaptyv_docs_llms_full
+    claim: >-
+      Neither Adaptyv's documentation nor the competition pages mention C-terminal amidation, N-terminal acetylation or other terminal
+      modification; ribosomal cell-free synthesis is not documented to produce any.
+    search:
+      patterns: ['amidat', 'acetylat', 'N-terminal acetyl', 'N-acetyl', 'carboxamide']
+      sources: [adaptyv_docs_llms_full, proteinbase_challenge_glp1r, proteinbase_competition_terms, adaptyv_services_binding]
+
+  # ===================================================================== Q5  activation assay, delivery
+  - id: E45
+    question: 5
+    topic: activation_assay
+    status: documented
+    scope: challenge_03
+    source_tier: primary
+    source: proteinbase_challenge_glp1r
+    claim: >-
+      Activation is read in a cell-based reporter assay (cell-surface human GLP1R, SEAP under a cAMP response element, luminescence), run
+      on confirmed binders, against untreated cells and an unnamed reference agonist.
+    quote: >-
+      Activation is measured in a cell-based reporter assay on the confirmed binders. Human cells express GLP1R at their surface and
+      carry a secreted alkaline phosphatase reporter under a cAMP response element.
+
+  - id: E46
+    question: 5
+    topic: activation_assay
+    status: documented
+    scope: challenge_03
+    source_tier: primary
+    source: proteinbase_challenge_glp1r
+    claim: Comparators of the activation assay.
+    quote: >-
+      Each design is compared with untreated cells and with a reference agonist, and a design that does not activate the receptor does
+      not meet the second objective.
+
+  - id: E47
+    question: 5
+    topic: activation_gate
+    status: documented
+    scope: challenge_03
+    source_tier: primary
+    source: proteinbase_challenge_glp1r
+    claim: Only confirmed binders are tested for activation.
+    quote: Confirmed binders will be tested in a functional cell-based assay for activation of the receptor. Activation has to be confirmed there.
+
+  - id: E48
+    question: 5
+    topic: standard_service_scope
+    status: documented
+    scope: adaptyv_standard_platform
+    source_tier: primary
+    source: adaptyv_doc_target_proteins
+    claim: >-
+      Adaptyv's documented standard service does not include cell-based assays, so the activation assay of Challenge 03 is outside the
+      documented service and its sample handling is undocumented.
+    quote: We do not run cell-based assays. Our binding assays measure a purified binder against a purified target.
+
+  - id: E49
+    question: 5
+    topic: tested_form
+    status: unknown
+    scope: challenge_03
+    source_tier: primary
+    source: proteinbase_challenge_glp1r
+    claim: >-
+      Not stated anywhere public: how designs reach the cells (crude cell-free reaction vs purified protein), whether the tail remains,
+      the concentration schedule, the identity and concentration of the reference agonist, the activation criterion, and which binders
+      count as 'confirmed'.
+    search:
+      patterns: ['supernatant', 'lysate', 'purified', '\bdose', 'EC50', 'forskolin', '\d+\s*(?:nM|µM|uM|pM)\b', 'concentration',
+                 'fold over', 'normali[sz]']
+      sources: [proteinbase_challenge_glp1r, proteinbase_competition_terms, proteinbase_competition_main]
+
+  # ===================================================================== Q6  receptor reagent
+  - id: E50
+    question: 6
+    topic: reagent_state
+    status: documented
+    scope: challenge_03
+    source_tier: primary
+    source: proteinbase_challenge_glp1r
+    claim: The receptor is supplied in DDM/CHS; residues 24-432 span the ECD, the seven TM helices and the start of the intracellular tail.
+    quote: >-
+      The receptor is supplied in DDM and CHS detergent. Residues 24–432 cover the extracellular domain, the seven transmembrane helices
+      and the first part of the intracellular tail.
+
+  - id: E51
+    question: 6
+    topic: reagent_construct
+    status: documented
+    scope: challenge_03
+    source_tier: primary
+    source: proteinbase_challenge_glp1r
+    claim: >-
+      The assay construct carries N-terminal FLAG and C-terminal polyhistidine tags and unlisted proprietary thermostabilising mutations;
+      the displayed wild-type sequence may differ from it.
+    quote: >-
+      The assay construct carries an N-terminal FLAG tag and a C-terminal polyhistidine tag, and the supplier states that it includes
+      proprietary thermostabilising mutations without listing them. The sequence shown is the wild-type UniProt segment, so the construct
+      may differ from it at some positions.
+
+  - id: E52
+    question: 6
+    topic: reagent_construct
+    status: documented
+    scope: reagent
+    source_tier: secondary
+    source: labome_sino_13944_h18h_dd
+    claim: >-
+      A third-party mirror of the supplier's catalogue entry (the supplier page itself is bot-blocked) states HEK293 expression of
+      Arg24-Ser432 with N-FLAG and C-His tags, several proprietary thermostabilising mutations, and preparation on a detergent platform.
+    quote: >-
+      A DNA sequence encoding the Human GLP1R (P43220) (Arg24-Ser432) was expressed with a Flag at the N-terminus and a polyhistidine tag
+      at the C-terminus. Within the expressed regions, there are several proprietary thermostabilizing mutations. This protein was prepared
+      using our detergent platform.
+
+  - id: E53
+    question: 6
+    topic: reagent_buffer
+    status: documented
+    scope: reagent
+    source_tier: secondary
+    source: labome_sino_13944_h18h_dd
+    claim: Supplier buffer of the receptor stock.
+    quote: Supplied as sterile 50 mM HEPES, 150 mM NaCl, 0.02% DDM, 0.004% CHS, pH 7.5.
+
+  - id: E54
+    question: 6
+    topic: reagent_validation
+    status: unknown
+    scope: reagent
+    source_tier: secondary
+    source: labome_sino_13944_h18h_dd
+    claim: >-
+      The only retrievable copy of the supplier's entry states no purity, ligand-binding or activity validation and says nothing about the
+      conformational state (active/inactive, agonist-occupied or not) of the thermostabilised receptor; the supplier page itself could not
+      be fetched (HTTP 403 bot challenge), so absence on the datasheet is unverified.
+    search:
+      patterns: ['bioactiv', 'purity', 'SDS-PAGE', 'ELISA', 'EC50', '\bactivity\b', 'validated', 'ligand[- ]binding', 'agonist', 'antagonist',
+                 'inactive', 'active (?:state|conformation)']
+      sources: [labome_sino_13944_h18h_dd]
+
+  - id: E55
+    question: 6
+    topic: membrane_target_scope
+    status: documented
+    scope: adaptyv_standard_platform
+    source_tier: primary
+    source: adaptyv_doc_target_proteins
+    claim: >-
+      Detergent-solubilised receptors are a non-standard presentation for Adaptyv (feasibility test, extra assay development); the binding
+      assay of Challenge 03 therefore uses a custom setup whose details are undocumented.
+    quote: >-
+      Membrane proteins are possible, but they carry additional challenges, so we usually start with a feasibility test to validate the
+      target before committing to a full campaign. The same applies to targets that need a non-standard presentation format, such as
+      detergents or nanodiscs.
+
+  # ===================================================================== Q7  tracks and terms
+  - id: E56
+    question: 7
+    topic: track_definition
+    status: documented
+    scope: organiser_rules
+    source_tier: primary
+    source: proteinbase_competition_terms
+    claim: Track 3 is the open track for anyone not in Track 1 or Track 2.
+    quote: 'Track 3: administered by Adaptyv and open to any Participant that is not in Track 1 or Track 2.'
+
+  - id: E57
+    question: 7
+    topic: track_definition
+    status: documented
+    scope: organiser_rules
+    source_tier: primary
+    source: proteinbase_competition_terms
+    claim: Track 2 definition (small affiliated teams who applied for Support).
+    quote: >-
+      Track 2: individual researchers or small teams (up to three researchers) actively affiliated with an institution or company, who
+      apply for Support.
+
+  - id: E58
+    question: 7
+    topic: track_definition
+    status: documented
+    scope: organiser_rules
+    source_tier: primary
+    source: proteinbase_competition_terms
+    claim: Track 1 definition (about 30 selected labs/companies).
+    quote: 'Track 1: approximately 30 teams selected from academia and industry.'
+
+  - id: E59
+    question: 7
+    topic: track_applications
+    status: documented
+    scope: organiser_rules
+    source_tier: primary
+    source: proteinbase_competition_main
+    claim: Applications for Tracks 1 and 2 closed on 24 September; the user's track is therefore not inferable from the pages.
+    quote: Applications close September 24
+
+  - id: E60
+    question: 7
+    topic: submission_limits
+    status: documented
+    scope: challenge_03
+    source_tier: primary
+    source: proteinbase_challenge_glp1r
+    claim: Submission limits per track (20 is the only count valid under every track).
+    quote: >-
+      If you are part of track 1, you should submit at least 20 designs and at most 40 designs. If you are part of tracks 2 or 3, you
+      should submit at most 20 designs.
+
+  - id: E61
+    question: 7
+    topic: selection
+    status: documented
+    scope: challenge_03
+    source_tier: primary
+    source: proteinbase_challenge_glp1r
+    claim: Track 1 has its top 20 passing designs screened; Tracks 2 and 3 are pooled and selected by a Claude-based workflow.
+    quote: For Track 1 participants, their top 20 designs that pass filtering will be screened.
+
+  - id: E62
+    question: 7
+    topic: de_novo_definition
+    status: documented
+    scope: challenge_03
+    source_tier: primary
+    source: proteinbase_challenge_glp1r
+    claim: >-
+      De novo and zero-shot means no initial binder as starting point plus adequate sequence and structural diversity from known proteins;
+      known binders may be used to calibrate filters or to fine-tune/train models.
+    quote: >-
+      They must be de novo and zero-shot, defined as not having relied on an initial binder as a starting point and having adequate
+      sequence- and structural-diversity (CDR sequence-diversity in the case of nanobodies/antibodies) from known proteins. You may not take
+      an existing binder and modify it. Designs must be produced from scratch.
+
+  - id: E63
+    question: 7
+    topic: prompt_injection
+    status: documented
+    scope: challenge_03
+    source_tier: primary
+    source: proteinbase_challenge_glp1r
+    claim: Embedded instructions or prompt injection in submitted information may be grounds for disqualification.
+    quote: Please note that any use of embedded instructions or prompt injection may be deemed grounds for disqualification.
+
+  - id: E64
+    question: 7
+    topic: ai_tools
+    status: documented
+    scope: challenge_03
+    source_tier: primary
+    source: proteinbase_challenge_glp1r
+    claim: Other AI tools are allowed; commercially licensed tools such as Rosetta require the participant to own the licence.
+    quote: >-
+      For any commercially-licensed tools (e.g., Rosetta), we require that you own that specific license beforehand.
+
+  - id: E65
+    question: 7
+    topic: publication_ip
+    status: documented
+    scope: organiser_rules
+    source_tier: primary
+    source: proteinbase_competition_terms
+    claim: >-
+      Submitted designs and tested results are published openly (ODC-BY); the participant keeps the right to patent, but publication may
+      affect patentability and any patent filing must precede submission.
+    quote: >-
+      Nothing in this section limits Participant's, or Participant's employing institution's, ability to independently use, patent,
+      license, or commercialize the design; however publication may affect patentability, and Participant is responsible for making any
+      patent filings before submitting a design.
+
+  - id: E66
+    question: 7
+    topic: design_names
+    status: documented
+    scope: organiser_rules
+    source_tier: primary
+    source: proteinbase_competition_terms
+    claim: Design names are published exactly as submitted.
+    quote: >-
+      Design names are published as submitted, so Participants should only include identifying information in design names if they are
+      comfortable with the design name being shared.
+
+  - id: E67
+    question: 7
+    topic: biosecurity
+    status: documented
+    scope: organiser_rules
+    source_tier: primary
+    source: proteinbase_competition_terms
+    claim: Every design submitted for synthesis is biosecurity-screened; submissions may be rejected without explanation.
+    quote: Every design submitted for wet-lab synthesis will be screened for biosecurity risk before DNA synthesis
+
+  - id: E68
+    question: 7
+    topic: testing_numbers
+    status: documented
+    scope: organiser_rules
+    source_tier: primary
+    source: proteinbase_competition_terms
+    claim: Track 1 teams get up to about 15 designs tested per problem; Tracks 2 and 3 compete for about one 384-well plate (with controls).
+    quote: 'Track 1: up to approximately 15 designs tested per problem, per team;'
+
+  # ===================================================================== Q8  page stability
+  - id: E69
+    question: 8
+    topic: faq_expected_to_change
+    status: documented
+    scope: challenge_03
+    source_tier: primary
+    source: proteinbase_challenge_glp1r
+    claim: The organisers state that the FAQ will be updated during the competition; the rules must be re-fetched before export.
+    quote: We expect to update this document throughout the competition as more FAQs emerge.
+
+  # ===================================================================== additions after the 2026-10-13 re-verification
+  - id: E70
+    question: 1
+    topic: expression_system_alternative
+    status: documented
+    scope: adaptyv_standard_platform
+    source_tier: primary
+    source: adaptyv_doc_supported_formats
+    claim: Adaptyv offers a cell-free yeast system as an alternative to the default cell-free E. coli system.
+    quote: Available as an alternative when a design expresses poorly in E. coli.
+    note: >-
+      The challenge pages do not say which system is used for Challenge 03; N-terminal processing may differ between systems (general
+      biochemistry, not documented by Adaptyv for either system).
+
+  - id: E71
+    question: 2
+    topic: assay_format_anthropic_campaign
+    status: documented
+    scope: adaptyv_standard_platform
+    source_tier: primary
+    source: anthropic_claude_protein_design_report_pdf
+    claim: >-
+      In the Anthropic campaign (not GLP1R) Adaptyv read binding by single-cycle SPR with five analyte concentrations (1 uM to 10 nM,
+      5 min association, no regeneration), a minority of replicates by BLI; this is the closest public description of the detection
+      format but is not a statement about Challenge 03.
+    quote: surfaceplasmonresonanceinsingle-cycleformat
+    note: >-
+      The saved PDF text layer drops inter-word spaces, so the quote is reproduced as extracted; the page-level wording is
+      'Binding was read by surface plasmon resonance in single-cycle format'.
+
+  - id: E72
+    question: 2
+    topic: tested_form_c_terminus
+    status: unknown
+    scope: challenge_03
+    source_tier: primary
+    source: proteinbase_challenge_glp1r
+    claim: >-
+      No organiser page says whether the standard Adaptyv C-terminal tail (split-GFP11 / Twin-Strep-tag), any N-terminal tag, or any
+      other fusion is attached to Challenge 03 designs in the binding assay or in the activation assay; the only tags the pages name are
+      the receptor's own FLAG and polyhistidine tags.
+    search:
+      patterns: ['Strep', 'GFP', 'GGGS', 'split', '(?<!intracellular )\btail\b', '\bfusion\b', 'candidate tag', 'design tag', 'binder tag', 'C-terminal tag of']
+      sources: [proteinbase_challenge_glp1r, proteinbase_competition_terms, proteinbase_competition_main]
+    note: Negative search over the saved visible text of the three organiser pages; the standard-platform tail is documented separately (E02, E03).

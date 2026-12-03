@@ -1,0 +1,21 @@
+# BoltzGen spec: EGFR domain III (mature 306-484), hotspot set P2 (mature 411,412,417), binder length 60..100
+# + N-terminal helix-hairpin conditioning (residues 3-22 and 27-46 helical, rest free):
+#   unconditioned design at this target collapses onto memorised folds (ubiquitin at 60-100 aa, camelid VHH / VL at 100-150 aa),
+#   neither of which is de novo; both of those folds start with a beta-strand, so a helix at residues 3-22 excludes them.
+# binding_types residue indices are label_seq_id (1-based within chain A of the target file) = mature numbering - 305
+#   mature 411->106, 412->107, 417->112
+entities:
+  - protein:
+      id: B
+      sequence: 60..100
+      secondary_structure:
+        helix: 3..22,27..46
+  - file:
+      path: ../targets/EGFR_D3_306-484.pdb
+      include:
+        - chain:
+            id: A
+      binding_types:
+        - chain:
+            id: A
+            binding: 106,107,112

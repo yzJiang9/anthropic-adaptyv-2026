@@ -1,0 +1,108 @@
+{
+ "name": "E3_center_BA_frag14_ssA_h",
+ "spec": "/gpfs/gibbs/pi/gerstein/yj329/TNF-alpha/configs/specs/pilot/E3_center_BA_frag14_ssA_h.yaml",
+ "target": "/gpfs/gibbs/pi/gerstein/yj329/TNF-alpha/targets/prepared/human_trimer.cif",
+ "target_sha256": "2c86606d4752cbb1a78a18f107e4effeb64b96ec9cf8064d1b1478c3c3403d26",
+ "spec_sha256": "7fb16b60766e9a1d81776744cedbb1b7095b4730cddcc93e1a75793a0642bf65",
+ "epitope": "E3_center",
+ "groove": "BA",
+ "donor": "B",
+ "neighbor": "A",
+ "third": "C",
+ "crop": "frag14",
+ "ss": "A",
+ "ss_helix": "3..22,27..46",
+ "binder_length": "70..100",
+ "hotspots": {
+  "B": [
+   144,
+   146
+  ],
+  "A": [
+   91,
+   92
+  ]
+ },
+ "not_binding": {
+  "A": [
+   46,
+   48,
+   49,
+   56,
+   57,
+   59,
+   61,
+   62,
+   75,
+   76,
+   98,
+   119,
+   123,
+   134,
+   136,
+   138
+  ],
+  "B": [
+   14,
+   36,
+   43,
+   44,
+   45,
+   59,
+   67,
+   113,
+   114,
+   116,
+   118,
+   119,
+   134,
+   135,
+   137,
+   152,
+   153
+  ]
+ },
+ "n_target_residues": 120,
+ "include": {
+  "B": [
+   [
+    14,
+    36
+   ],
+   [
+    43,
+    46
+   ],
+   [
+    59,
+    67
+   ],
+   [
+    113,
+    119
+   ],
+   [
+    134,
+    153
+   ]
+  ],
+  "A": [
+   [
+    46,
+    50
+   ],
+   [
+    56,
+    62
+   ],
+   [
+    75,
+    98
+   ],
+   [
+    118,
+    138
+   ]
+  ]
+ }
+}

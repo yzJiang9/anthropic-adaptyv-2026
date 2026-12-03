@@ -1,0 +1,351 @@
+schema: thresholds_proposal/v1
+statement: 'PROPOSED screening conventions derived from the control benchmark (reports/control_benchmark.md) BEFORE any candidate was evaluated.
+  They are conventions with the sensitivity ranges below, not validated activation evidence, and they must not be retuned to admit particular
+  candidates. Derivation rule: reports/control_benchmark_preregistration.md section 8.'
+written_utc: '2026-10-13T07:50:11Z'
+geometry_params_digest: 8e67b5039a6ec26d
+geometry_config_sha256: 9eff2a942ae8b7c6122eddebe3c828caecde11ac4bfe608613508b916abeeca0
+benchmark_run_id: 20261013_controls_001
+early_filter_proposals:
+  min_tip_depth_delta_A:
+    current_default: -6.0
+    grid:
+    - -9.0
+    - -6.0
+    - -3.0
+    grid_values_rejecting_all_bad_fixtures:
+    - -9.0
+    - -6.0
+    - -3.0
+    proposed: -9.0
+    default_setting_rejects_all_bad_fixtures: true
+    status: proposed_from_fixtures
+  min_tip_contact_fraction_rel:
+    current_default: 0.5
+    grid:
+    - 0.25
+    - 0.5
+    - 0.75
+    grid_values_rejecting_all_bad_fixtures:
+    - 0.25
+    - 0.5
+    - 0.75
+    proposed: 0.25
+    default_setting_rejects_all_bad_fixtures: true
+    status: proposed_from_fixtures
+  min_ecd_residues:
+    current_default: 3
+    grid:
+    - 1
+    - 3
+    - 5
+    grid_values_rejecting_all_bad_fixtures:
+    - 1
+    - 3
+    - 5
+    proposed: 1
+    default_setting_rejects_all_bad_fixtures: true
+    status: proposed_from_fixtures
+  max_exterior_atoms:
+    current_default: 0
+    grid:
+    - 0
+    - 2
+    - 5
+    grid_values_rejecting_all_bad_fixtures:
+    - 0
+    - 2
+    - 5
+    proposed: 5
+    default_setting_rejects_all_bad_fixtures: true
+    status: proposed_from_fixtures
+pass_shares_per_grid_value:
+- setting: default
+  param: null
+  fixture_reject_all: true
+  n_bad_fixtures: 15
+  native_fixtures_pass: 4/4
+  agonist_controls_pass: 13/15
+  antagonist_pass: 0/5
+  weak_partial_pass: 4/5
+  other_controls_pass: 8/15
+  decoy_pass: 2/20
+  experimental_native_pass: 8/16
+- setting: min_tip_depth_delta_A=-9.0
+  param: min_tip_depth_delta_A
+  fixture_reject_all: true
+  n_bad_fixtures: 15
+  native_fixtures_pass: 4/4
+  agonist_controls_pass: 13/15
+  antagonist_pass: 0/5
+  weak_partial_pass: 4/5
+  other_controls_pass: 8/15
+  decoy_pass: 2/20
+  experimental_native_pass: 8/16
+- setting: min_tip_depth_delta_A=-6.0
+  param: min_tip_depth_delta_A
+  fixture_reject_all: true
+  n_bad_fixtures: 15
+  native_fixtures_pass: 4/4
+  agonist_controls_pass: 13/15
+  antagonist_pass: 0/5
+  weak_partial_pass: 4/5
+  other_controls_pass: 8/15
+  decoy_pass: 2/20
+  experimental_native_pass: 8/16
+- setting: min_tip_depth_delta_A=-3.0
+  param: min_tip_depth_delta_A
+  fixture_reject_all: true
+  n_bad_fixtures: 15
+  native_fixtures_pass: 4/4
+  agonist_controls_pass: 13/15
+  antagonist_pass: 0/5
+  weak_partial_pass: 4/5
+  other_controls_pass: 8/15
+  decoy_pass: 2/20
+  experimental_native_pass: 8/16
+- setting: min_tip_contact_fraction_rel=0.25
+  param: min_tip_contact_fraction_rel
+  fixture_reject_all: true
+  n_bad_fixtures: 15
+  native_fixtures_pass: 4/4
+  agonist_controls_pass: 13/15
+  antagonist_pass: 0/5
+  weak_partial_pass: 5/5
+  other_controls_pass: 8/15
+  decoy_pass: 2/20
+  experimental_native_pass: 12/16
+- setting: min_tip_contact_fraction_rel=0.5
+  param: min_tip_contact_fraction_rel
+  fixture_reject_all: true
+  n_bad_fixtures: 15
+  native_fixtures_pass: 4/4
+  agonist_controls_pass: 13/15
+  antagonist_pass: 0/5
+  weak_partial_pass: 4/5
+  other_controls_pass: 8/15
+  decoy_pass: 2/20
+  experimental_native_pass: 8/16
+- setting: min_tip_contact_fraction_rel=0.75
+  param: min_tip_contact_fraction_rel
+  fixture_reject_all: true
+  n_bad_fixtures: 15
+  native_fixtures_pass: 4/4
+  agonist_controls_pass: 7/15
+  antagonist_pass: 0/5
+  weak_partial_pass: 0/5
+  other_controls_pass: 7/15
+  decoy_pass: 0/20
+  experimental_native_pass: 8/16
+- setting: min_ecd_residues=1
+  param: min_ecd_residues
+  fixture_reject_all: true
+  n_bad_fixtures: 15
+  native_fixtures_pass: 4/4
+  agonist_controls_pass: 13/15
+  antagonist_pass: 0/5
+  weak_partial_pass: 4/5
+  other_controls_pass: 8/15
+  decoy_pass: 2/20
+  experimental_native_pass: 9/16
+- setting: min_ecd_residues=3
+  param: min_ecd_residues
+  fixture_reject_all: true
+  n_bad_fixtures: 15
+  native_fixtures_pass: 4/4
+  agonist_controls_pass: 13/15
+  antagonist_pass: 0/5
+  weak_partial_pass: 4/5
+  other_controls_pass: 8/15
+  decoy_pass: 2/20
+  experimental_native_pass: 8/16
+- setting: min_ecd_residues=5
+  param: min_ecd_residues
+  fixture_reject_all: true
+  n_bad_fixtures: 15
+  native_fixtures_pass: 4/4
+  agonist_controls_pass: 13/15
+  antagonist_pass: 0/5
+  weak_partial_pass: 4/5
+  other_controls_pass: 8/15
+  decoy_pass: 2/20
+  experimental_native_pass: 7/16
+- setting: max_exterior_atoms=0
+  param: max_exterior_atoms
+  fixture_reject_all: true
+  n_bad_fixtures: 15
+  native_fixtures_pass: 4/4
+  agonist_controls_pass: 13/15
+  antagonist_pass: 0/5
+  weak_partial_pass: 4/5
+  other_controls_pass: 8/15
+  decoy_pass: 2/20
+  experimental_native_pass: 8/16
+- setting: max_exterior_atoms=2
+  param: max_exterior_atoms
+  fixture_reject_all: true
+  n_bad_fixtures: 15
+  native_fixtures_pass: 4/4
+  agonist_controls_pass: 13/15
+  antagonist_pass: 0/5
+  weak_partial_pass: 4/5
+  other_controls_pass: 8/15
+  decoy_pass: 2/20
+  experimental_native_pass: 8/16
+- setting: max_exterior_atoms=5
+  param: max_exterior_atoms
+  fixture_reject_all: true
+  n_bad_fixtures: 15
+  native_fixtures_pass: 4/4
+  agonist_controls_pass: 13/15
+  antagonist_pass: 0/5
+  weak_partial_pass: 4/5
+  other_controls_pass: 8/15
+  decoy_pass: 2/20
+  experimental_native_pass: 8/16
+metric_labels:
+  pred_iptm:
+    af2: descriptive_only
+    boltz2: descriptive_only
+  pred_ipsae_min:
+    af2: descriptive_only
+    boltz2: separates_functional_classes
+  pred_ipae_b2r_mean:
+    af2: descriptive_only
+    boltz2: descriptive_only
+  pred_complex_iplddt:
+    af2: descriptive_only
+    boltz2: descriptive_only
+  pred_plddt_binder:
+    af2: descriptive_only
+    boltz2: descriptive_only
+  pred_ptm:
+    af2: descriptive_only
+    boltz2: descriptive_only
+  geom_tip_contact_fraction:
+    af2: separates_geometry_fixtures
+    boltz2: separates_functional_classes
+  geom_tip_containment:
+    af2: separates_geometry_fixtures
+    boltz2: separates_geometry_fixtures
+  geom_region_fill:
+    af2: descriptive_only
+    boltz2: descriptive_only
+  geom_tip_depth_res1_A:
+    af2: descriptive_only
+    boltz2: separates_functional_classes
+  geom_tip_depth_res1to3_A:
+    af2: descriptive_only
+    boltz2: separates_functional_classes
+  geom_tip_mindist_median_A:
+    af2: separates_geometry_fixtures
+    boltz2: separates_geometry_fixtures
+  geom_orientation_angle_deg:
+    af2: descriptive_only
+    boltz2: descriptive_only
+  geom_n_tmd_residues_contacted:
+    af2: descriptive_only
+    boltz2: separates_functional_classes
+  geom_n_ecd_residues_contacted:
+    af2: descriptive_only
+    boltz2: descriptive_only
+  geom_mem_atoms_exterior_n:
+    af2: descriptive_only
+    boltz2: descriptive_only
+  geom_n_severe_overlaps:
+    af2: descriptive_only
+    boltz2: descriptive_only
+  geom_tanimoto_native_tip:
+    af2: separates_geometry_fixtures
+    boltz2: separates_functional_classes
+  geom_tanimoto_native_tmd:
+    af2: separates_geometry_fixtures
+    boltz2: separates_functional_classes
+  geomx_is_dual:
+    af2: descriptive_only
+    boltz2: descriptive_only
+  geomx_forward:
+    af2: descriptive_only
+    boltz2: descriptive_only
+  geomx_order_consistent:
+    af2: descriptive_only
+    boltz2: descriptive_only
+absolute_tip_criteria:
+  geom_tip_contact_fraction:
+    metric: geom_tip_contact_fraction
+    native_fixture_min: 0.8889
+    bad_fixture_max: 0.4286
+    n_bad_fixtures: 115
+    n_bad_undefined: 0
+    interval:
+    - 0.4286
+    - 0.8889
+    proposed: 0.66
+    status: proposed_midpoint_of_fixture_interval
+    pass_shares_(value > threshold):
+      at_proposed:
+        threshold: 0.66
+        full_agonist_structures: 75/75
+        antagonist_structures: 0/25
+        weak_partial_structures: 21/25
+        biased_or_unspecified_structures: 50/75
+        shuffle_decoy_structures: 6/100
+        experimental_native_complexes: 12/16
+      just_above_bad_max:
+        threshold: 0.4286
+        full_agonist_structures: 75/75
+        antagonist_structures: 0/25
+        weak_partial_structures: 25/25
+        biased_or_unspecified_structures: 50/75
+        shuffle_decoy_structures: 12/100
+        experimental_native_complexes: 14/16
+      just_below_native_min:
+        threshold: 0.888899999
+        full_agonist_structures: 72/75
+        antagonist_structures: 0/25
+        weak_partial_structures: 0/25
+        biased_or_unspecified_structures: 39/75
+        shuffle_decoy_structures: 0/100
+        experimental_native_complexes: 8/16
+  geom_tip_containment:
+    metric: geom_tip_containment
+    native_fixture_min: 1.0
+    bad_fixture_max: 0.8814
+    n_bad_fixtures: 115
+    n_bad_undefined: 0
+    interval:
+    - 0.8814
+    - 1.0
+    proposed: 0.94
+    status: proposed_midpoint_of_fixture_interval
+    pass_shares_(value > threshold):
+      at_proposed:
+        threshold: 0.94
+        full_agonist_structures: 75/75
+        antagonist_structures: 3/25
+        weak_partial_structures: 25/25
+        biased_or_unspecified_structures: 50/75
+        shuffle_decoy_structures: 6/100
+        experimental_native_complexes: 13/16
+      just_above_bad_max:
+        threshold: 0.8814
+        full_agonist_structures: 75/75
+        antagonist_structures: 11/25
+        weak_partial_structures: 25/25
+        biased_or_unspecified_structures: 50/75
+        shuffle_decoy_structures: 13/100
+        experimental_native_complexes: 14/16
+      just_below_native_min:
+        threshold: 0.999999999
+        full_agonist_structures: 74/75
+        antagonist_structures: 0/25
+        weak_partial_structures: 25/25
+        biased_or_unspecified_structures: 50/75
+        shuffle_decoy_structures: 0/100
+        experimental_native_complexes: 13/16
+absolute_tip_criteria_note: '`criteria.min_tip_contact_fraction` / `criteria.min_tip_containment` of configs/geometry.yaml were null until the
+  coordinator adopted the midpoints (0.66 / 0.94, decision s1 advance 2026-10-13T07:52Z) from these intervals; the early-filter parameters above are
+  NOT changed by this proposal (production keeps the native-relative defaults, see that decision) and remain native-relative. Both are screening
+  conventions, never evidence of binding or activation.'
+no_universal_thresholds: 'pocket-depth and contact-count values are NOT claimed to be universal: they are relative to the 6X18 native pose measured
+  with the same atom mode'

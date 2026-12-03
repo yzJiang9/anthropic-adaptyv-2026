@@ -1,0 +1,6750 @@
+{
+ "queried_utc": "2026-10-06T02:22:15.065347+00:00",
+ "entries": [
+  {
+   "rcsb_id": "1A8M",
+   "struct": {
+    "title": "TUMOR NECROSIS FACTOR ALPHA, R31D MUTANT"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.3
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 3,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "1998-06-17T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "1A8M_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "TUMOR NECROSIS FACTOR ALPHA"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "VRSSSRTPSDKPVAHVVANPQAEGQLQWLNDRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 9488135,
+    "pdbx_database_id_DOI": "10.1093/protein/10.10.1101",
+    "title": "Crystal structure of TNF-alpha mutant R31D with greater affinity for receptor R1 compared with R2."
+   }
+  },
+  {
+   "rcsb_id": "1CA9",
+   "struct": {
+    "title": "STRUCTURE OF TNF RECEPTOR ASSOCIATED FACTOR 2 IN COMPLEX WITH A PEPTIDE FROM TNF-R2"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.3
+    ],
+    "polymer_entity_count": 2,
+    "deposited_polymer_entity_instance_count": 8,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "1999-04-12T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "1CA9_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "PROTEIN (TNF-R2)"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "GQVPFSKEEC",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "G,H"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": null
+      },
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "G",
+       "H"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P20333"
+       }
+      ]
+     }
+    },
+    {
+     "rcsb_id": "1CA9_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "PROTEIN (TNF RECEPTOR ASSOCIATED FACTOR 2)"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "DQDKIEALSSKVQQLERSIGLKDLAMADLEQKVLEMEASTYDGVFIWKISDFARKRQEAVAGRIPAIFSPAFYTSRYGYKMCLRIYLNGDGTGRGTHLSLFFVVMKGPNDALLRWPFNQKVTLMLLDQNNREHVIDAFRPDVTSSSFQRPVNDMNIASGCPLFCPVSKMEAKNSYVRDDAIFIKAIVDLTGL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C,D,E,F"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "Q12933"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 10206649,
+    "pdbx_database_id_DOI": "10.1038/19110",
+    "title": "Structural basis for self-association and receptor recognition of human TRAF2."
+   }
+  },
+  {
+   "rcsb_id": "1ICH",
+   "struct": {
+    "title": "SOLUTION STRUCTURE OF THE TUMOR NECROSIS FACTOR RECEPTOR-1 DEATH DOMAIN"
+   },
+   "exptl": [
+    {
+     "method": "SOLUTION NMR"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": null,
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 1,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2002-04-01T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "1ICH_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "TUMOR NECROSIS FACTOR RECEPTOR-1"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "MAHKPQSLDTDDPATLYAVVENVPPLRWKEFVKRLGLSDHEIDRLELQNGRCLREAQYSMLATWRRRTPRREATLELLGRVLRDMDLLGCLEDIEEALCGPAALPPAPSLLR",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P19438"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 11453696,
+    "pdbx_database_id_DOI": "10.1006/jmbi.2001.4790",
+    "title": "Solution structure of the tumor necrosis factor receptor-1 death domain."
+   }
+  },
+  {
+   "rcsb_id": "1NCF",
+   "struct": {
+    "title": "A NEW PARADIGM FOR TUMOR NECROSIS FACTOR SIGNALLING"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.25
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 2,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "1995-12-07T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "1NCF_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "TUMOR NECROSIS FACTOR RECEPTOR"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "MDSVCPQGKYIHPQNNSICCTKCHKGTYLYNDCPGPGQDTDCRECESGSFTASENHLRHCLSCSKCRKEMGQVEISSCTVDRDTVCGCRKNQYRHYWSENLFQCFNCSLCLNGTVHLSCQEKQNTVCTCHAGFFLRENECVSCSNCKKSLECTKLCLPQIEN",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P19438"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 7768931,
+    "pdbx_database_id_DOI": "10.1074/jbc.270.22.13303",
+    "title": "Crystallographic evidence for dimerization of unliganded tumor necrosis factor receptor."
+   }
+  },
+  {
+   "rcsb_id": "1TNF",
+   "struct": {
+    "title": "THE STRUCTURE OF TUMOR NECROSIS FACTOR-ALPHA AT 2.6 ANGSTROMS RESOLUTION. IMPLICATIONS FOR RECEPTOR BINDING"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.6
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 3,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "1990-01-15T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "1TNF_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "TUMOR NECROSIS FACTOR-ALPHA"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "VRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLLFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 2551905,
+    "pdbx_database_id_DOI": null,
+    "title": "The structure of tumor necrosis factor-alpha at 2.6 A resolution. Implications for receptor binding."
+   }
+  },
+  {
+   "rcsb_id": "1TNR",
+   "struct": {
+    "title": "CRYSTAL STRUCTURE OF THE SOLUBLE HUMAN 55 KD TNF RECEPTOR-HUMAN TNF-BETA COMPLEX: IMPLICATIONS FOR TNF RECEPTOR ACTIVATION"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.85
+    ],
+    "polymer_entity_count": 2,
+    "deposited_polymer_entity_instance_count": 2,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "1994-07-31T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "1TNR_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "TUMOR NECROSIS FACTOR RECEPTOR P55"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "CPQGKYIHPQNNSICCTKCHKGTYLYNDCPGPGQDTDCRECESGSFTASENHLRHCLSCSKCRKEMGQVEISSCTVDRDTVCGCRKNQYRHYWSENLFQCFNCSLCLNGTVHLSCQEKQNTVCTCHAGFFLRENECVSC",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "R"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "R"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P19438"
+       }
+      ]
+     }
+    },
+    {
+     "rcsb_id": "1TNR_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "TUMOR NECROSIS FACTOR BETA"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "KPAAHLIGDPSKQNSLLWRANTDRAFLQDGFSLSNNSLLVPTSGIYFVYSQVVFSGKAYSPKATSSPLYLAHEVQLFSSQYPFHVPLLSSQKMVYPGLQEPWLHSMYHGAAFQLTQGDQLSTHTDGIPHLVLSPSTVFFGAFAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01374"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 8387891,
+    "pdbx_database_id_DOI": "10.1016/0092-8674(93)90132-a",
+    "title": "Crystal structure of the soluble human 55 kd TNF receptor-human TNF beta complex: implications for TNF receptor activation."
+   }
+  },
+  {
+   "rcsb_id": "21TV",
+   "struct": {
+    "title": "Cryo-EM structure of the TNF-alpha-Ozoralizumab (OZR)-HSA complex"
+   },
+   "exptl": [
+    {
+     "method": "ELECTRON MICROSCOPY"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     6.19
+    ],
+    "polymer_entity_count": 3,
+    "deposited_polymer_entity_instance_count": 5,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2026-04-29T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "21TV_3",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Serum albumin"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "DAHKSEVAHRFKDLGEENFKALVLIAFAQYLQQCPFEDHVKLVNEVTEFAKTCVADESAENCDKSLHTLFGDKLCTVATLRETYGEMADCCAKQEPERNECFLQHKDDNPNLPRLVRPEVDVMCTAFHDNEETFLKKYLYEIARRHPYFYAPELLFFAKRYKAAFTECCQAADKAACLLPKLDELRDEGKASSAKQRLKCASLQKFGERAFKAWAVARLSQRFPKAEFAEVSKLVTDLTKVHTECCHGDLLECADDRADLAKYICENQDSISSKLKECCEKPLLEKSHCIAEVENDEMPADLPSLAADFVESKDVCKNYAEAKDVFLGMFLYEYARRHPDYSVVLLLRLAKTYETTLEKCCAAADPHECYAKVFDEFKPLVEEPQNLIKQNCELFEQLGEYKFQNALLVRYTKKVPQVSTPTLVEVSRNLGKVGSKCCKHPEAKRMPCAEDYLSVVLNQLCVLHEKTPVSDRVTKCCTESLVNRRPCFSALEVDETYVPKEFNAETFTFHADICTLSEKERQIKKQTALVELVKHKPKATKEQLKAVMDDFAAFVEKCCKADDKETCFAEEGKKLVAASQAALGL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "E"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "E"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P02768"
+       }
+      ]
+     }
+    },
+    {
+     "rcsb_id": "21TV_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "GVRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "B,C,D"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "B",
+       "C",
+       "D"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    },
+    {
+     "rcsb_id": "21TV_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Ozoralizumab (OZR)"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "EVQLVESGGGLVQPGGSLRLSCAASGFTFSDYWMYWVRQAPGKGLEWVSEINTNGLITKYPDSVKGRFTISRDNAKNTLYLQMNSLRPEDTAVYYCARSPSGFNRGQGTLVTVSSGGGGSGGGSEVQLVESGGGLVQPGNSLRLSCAASGFTFSSFGMSWVRQAPGKGLEWVSSISGSGSDTLYADSVKGRFTISRDNAKTTLYLQMNSLRPEDTAVYYCTIGGSLSRSSQGTLVTVSSGGGGSGGGSEVQLVESGGGLVQPGGSLRLSCAASGFTFSDYWMYWVRQAPGKGLEWVSEINTNGLITKYPDSVKGRFTISRDNAKNTLYLQMNSLRPEDTAVYYCARSPSGFNRGQGTLVTVSS",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 41935434,
+    "pdbx_database_id_DOI": "10.1016/j.bbrc.2026.153572",
+    "title": "Cryo-EM elucidates the interaction mechanism of ozoralizumab, a humanized anti-TNF alpha NANOBODY\u00ae compound."
+   }
+  },
+  {
+   "rcsb_id": "21TW",
+   "struct": {
+    "title": "Cryo-EM structure of TNF-alpha in complex with two anti-TNF-alpha nanobodies, TNF30, derived from the TNF-alpha inhibitor Ozoralizumab (OZR)"
+   },
+   "exptl": [
+    {
+     "method": "ELECTRON MICROSCOPY"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.43
+    ],
+    "polymer_entity_count": 2,
+    "deposited_polymer_entity_instance_count": 4,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2026-04-29T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "21TW_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "GVRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "B,C,D"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "B",
+       "C",
+       "D"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    },
+    {
+     "rcsb_id": "21TW_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "anti-TNF-alpha nanobodies, TNF30, derived from Ozoralizumab (OZR)"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "EVQLVESGGGLVQPGGSLRLSCAASGFTFSDYWMYWVRQAPGKGLEWVSEINTNGLITKYPDSVKGRFTISRDNAKNTLYLQMNSLRPEDTAVYYCARSPSGFNRGQGTLVTVSSGGGGSGGGSEVQLVESGGGLVQPGNSLRLSCAASGFTFSSFGMSWVRQAPGKGLEWVSSISGSGSDTLYADSVKGRFTISRDNAKTTLYLQMNSLRPEDTAVYYCTIGGSLSRSSQGTLVTVSSGGGGSGGGSEVQLVESGGGLVQPGGSLRLSCAASGFTFSDYWMYWVRQAPGKGLEWVSEINTNGLITKYPDSVKGRFTISRDNAKNTLYLQMNSLRPEDTAVYYCARSPSGFNRGQGTLVTVSS",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 41935434,
+    "pdbx_database_id_DOI": "10.1016/j.bbrc.2026.153572",
+    "title": "Cryo-EM elucidates the interaction mechanism of ozoralizumab, a humanized anti-TNF alpha NANOBODY\u00ae compound."
+   }
+  },
+  {
+   "rcsb_id": "2AZ5",
+   "struct": {
+    "title": "Crystal Structure of TNF-alpha with a small molecule inhibitor"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.1
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 4,
+    "nonpolymer_entity_count": 1
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2005-11-29T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "2AZ5_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor (TNF-alpha) (Tumor necrosis factor ligand superfamily member 2) (TNF-a) (Cachectin) [Contains: Tumor necrosis factor, membrane form; Tumor necrosis factor, soluble form]"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "DKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C,D"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "2AZ5_2",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "307",
+       "name": "6,7-DIMETHYL-3-[(METHYL{2-[METHYL({1-[3-(TRIFLUOROMETHYL)PHENYL]-1H-INDOL-3-YL}METHYL)AMINO]ETHYL}AMINO)METHYL]-4H-CHROMEN-4-ONE"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "C"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 16284179,
+    "pdbx_database_id_DOI": "10.1126/science.1116304",
+    "title": "Small-molecule inhibition of TNF-alpha."
+   }
+  },
+  {
+   "rcsb_id": "2E7A",
+   "struct": {
+    "title": "TNF Receptor Subtype One-selective TNF Mutant with Antagonistic Activity"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     1.8
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 3,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2007-11-13T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "2E7A_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "VRSSSRTPSDMPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFSGQGCPSTHVLLTHTISRISTTHNQPVNLLSAIRSPCQRETPEGAEANPWYEPIYLGGVFQLEPGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 18003610,
+    "pdbx_database_id_DOI": "10.1074/jbc.M707933200",
+    "title": "Creation and X-ray structure analysis of the tumor necrosis factor receptor-1-selective mutant of a tumor necrosis factor-alpha antagonist"
+   }
+  },
+  {
+   "rcsb_id": "2TNF",
+   "struct": {
+    "title": "1.4 A RESOLUTION STRUCTURE OF MOUSE TUMOR NECROSIS FACTOR, TOWARDS MODULATION OF ITS SELECTIVITY AND TRIMERISATION"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     1.4
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 3,
+    "nonpolymer_entity_count": 2
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "1999-10-12T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "2TNF_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "PROTEIN (TUMOR NECROSIS FACTOR ALPHA)"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "LRSSSQNSSDKPVAHVVANHQVEEQLEWLSQRANALLANGMDLKDNQLVVPADGLYLVYSQVLFKGQGCPDYVLLTHTVSRFAISYQEKVNLLSAVKSPCPKDTPEGAELKPWYEPIYLGGVFQLEKGDQLSAEVNLPKYLDFAESGQVYFGVIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Mus musculus"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P06804"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "2TNF_2",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "TRS",
+       "name": "2-AMINO-2-HYDROXYMETHYL-PROPANE-1,3-DIOL"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A"
+      ]
+     }
+    },
+    {
+     "rcsb_id": "2TNF_3",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "IPA",
+       "name": "ISOPROPYL ALCOHOL"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "B"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 10089307,
+    "pdbx_database_id_DOI": "10.1107/S0907444998018435",
+    "title": "The structure of mouse tumour-necrosis factor at 1.4 A resolution: towards modulation of its selectivity and trimerization."
+   }
+  },
+  {
+   "rcsb_id": "2TUN",
+   "struct": {
+    "title": "CONFORMATIONAL CHANGES IN THE (ALA-84-VAL) MUTANT OF TUMOR NECROSIS FACTOR"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     3.1
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 6,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "1994-01-31T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "2TUN_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "TUMOR NECROSIS FACTOR-ALPHA"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "VRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIVVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLLFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C,D,E,F"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": null,
+    "pdbx_database_id_DOI": null,
+    "title": "Conformational Changes in the (Ala-84-Val) Mutant of Tumor Necrosis Factor"
+   }
+  },
+  {
+   "rcsb_id": "2ZJC",
+   "struct": {
+    "title": "TNFR1 selectve TNF mutant; R1-6"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.5
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 3,
+    "nonpolymer_entity_count": 1
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2009-01-20T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "2ZJC_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "VRSSSRTPSDMPVAHVVANPQAEGQLQWKNAGANALLANGVELRDNQLVVPSEGLYLIYSQVLFSGQGCPSTHVLLTHTISRIAVSYQTPVNLLSAIRSPCQRETPEGAEANPWYEPIYLGGVFQLEPGDRLSAEINRPDYLDFASTGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "2ZJC_2",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "GOL",
+       "name": "GLYCEROL"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "B"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 19084540,
+    "pdbx_database_id_DOI": "10.1016/j.jmb.2008.11.053",
+    "title": "Structure-Function Relationship of Tumor Necrosis Factor (TNF) and Its Receptor Interaction Based on 3D Structural Analysis of a Fully Active TNFR1-Selective TNF Mutant"
+   }
+  },
+  {
+   "rcsb_id": "3ALQ",
+   "struct": {
+    "title": "Crystal structure of TNF-TNFR2 complex"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     3.0
+    ],
+    "polymer_entity_count": 2,
+    "deposited_polymer_entity_instance_count": 12,
+    "nonpolymer_entity_count": 1
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2010-11-17T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "3ALQ_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "VRSSSRTPSDMPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFSGQGCPSTHVLLTHTISRIAVSYQTPVNLLSAIRSPCQRETPEGAEANPWYEPIYLGGVFQLEPGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C,D,E,F"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    },
+    {
+     "rcsb_id": "3ALQ_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor receptor superfamily member 1B"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "APEPGSTCRLREYYDQTAQMCCSKCSPGQHAKVFCTKTSDTVCDSCEDSTYTQLWNWVPECLSCGSRCSSDQVETQACTREQNRICTCRPGWYCALSKQEGCRLCAPLRKCRPGFGVARPGTETSDVVCKPCAPGTFSNTTSSTDICRPHQICNVVAIPGNASMDAVCTSTSP",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "R,S,T,U,V,W"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "R",
+       "S",
+       "T",
+       "U",
+       "V",
+       "W"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P20333"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "3ALQ_3",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "CO",
+       "name": "COBALT (II) ION"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "R",
+       "S",
+       "T",
+       "U",
+       "V",
+       "W"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 21081755,
+    "pdbx_database_id_DOI": "10.1126/scisignal.2000954",
+    "title": "Solution of the Structure of the TNF-TNFR2 Complex"
+   }
+  },
+  {
+   "rcsb_id": "3L9J",
+   "struct": {
+    "title": "Selection of a novel highly specific TNFalpha antagonist: Insight from the crystal structure of the antagonist-TNFalpha complex"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.1
+    ],
+    "polymer_entity_count": 2,
+    "deposited_polymer_entity_instance_count": 2,
+    "nonpolymer_entity_count": 1
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2010-02-23T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "3L9J_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor, soluble form"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "SDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "T"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "T"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    },
+    {
+     "rcsb_id": "3L9J_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "TNFalpha"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "LQTVCLKGTKHMKCFLAFTQTKTFHEASEDCISRGGTLSTPQTGSENDALYEYLRQSVGNEAEIWLGLNKRWSRYFWVDMTGTRIAYKNWEHSSDAQPDPSNWENCAVLSGAANGKWFGKRCRDQLPYICQFGI",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "C"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "C"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P05452"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "3L9J_3",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "MG",
+       "name": "MAGNESIUM ION"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "C"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 20179326,
+    "pdbx_database_id_DOI": "10.1074/jbc.M109.063305",
+    "title": "Selection of a novel and highly specific TNF{alpha} antagonist: insight from the crystal structure of the antagonist-TNF{alpha} complex"
+   }
+  },
+  {
+   "rcsb_id": "3WD5",
+   "struct": {
+    "title": "Crystal structure of TNFalpha in complex with Adalimumab Fab fragment"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     3.101
+    ],
+    "polymer_entity_count": 3,
+    "deposited_polymer_entity_instance_count": 3,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2013-08-14T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "3WD5_3",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Adalimumab Heavy Chain"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "EVQLVESGGGLVQPGRSLRLSCAASGFTFDDYAMHWVRQAPGKGLEWVSAITWNSGHIDYADSVEGRFTISRDNAKNSLYLDMNSLRAEDTAVYYCAKVSYLSTASSLDYWGQGTLVTVSSASTKGPSVFPLAPSSKSTSGGTAALGCLVKDYFPEPVTVSWNSGALTSGVHTFPAVLQSSGLYSLSSVVTVPSSSLGTQTYICNVNHKPSNTKVDKKI",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "H"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "H"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    },
+    {
+     "rcsb_id": "3WD5_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Adalimumab Light Chain"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "DIQMTQSPSSLSASVGDRVTITCRASQGIRNYLAWYQQKPGKAPKLLIYAASTLQSGVPSRFSGSGSGTDFTLTISSLQPEDVATYYCQRYNRAPYTFGQGTKVEIKRTVAAPSVFIFPPSDEQLKSGTASVVCLLNNFYPREAKVQWKVDNALQSGNSQESVTEQDSKDSTYSLSSTLTLSKADYEKHKVYACEVTHQGLSSPVTKSFNRGE",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "L"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "L"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    },
+    {
+     "rcsb_id": "3WD5_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "VRSSSRTPSDKPVAHVVANPQAEGQLQWLNDRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 23943614,
+    "pdbx_database_id_DOI": "10.1074/jbc.M113.491530",
+    "title": "Comparison of the inhibition mechanisms of adalimumab and infliximab in treating tumor necrosis factor alpha-associated diseases from a molecular view"
+   }
+  },
+  {
+   "rcsb_id": "3IT8",
+   "struct": {
+    "title": "Crystal structure of TNF alpha complexed with a poxvirus MHC-related TNF binding protein"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.8
+    ],
+    "polymer_entity_count": 2,
+    "deposited_polymer_entity_instance_count": 12,
+    "nonpolymer_entity_count": 1
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2009-10-20T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "3IT8_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "2L protein"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "ITLKYNYTVTLKDDGLYDGVFYDHYNDQLVTKISYNHETRHGNVNFRADWFNISRSPHTPGNDYNFNFWYSLMKETLEEINKNDSTKTTSLSLITGCYETGLLFGSYGYVETANGPLARYHTGDKRFTKMTHKGFPKVGMLTVKNTLWKDVKAYLGGFEYMGCSLAILDYQKMAKGKIPKDTTPTVKVTGNELEDGNMTLECTVNSFYPPDVITKWIESEHFKGEYKYVNGRYYPEWGRKSNYEPGEPGFPWNIKKDKDANTYSLTDLVRTTSKMSSQPVCVVFHDTLEAQVYTCSEGCNGELYDHLYRKTEEGEGGSHHHHHH",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "D,E,F,J,K,L"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Yaba-like disease virus"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "D",
+       "E",
+       "F",
+       "J",
+       "K",
+       "L"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "Q9DHW0"
+       }
+      ]
+     }
+    },
+    {
+     "rcsb_id": "3IT8_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "MGSHHHHHHRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLLFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C,G,H,I"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C",
+       "G",
+       "H",
+       "I"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "3IT8_3",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "NAG",
+       "name": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "D",
+       "E",
+       "F",
+       "J",
+       "K",
+       "L"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 19838188,
+    "pdbx_database_id_DOI": "10.1038/nsmb.1683",
+    "title": "Crystal structure of TNFalpha complexed with a poxvirus MHC-related TNF binding protein"
+   }
+  },
+  {
+   "rcsb_id": "2ZPX",
+   "struct": {
+    "title": "TNF Receptor Subtype One-selective TNF Mutant with Antagonistic Activity; R1antTNF-T8"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.83
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 3,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2009-03-24T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "2ZPX_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "VRSSSRTPSDMPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFSGQGCPSTHVLLTHTISRITPAINRPVNLLSAIRSPCQRETPEGAEANPWYEPIYLGGVFQLEPGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 19386778,
+    "pdbx_database_id_DOI": "10.1093/jb/mvp065",
+    "title": "Fast binding kinetics and conserved 3D structure underlie the antagonistic activity of mutant TNF: useful information for designing artificial proteo-antagonists"
+   }
+  },
+  {
+   "rcsb_id": "1FT4",
+   "struct": {
+    "title": "PHOTOCHEMICALLY-ENHANCED BINDING OF SMALL MOLECULES TO THE TUMOR NECROSIS FACTOR RECEPTOR-1"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.9
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 2,
+    "nonpolymer_entity_count": 1
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2001-10-12T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "1FT4_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "SOLUBLE TUMOR NECROSIS FACTOR RECEPTOR 1"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "MDSVCPQGKYIHPQNNSICCTKCHKGTYLYNDCPGPGQDTDCRECESGSFTASENHLRHCLSCSKCRKEMGQVEISSCTVDRDTVCGCRKNQYRHYWSENLFQCFNCSLCLNGTVHLSCQEKQNTVCTCHAGFFLRENECVSCSNCKKSLECTKLCLPQIEN",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P19438"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "1FT4_2",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "703",
+       "name": "5-(3-MORPHOLIN-4-YL-PROPYL)-2-(3-NITRO-PHENYL)-4-THIOXO-4,5-DIHYDRO-1-THIA-3B,5-DIAZA-CYCLOPENTA[A]PENTALEN-6-ONE"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 11592999,
+    "pdbx_database_id_DOI": "10.1073/pnas.211178398",
+    "title": "Photochemically enhanced binding of small molecules to the tumor necrosis factor receptor-1 inhibits the binding of TNF-alpha."
+   }
+  },
+  {
+   "rcsb_id": "1EXT",
+   "struct": {
+    "title": "EXTRACELLULAR DOMAIN OF THE 55KDA TUMOR NECROSIS FACTOR RECEPTOR. CRYSTALLIZED AT PH3.7 IN P 21 21 21."
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     1.85
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 2,
+    "nonpolymer_entity_count": 2
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "1997-01-11T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "1EXT_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "TUMOR NECROSIS FACTOR RECEPTOR"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "MDSVCPQGKYIHPQNNSICCTKCHKGTYLYNDCPGPGQDTDCRECESGSFTASENHLRHCLSCSKCRKEMGQVEISSCTVDRDTVCGCRKNQYRHYWSENLFQCFNCSLCLNGTVHLSCQEKQNTVCTCHAGFFLRENECVSCSNCKKSLECTKLCLPQIEN",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P19438"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "1EXT_3",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "MG",
+       "name": "MAGNESIUM ION"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A"
+      ]
+     }
+    },
+    {
+     "rcsb_id": "1EXT_2",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "SO4",
+       "name": "SULFATE ION"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 8939750,
+    "pdbx_database_id_DOI": "10.1016/S0969-2126(96)00134-7",
+    "title": "Structures of the extracellular domain of the type I tumor necrosis factor receptor."
+   }
+  },
+  {
+   "rcsb_id": "4G3Y",
+   "struct": {
+    "title": "Crystal structure of TNF-alpha in complex with Infliximab Fab fragment"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.6
+    ],
+    "polymer_entity_count": 3,
+    "deposited_polymer_entity_instance_count": 3,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2013-03-27T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "4G3Y_3",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "VRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "C"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "C"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    },
+    {
+     "rcsb_id": "4G3Y_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "infliximab Fab H"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "EVKLEESGGGLVQPGGSMKLSCVASGFIFSNHWMNWVRQSPEKGLEWVAEIRSKSINSATHYAESVKGRFTISRDDSKSAVYLQMTDLRTEDTGVYYCSRNYYGSTYDYWGQGTTLTVSSASTKGPSVFPLAPSSKSTSGGTAALGCLVKDYFPEPVTVSWNSGALTSGVHTFPAVLQSSGLYSLSSVVTVPSSSLGTQTYICNVNHKPSNTKVDKKVEPKSCDKT",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "H"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "H"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    },
+    {
+     "rcsb_id": "4G3Y_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "infliximab Fab L"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "DILLTQSPAILSVSPGERVSFSCRASQFVGSSIHWYQQRTNGSPRLLIKYASESMSGIPSRFSGSGSGTDFTLSINTVESEDIADYYCQQSHSWPFTFGSGTNLEVKRTVAAPSVFIFPPSDEQLKSGTASVVCLLNNFYPREAKVQWKVDNALQSGNSQESVTEQDSKDSTYSLSSTLTLSKADYEKHKVYACEVTHQGLSSPVTKSFNRGEC",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "L"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "L"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 23504311,
+    "pdbx_database_id_DOI": "10.1074/jbc.M112.433961",
+    "title": "Structural basis for treating tumor necrosis factor alpha (TNFalpha)-associated diseases with the therapeutic antibody infliximab"
+   }
+  },
+  {
+   "rcsb_id": "4MXV",
+   "struct": {
+    "title": "Structure of Lymphotoxin alpha bound to anti-LTa Fab"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     3.2
+    ],
+    "polymer_entity_count": 3,
+    "deposited_polymer_entity_instance_count": 9,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2013-11-13T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "4MXV_3",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "anti-Lymphotoxin alpha antibody heavy chain"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "EVQLVESGGGLVQPGGSLRLSCAASGYTFTSYVIHWVRQAPGKGLEWVGYNNPYNAGTNYNEKFKGRFTISSDKSKNTAYLQMNSLRAEDTAVYYCSRPTMLPWFAYWGQGTLVTVSSASTKGPSVFPLAPSGTAALGCLVKDYFPEPVTVSWNSGALTSGVHTFPAVLQSSGLYSLSSVVTVPSSSLGTQTYICNVNHKPSNTKVDKKVEPK",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "F,H,Y"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "F",
+       "H",
+       "Y"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    },
+    {
+     "rcsb_id": "4MXV_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "anti-Lymphotoxin alpha antibody light chain"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "DIQMTQSPSSLSASVGDRVTITCRASQAVSSAVAWYQQKPGKAPKLLIYSASHRYTGVPSRFSGSGSGTDFTLTISSLQPEDFATYYCQESYSTPWTFGQGTKVEIKRTVAAPSVFIFPPSDEQLKSGTASVVCLLNNFYPREAKVQWKVDNALQSGNSQESVTEQDSKDSTYSLSSTLTLSKADYEKHKVYACEVTHQGLSSPVTKSFNR",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "E,L,X"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "E",
+       "L",
+       "X"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    },
+    {
+     "rcsb_id": "4MXV_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Lymphotoxin-alpha"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "ADLGSDYKDDDDKKPAAHLIGDPSKQNSLLWRANTDRAFLQDGFSLSNNSLLVPTSGIYFVYSQVVFSGKAYSPKATSSPLYLAHEVQLFSSQYPFHVPLLSSQKMVYPGLQEPWLHSMYHGAAFQLTQGDQLSTHTDGIPHLVLSPSTVFFGAFAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,D"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "D"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01374"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 24248355,
+    "pdbx_database_id_DOI": "10.1073/pnas.1310838110",
+    "title": "Dimerization of LT beta R by LT alpha 1 beta 2 is necessary and sufficient for signal transduction."
+   }
+  },
+  {
+   "rcsb_id": "4MXW",
+   "struct": {
+    "title": "Structure of heterotrimeric lymphotoxin LTa1b2 bound to lymphotoxin beta receptor LTbR and anti-LTa Fab"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     3.6
+    ],
+    "polymer_entity_count": 5,
+    "deposited_polymer_entity_instance_count": 12,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2013-11-13T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "4MXW_5",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "anti-Lymphotoxin alpha antibody light chain"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "DIQMTQSPSSLSASVGDRVTITCRASQAVSSAVAWYQQKPGKAPKLLIYSASHRYTGVPSRFSGSGSGTDFTLTISSLQPEDFATYYCQESYSTPWTFGQGTKVEIKRTVAAPSVFIFPPSDEQLKSGTASVVCLLNNFYPREAKVQWKVDNALQSGNSQESVTEQDSKDSTYSLSSTLTLSKADYEKHKVYACEVTHQGLSSPVTKSFNR",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "V,L"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "L",
+       "V"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    },
+    {
+     "rcsb_id": "4MXW_4",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "anti-Lymphotoxin alpha antibody heavy chain"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "EVQLVESGGGLVQPGGSLRLSCAASGYTFTSYVIHWVRQAPGKGLEWVGYNNPYNAGTNYNEKFKGRFTISSDKSKNTAYLQMNSLRAEDTAVYYCSRPTMLPWFAYWGQGTLVTVSSASTKGPSVFPLAPSGTAALGCLVKDYFPEPVTVSWNSGALTSGVHTFPAVLQSSGLYSLSSVVTVPSSSLGTQTYICNVNHKPSNTKVDKKVEPK",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "W,H"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "H",
+       "W"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    },
+    {
+     "rcsb_id": "4MXW_3",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Lymphotoxin-beta"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "MLLVNQSHQGFNKEHTSKMVSAIVLYVLLAAAAHSAFAADLGSGLPAAHLIGAPLKGQGLGWETTKEQAFLTSGTQFSDAEGLALPQDGLYYLYCLVGYRGRAPPGGGDPQGRSVTLRSSLYRAGGAYGPGTPELLLEGAETVTPVLDPARRQGYGPLWYTSVGFGGLVQLRRGERVYVNISHPDMVDFARGKTFFGAVMVGHHHHHHHH",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "Y,Z,B,D"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "B",
+       "D",
+       "Y",
+       "Z"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "Q06643"
+       }
+      ]
+     }
+    },
+    {
+     "rcsb_id": "4MXW_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Lymphotoxin-alpha"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "ADLGSDYKDDDDKKPAAHLIGDPSKQNSLLWRANTDRAFLQDGFSLSNNSLLVPTSGIYFVYSQVVFSGKAYSPKATSSPLYLAHEVQLFSSQYPFHVPLLSSQKMVYPGLQEPWLHSMYHGAAFQLTQGDQLSTHTDGIPHLVLSPSTVFFGAFAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "X,A"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "X"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01374"
+       }
+      ]
+     }
+    },
+    {
+     "rcsb_id": "4MXW_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor receptor superfamily member 3"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "ADLGSHHHHHHSSGLVPRGSHMQTCRDQEKEYYEPQHRICCSRCPPGTYVSAKCSRIRDTVCATCAENSYNEHWNYLTICQLCRPCDPVMGLEEIAPCTSKRKTQCRCQPGMFCAAWALECTHCELLSDCPPGTEAELKDEVGKGNNHCVPCKAGHFQNTSSPSARCQPHTRCENQGLVEAAPGTAQSDTTCK",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "S,R"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "R",
+       "S"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P36941"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 24248355,
+    "pdbx_database_id_DOI": "10.1073/pnas.1310838110",
+    "title": "Dimerization of LT beta R by LT alpha 1 beta 2 is necessary and sufficient for signal transduction."
+   }
+  },
+  {
+   "rcsb_id": "4TWT",
+   "struct": {
+    "title": "Human TNFa dimer in complex with the semi-synthetic bicyclic peptide M21"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.85
+    ],
+    "polymer_entity_count": 2,
+    "deposited_polymer_entity_instance_count": 6,
+    "nonpolymer_entity_count": 2
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2015-02-04T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "4TWT_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "ALA-CYS-PRO-PRO-CYS-LEU-TRP-GLN-VAL-LEU-CYS-GLY"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "ACPPCLWQVLCG",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "E,F"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "synthetic construct"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "E",
+       "F"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    },
+    {
+     "rcsb_id": "4TWT_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "VRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C,D"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "4TWT_3",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "GOL",
+       "name": "GLYCEROL"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "B",
+       "C",
+       "D",
+       "E"
+      ]
+     }
+    },
+    {
+     "rcsb_id": "4TWT_4",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "38A",
+       "name": "(2,4,6-trimethylbenzene-1,3,5-triyl)trimethanol"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "E",
+       "F"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 25614525,
+    "pdbx_database_id_DOI": "10.1093/protein/gzu055",
+    "title": "Subunit disassembly and inhibition of TNF alpha by a semi-synthetic bicyclic peptide."
+   }
+  },
+  {
+   "rcsb_id": "4Y6O",
+   "struct": {
+    "title": "Human SIRT2 in complex with myristoylated peptide (TNF-alphaK20myr)"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     1.6
+    ],
+    "polymer_entity_count": 2,
+    "deposited_polymer_entity_instance_count": 4,
+    "nonpolymer_entity_count": 1
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2016-01-06T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "4Y6O_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "peptide LEU-PRO-LYS-MYK-THR-GLY-GLY"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "LPKXTGG",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "C,D"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "C",
+       "D"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    },
+    {
+     "rcsb_id": "4Y6O_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "NAD-dependent protein deacetylase sirtuin-2"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "GSQKERLLDELTLEGVARYMQSERCRRVICLVGAGISTSAGIPDFRSPSTGLYDNLEKYHLPYPEAIFEISYFKKHPEPFFALAKELYPGQFKPTICHYFMRLLKDKGLLLRCYTQNIDTLERIAGLEQEDLVEAHGTFYTSHCVSASCRHEYPLSWMKEKIFSEVTPKCEDCQSLVKPDIVFFGESLPARFFSCMQSDFLKVDLLLVMGTSLQVQPFASLISKAPLSTPRLLINKEKAGGGGMDFDSKKAYRDVAWLGECDQGCLALAELLGWKKELEDLVRREHASIDAQS",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "Q8IXJ6"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "4Y6O_3",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "ZN",
+       "name": "ZINC ION"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 25897714,
+    "pdbx_database_id_DOI": "10.1021/acs.biochem.5b00150",
+    "title": "Kinetic and Structural Basis for Acyl-Group Selectivity and NAD(+) Dependence in Sirtuin-Catalyzed Deacylation."
+   }
+  },
+  {
+   "rcsb_id": "5M2I",
+   "struct": {
+    "title": "Structure of human Tumor Necrosis Factor (TNF) in complex with the Llama VHH1"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.15
+    ],
+    "polymer_entity_count": 2,
+    "deposited_polymer_entity_instance_count": 12,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2017-08-30T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "5M2I_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "VHH1"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "VQLVESGGGLVQAGGSLSLSCSASGRSLSNYYMGWFRQAPGKERELLGNISWRGYNIYYKDSVKGRFTISRDDAKNTIYLQMNRLKPEDTAVYYCAASILPLSDDPGWNTYWGQGTQVTVS",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "G,H,I,J,K,L"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Lama glama"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "G",
+       "H",
+       "I",
+       "J",
+       "K",
+       "L"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    },
+    {
+     "rcsb_id": "5M2I_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "VRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C,D,E,F"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 28824615,
+    "pdbx_database_id_DOI": "10.3389/fimmu.2017.00867",
+    "title": "Bivalent Llama Single-Domain Antibody Fragments against Tumor Necrosis Factor Have Picomolar Potencies due to Intramolecular Interactions."
+   }
+  },
+  {
+   "rcsb_id": "5M2J",
+   "struct": {
+    "title": "Complex between human TNF alpha and Llama VHH2"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     1.9
+    ],
+    "polymer_entity_count": 2,
+    "deposited_polymer_entity_instance_count": 2,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2017-08-30T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "5M2J_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "VRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    },
+    {
+     "rcsb_id": "5M2J_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Anti-(ED-B) scFV"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "QVQLVESGGGLVQPGGSLRLSCAASGFTFSNYWMYWVRQAPGKGLEWVSEINTNGLITKYPDSVKGRFTISRDNAKNTLYLQMNSLKPEDTALYYCARSPSGFNRGQGTQVTVSS",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "D"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "D"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 28824615,
+    "pdbx_database_id_DOI": "10.3389/fimmu.2017.00867",
+    "title": "Bivalent Llama Single-Domain Antibody Fragments against Tumor Necrosis Factor Have Picomolar Potencies due to Intramolecular Interactions."
+   }
+  },
+  {
+   "rcsb_id": "5M2M",
+   "struct": {
+    "title": "Complex between human TNF alpha and Llama VHH3"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.3
+    ],
+    "polymer_entity_count": 2,
+    "deposited_polymer_entity_instance_count": 12,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2017-08-30T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "5M2M_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Llama nanobody VHH3"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "QVQLQESGGGLVQPGGSLRLSCAASGRTFSDHSGYTYTIGWFRQAPGKEREFVARIYWSSGNTYYADSVKGRFAISRDIAKNTVDLTMNNLEPEDTAVYYCAARDGIPTSRSVESYNYWGQGTQVTVSS",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "D,E,F,H,J,N"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Lama glama"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "D",
+       "E",
+       "F",
+       "H",
+       "J",
+       "N"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    },
+    {
+     "rcsb_id": "5M2M_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "VRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C,G,I,M"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C",
+       "G",
+       "I",
+       "M"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 28824615,
+    "pdbx_database_id_DOI": "10.3389/fimmu.2017.00867",
+    "title": "Bivalent Llama Single-Domain Antibody Fragments against Tumor Necrosis Factor Have Picomolar Potencies due to Intramolecular Interactions."
+   }
+  },
+  {
+   "rcsb_id": "5MU8",
+   "struct": {
+    "title": "HUMAN TNF-ALPHA IN COMPLEX WITH JNJ525"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     3.0
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 48,
+    "nonpolymer_entity_count": 1
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2017-03-29T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "5MU8_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "AMVRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C,D,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z,a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "F",
+       "G",
+       "H",
+       "I",
+       "J",
+       "K",
+       "L",
+       "M",
+       "N",
+       "O",
+       "P",
+       "Q",
+       "R",
+       "S",
+       "T",
+       "U",
+       "V",
+       "W",
+       "X",
+       "Y",
+       "Z",
+       "a",
+       "b",
+       "c",
+       "d",
+       "e",
+       "f",
+       "g",
+       "h",
+       "i",
+       "j",
+       "k",
+       "l",
+       "m",
+       "n",
+       "o",
+       "p",
+       "q",
+       "r",
+       "s",
+       "t",
+       "u",
+       "v",
+       "w"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "5MU8_2",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "JNI",
+       "name": "~{N}4-(phenylmethyl)-~{N}4-[2-[3-(2-piperazin-1-ylpyrimidin-5-yl)phenyl]phenyl]pyrimidine-2,4-diamine"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "C",
+       "D",
+       "F",
+       "H",
+       "J",
+       "L",
+       "M",
+       "N",
+       "P",
+       "Q",
+       "R",
+       "U",
+       "V",
+       "X",
+       "Z",
+       "b",
+       "d",
+       "f",
+       "h",
+       "j",
+       "l",
+       "n",
+       "o",
+       "p",
+       "r",
+       "t",
+       "v"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 28300404,
+    "pdbx_database_id_DOI": "10.1021/acs.jmedchem.6b01836",
+    "title": "Structural Basis of Small-Molecule Aggregate Induced Inhibition of a Protein-Protein Interaction."
+   }
+  },
+  {
+   "rcsb_id": "5TSW",
+   "struct": {
+    "title": "HIGH RESOLUTION CRYSTAL STRUCTURE OF A HUMAN TNF-ALPHA MUTANT"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.5
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 6,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "1999-05-07T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "5TSW_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "PROTEIN (TUMOR NECROSIS FACTOR-ALPHA)"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "PSDKPVAHVVANPQAEGQLQWSNRRANALLANGVELRDNQLVVPIEGLFLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C,D,E,F"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 9442056,
+    "pdbx_database_id_DOI": "10.1074/jbc.273.4.2153",
+    "title": "High resolution crystal structure of a human tumor necrosis factor-alpha mutant with low systemic toxicity."
+   }
+  },
+  {
+   "rcsb_id": "5WUX",
+   "struct": {
+    "title": "TNFalpha-certolizumab Fab"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.9
+    ],
+    "polymer_entity_count": 3,
+    "deposited_polymer_entity_instance_count": 9,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2017-06-07T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "5WUX_3",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor alpha"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "VRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "E,F,G"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "E",
+       "F",
+       "G"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    },
+    {
+     "rcsb_id": "5WUX_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "light"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "DIQMTQSPSSLSASVGDRVTITCKASQNVGTNVAWYQQKPGKAPKALIYSASFLYSGVPYRFSGSGSGTDFTLTISSLQPEDFATYYCQQYNIYPLTFGQGTKVEIKRTVAAPSVFIFPPSDEQLKSGTASVVCLLNNFYPREAKVQWKVDNALQSGNSQESVTEQDSKDSTYSLSSTLTLSKADYEKHKVYACEVTHQGLSSPVTKSFNRGEC",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "B,D,L"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "B",
+       "D",
+       "L"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    },
+    {
+     "rcsb_id": "5WUX_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "heavy"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "EVQLVESGGGLVQPGGSLRLSCAASGYVFTDYGMNWVRQAPGKGLEWMGWINTYIGEPIYADSVKGRFTFSLDTSKSTAYLQMNSLRAEDTAVYYCARGYRSYAMDYWGQGTLVTVSSASTKGPSVFPLAPSSKSTSGGTAALGCLVKDYFPEPVTVSWNSGALTSGVHTFPAVLQSSGLYSLSSVVTVPSSSLGTQTYICNVNHKPSNTKVDKKVEPKSCDKT",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,C,H"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "C",
+       "H"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 28124979,
+    "pdbx_database_id_DOI": "10.3390/ijms18010228",
+    "title": "Molecular Basis for the Neutralization of Tumor Necrosis Factor alpha by Certolizumab Pegol in the Treatment of Inflammatory Autoimmune Diseases"
+   }
+  },
+  {
+   "rcsb_id": "5YOY",
+   "struct": {
+    "title": "Crystal structure of the human tumor necrosis factor in complex with golimumab Fv"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.727
+    ],
+    "polymer_entity_count": 3,
+    "deposited_polymer_entity_instance_count": 18,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2018-05-09T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "5YOY_3",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Golimumab heavy chain variable region"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "SKLQVQLVESGGGVVQPGRSLRLSCAASGFIFSSYAMHWVRQAPGNGLEWVAFMSYDGSNKKYADSVKGRFTISRDNSKNTLYLQMNSLRAEDTAVYYCARDRGIAAGGNYYYYGMDVWGQGTTVTVSS",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "G,H,I,P,Q,R"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "G",
+       "H",
+       "I",
+       "P",
+       "Q",
+       "R"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    },
+    {
+     "rcsb_id": "5YOY_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Golimumab light chain variable region"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "AGSEIVLTQSPATLSLSPGERATLSCRASQSVYSYLAWYQQKPGQAPRLLIYDASNRATGIPARFSGSGSGTDFTLTISSLEPEDFAVYYCQQRSNWPPFTFGPGTKVDIKTSENLYFQ",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "D,E,F,M,N,O"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "D",
+       "E",
+       "F",
+       "M",
+       "N",
+       "O"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    },
+    {
+     "rcsb_id": "5YOY_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "DYKDDDDKVRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIALTSENLYFQ",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C,J,K,L"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C",
+       "J",
+       "K",
+       "L"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 29575262,
+    "pdbx_database_id_DOI": "10.1002/pro.3407",
+    "title": "Structural basis for tumor necrosis factor blockade with the therapeutic antibody golimumab"
+   }
+  },
+  {
+   "rcsb_id": "6OOY",
+   "struct": {
+    "title": "Asymmetric hTNF-alpha"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.5
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 3,
+    "nonpolymer_entity_count": 2
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2019-12-25T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "6OOY_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "VRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "6OOY_2",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "MRD",
+       "name": "(4R)-2-METHYLPENTANE-2,4-DIOL"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A"
+      ]
+     }
+    },
+    {
+     "rcsb_id": "6OOY_3",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "A7M",
+       "name": "{1-[(2,5-dimethylphenyl)methyl]-1H-benzimidazol-2-yl}methanol"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "C"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 31857588,
+    "pdbx_database_id_DOI": "10.1038/s41467-019-13616-1",
+    "title": "Small molecules that inhibit TNF signalling by stabilising an asymmetric form of the trimer."
+   }
+  },
+  {
+   "rcsb_id": "6OOZ",
+   "struct": {
+    "title": "Asymmetric hTNF-alpha"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.8
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 3,
+    "nonpolymer_entity_count": 2
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2019-12-25T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "6OOZ_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "VRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "6OOZ_2",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "CL",
+       "name": "CHLORIDE ION"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "C"
+      ]
+     }
+    },
+    {
+     "rcsb_id": "6OOZ_3",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "A6Y",
+       "name": "(S)-{1-[(2,5-dimethylphenyl)methyl]-1H-benzimidazol-2-yl}(pyridin-4-yl)methanol"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "C"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 31857588,
+    "pdbx_database_id_DOI": "10.1038/s41467-019-13616-1",
+    "title": "Small molecules that inhibit TNF signalling by stabilising an asymmetric form of the trimer."
+   }
+  },
+  {
+   "rcsb_id": "6OP0",
+   "struct": {
+    "title": "Asymmetric hTNF-alpha"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.55
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 3,
+    "nonpolymer_entity_count": 1
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2019-12-25T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "6OP0_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "SVRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "6OP0_2",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "A7A",
+       "name": "(R)-{1-[(2,5-dimethylphenyl)methyl]-6-(1-methyl-1H-pyrazol-4-yl)-1H-benzimidazol-2-yl}(pyridin-4-yl)methanol"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "C"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 31857588,
+    "pdbx_database_id_DOI": "10.1038/s41467-019-13616-1",
+    "title": "Small molecules that inhibit TNF signalling by stabilising an asymmetric form of the trimer."
+   }
+  },
+  {
+   "rcsb_id": "6RMJ",
+   "struct": {
+    "title": "Crystal structure of human NGR-TNF"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.65
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 3,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2019-10-09T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "6RMJ_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "CNGRCGVRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 31547231,
+    "pdbx_database_id_DOI": "10.3390/ijms20184511",
+    "title": "Mechanism of Action of the Tumor Vessel Targeting Agent NGR-hTNF: Role of Both NGR Peptide and hTNF in Cell Binding and Signaling."
+   }
+  },
+  {
+   "rcsb_id": "6X81",
+   "struct": {
+    "title": "Crystal Structure of TNFalpha with isoquinoline compound 2"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.81
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 6,
+    "nonpolymer_entity_count": 1
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2021-01-13T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "6X81_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "MVRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C,D,E,F"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "6X81_2",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "UTJ",
+       "name": "[4-(isoquinolin-8-yl)phenyl]acetonitrile"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "E",
+       "F"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 33378180,
+    "pdbx_database_id_DOI": "10.1021/acs.jmedchem.0c01280",
+    "title": "Development of Orally Efficacious Allosteric Inhibitors of TNF alpha via Fragment-Based Drug Design."
+   }
+  },
+  {
+   "rcsb_id": "6X82",
+   "struct": {
+    "title": "Crystal Structure of TNFalpha with isoquinoline compound 4"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.75
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 6,
+    "nonpolymer_entity_count": 1
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2021-01-13T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "6X82_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "MVRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C,D,E,F"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "6X82_2",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "UTM",
+       "name": "8-[4-(2-{5-[(4-methylpiperazin-1-yl)methyl]-2-(1H-pyrrolo[3,2-c]pyridin-3-yl)phenoxy}ethyl)phenyl]isoquinoline"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "D"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 33378180,
+    "pdbx_database_id_DOI": "10.1021/acs.jmedchem.0c01280",
+    "title": "Development of Orally Efficacious Allosteric Inhibitors of TNF alpha via Fragment-Based Drug Design."
+   }
+  },
+  {
+   "rcsb_id": "5UUI",
+   "struct": {
+    "title": "Crystal Structure of Spin-Labeled T77C TNFa"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     1.4
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 1,
+    "nonpolymer_entity_count": 1
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2017-08-02T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "5UUI_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "SVRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLCHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "5UUI_2",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "MTN",
+       "name": "S-[(1-oxyl-2,2,5,5-tetramethyl-2,5-dihydro-1H-pyrrol-3-yl)methyl] methanesulfonothioate"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 28746848,
+    "pdbx_database_id_DOI": "10.1016/j.bpj.2017.06.007",
+    "title": "Natural Conformational Sampling of Human TNF alpha Visualized by Double Electron-Electron Resonance."
+   }
+  },
+  {
+   "rcsb_id": "4TSV",
+   "struct": {
+    "title": "HIGH RESOLUTION CRYSTAL STRUCTURE OF A HUMAN TNF-ALPHA MUTANT"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     1.8
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 1,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "1998-12-30T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "4TSV_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "TUMOR NECROSIS FACTOR-ALPHA"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "PSDKPVAHVVANPQAEGQLQWSNRRANALLANGVELRDNQLVVPIEGLFLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 9442056,
+    "pdbx_database_id_DOI": "10.1074/jbc.273.4.2153",
+    "title": "High resolution crystal structure of a human tumor necrosis factor-alpha mutant with low systemic toxicity."
+   }
+  },
+  {
+   "rcsb_id": "6X83",
+   "struct": {
+    "title": "Crystal Structure of TNFalpha with fragment compound 6"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.83
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 6,
+    "nonpolymer_entity_count": 1
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2021-01-13T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "6X83_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "MVRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C,D,E,F"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "6X83_2",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "UTS",
+       "name": "1-benzyl-1H-benzimidazole"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "C",
+       "E",
+       "F"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 33378180,
+    "pdbx_database_id_DOI": "10.1021/acs.jmedchem.0c01280",
+    "title": "Development of Orally Efficacious Allosteric Inhibitors of TNF alpha via Fragment-Based Drug Design."
+   }
+  },
+  {
+   "rcsb_id": "6X85",
+   "struct": {
+    "title": "Crystal Structure of TNFalpha with indolinone compound 9"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.85
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 6,
+    "nonpolymer_entity_count": 1
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2021-01-13T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "6X85_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "MVRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C,D,E,F"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "6X85_2",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "UTV",
+       "name": "1-{[2-(difluoromethoxy)phenyl]methyl}-2,2-dimethyl-1,2-dihydro-3H-indol-3-one"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "B"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 33378180,
+    "pdbx_database_id_DOI": "10.1021/acs.jmedchem.0c01280",
+    "title": "Development of Orally Efficacious Allosteric Inhibitors of TNF alpha via Fragment-Based Drug Design."
+   }
+  },
+  {
+   "rcsb_id": "6X86",
+   "struct": {
+    "title": "Crystal Structure of TNFalpha with indolinone compound 11"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.93
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 6,
+    "nonpolymer_entity_count": 1
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2021-01-13T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "6X86_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "MVRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C,D,E,F"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "6X86_2",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "UTY",
+       "name": "3-[(6-{2-[(3R)-4-(hydroxyacetyl)-3-methylpiperazin-1-yl]pyrimidin-5-yl}-2,2-dimethyl-3-oxo-2,3-dihydro-1H-indol-1-yl)methyl]pyridine-2-carbonitrile"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "B",
+       "F"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 33378180,
+    "pdbx_database_id_DOI": "10.1021/acs.jmedchem.0c01280",
+    "title": "Development of Orally Efficacious Allosteric Inhibitors of TNF alpha via Fragment-Based Drug Design."
+   }
+  },
+  {
+   "rcsb_id": "7ASY",
+   "struct": {
+    "title": "Transmembrane helix of tumor necrosis factor alpha in trifluorethanol"
+   },
+   "exptl": [
+    {
+     "method": "SOLUTION NMR"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": null,
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 1,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2020-12-09T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "7ASY_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "RRCLFLSLFSFLIVAGATTLFCLLHFGVIGPQR",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 33294784,
+    "pdbx_database_id_DOI": "10.1016/j.isci.2020.101775",
+    "title": "Non-canonical Shedding of TNF alpha by SPPL2a Is Determined by the Conformational Flexibility of Its Transmembrane Helix."
+   }
+  },
+  {
+   "rcsb_id": "7AT7",
+   "struct": {
+    "title": "Transmembrane helix of tumor necrosis factor alpha in trifluorethanol, S34P mutant"
+   },
+   "exptl": [
+    {
+     "method": "SOLUTION NMR"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": null,
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 1,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2020-12-09T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "7AT7_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "RRCLFLPLFSFLIVAGATTLFCLLHFGVIGPQR",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 33294784,
+    "pdbx_database_id_DOI": "10.1016/j.isci.2020.101775",
+    "title": "Non-canonical Shedding of TNF alpha by SPPL2a Is Determined by the Conformational Flexibility of Its Transmembrane Helix."
+   }
+  },
+  {
+   "rcsb_id": "7ATB",
+   "struct": {
+    "title": "Transmembrane helix of tumor necrosis factor alpha in trifluorethanol, AGALLL mutant"
+   },
+   "exptl": [
+    {
+     "method": "SOLUTION NMR"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": null,
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 1,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2020-12-09T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "7ATB_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "RRCLFLSLFSFLIVLLLTTLFCLLHFGVIGPQR",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 33294784,
+    "pdbx_database_id_DOI": "10.1016/j.isci.2020.101775",
+    "title": "Non-canonical Shedding of TNF alpha by SPPL2a Is Determined by the Conformational Flexibility of Its Transmembrane Helix."
+   }
+  },
+  {
+   "rcsb_id": "7JRA",
+   "struct": {
+    "title": "HUMAN TNF-ALPHA IN COMPLEX WITH 2-[5-(3-chloro-4-{[(1R)-1-(2-fluorophenyl)ethyl]amino}quinolin-6-yl)pyrimidin-2-yl]propan-2-ol"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.1
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 3,
+    "nonpolymer_entity_count": 2
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2020-12-09T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "7JRA_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "GHMVRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "7JRA_2",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "VGY",
+       "name": "2-[5-(3-chloro-4-{[(1R)-1-(2-fluorophenyl)ethyl]amino}quinolin-6-yl)pyrimidin-2-yl]propan-2-ol"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "B"
+      ]
+     }
+    },
+    {
+     "rcsb_id": "7JRA_3",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "GOL",
+       "name": "GLYCEROL"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "B"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 33261314,
+    "pdbx_database_id_DOI": "10.1021/acs.jmedchem.0c01732",
+    "title": "Biologic-like In Vivo Efficacy with Small Molecule Inhibitors of TNF alpha Identified Using Scaffold Hopping and Structure-Based Drug Design Approaches."
+   }
+  },
+  {
+   "rcsb_id": "7KP7",
+   "struct": {
+    "title": "asymmetric mTNF-alpha hTNFR1 complex"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.65
+    ],
+    "polymer_entity_count": 2,
+    "deposited_polymer_entity_instance_count": 6,
+    "nonpolymer_entity_count": 2
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2021-01-13T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "7KP7_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor receptor superfamily member 1A"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "GSVCPQGKYIHPQDNSICCTKCHKGTYLYNDCPGPGQDTDCRECESGSFTASENHLRHCLSCSKCRKEMGQVEISSCTVDRDTVCGCRKNQYRHYWSENLFQCFNCSLCLNGTVHLSCQEKQNTVCTCHAGFFLRENECVSSSN",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "E,D,F"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "D",
+       "E",
+       "F"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P19438"
+       }
+      ]
+     }
+    },
+    {
+     "rcsb_id": "7KP7_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "SDKPVAHVVANHQVEEQLEWLSQRANALLANGMDLKDNQLVVPADGLYLVYSQVLFKGQGCPDYVLLTHTVSRFAISYQEKVNLLSAVKSPCPKDTPEGAELKPWYEPIYLGGVFQLEKGDQLSAEVNLPKYLDFAESGQVYFGVIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "B,A,C"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Mus musculus"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P06804"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "7KP7_4",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "NAG",
+       "name": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "D",
+       "E",
+       "F"
+      ]
+     }
+    },
+    {
+     "rcsb_id": "7KP7_3",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "SO4",
+       "name": "SULFATE ION"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 33495441,
+    "pdbx_database_id_DOI": "10.1038/s41467-020-20828-3",
+    "title": "Structural insights into the disruption of TNF-TNFR1 signalling by small molecules stabilising a distorted TNF."
+   }
+  },
+  {
+   "rcsb_id": "7KP8",
+   "struct": {
+    "title": "asymmetric mTNF-alpha hTNFR1 complex"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     3.15
+    ],
+    "polymer_entity_count": 2,
+    "deposited_polymer_entity_instance_count": 5,
+    "nonpolymer_entity_count": 1
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2021-01-13T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "7KP8_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor receptor superfamily member 1A"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "VCPQGKYIHPQDNSICCTKCHKGTYLYNDCPGPGQDTDCRECESGSFTASENHLRHCLSCSKCRKEMGQVEISSCTVDRDTVCGCRKNQYRHYWSENLFQCFNCSLCLNGTVHLSCQEKQNTVCTCHAGFFLRENECVSSSN",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "E,F"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "E",
+       "F"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P19438"
+       }
+      ]
+     }
+    },
+    {
+     "rcsb_id": "7KP8_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "DKPVAHVVANHQVEEQLEWLSQRANALLANGMDLKDNQLVVPADGLYLVYSQVLFKGQGCPDYVLLTHTVSRFAISYQEKVNLLSAVKSPCPKDTPEGAELKPWYEPIYLGGVFQLEKGDQLSAEVNLPKYLDFAESGQVYFGVIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Mus musculus"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P06804"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "7KP8_3",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "A7G",
+       "name": "1-{[2-(difluoromethoxy)phenyl]methyl}-2-methyl-6-[6-(piperazin-1-yl)pyridin-3-yl]-1H-benzimidazole"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "C"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 33495441,
+    "pdbx_database_id_DOI": "10.1038/s41467-020-20828-3",
+    "title": "Structural insights into the disruption of TNF-TNFR1 signalling by small molecules stabilising a distorted TNF."
+   }
+  },
+  {
+   "rcsb_id": "7KP9",
+   "struct": {
+    "title": "asymmetric hTNF-alpha"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.15
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 3,
+    "nonpolymer_entity_count": 1
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2021-01-13T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "7KP9_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "SVRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "7KP9_2",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "A7G",
+       "name": "1-{[2-(difluoromethoxy)phenyl]methyl}-2-methyl-6-[6-(piperazin-1-yl)pyridin-3-yl]-1H-benzimidazole"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "C"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 33495441,
+    "pdbx_database_id_DOI": "10.1038/s41467-020-20828-3",
+    "title": "Structural insights into the disruption of TNF-TNFR1 signalling by small molecules stabilising a distorted TNF."
+   }
+  },
+  {
+   "rcsb_id": "7KPA",
+   "struct": {
+    "title": "asymmetric hTNF-alpha"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.3
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 3,
+    "nonpolymer_entity_count": 1
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2021-01-13T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "7KPA_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "SVRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "7KPA_2",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "D84",
+       "name": "5-(1-{[2-(difluoromethoxy)phenyl]methyl}-2-{[3-(2-oxopyrrolidin-1-yl)phenoxy]methyl}-1H-benzimidazol-6-yl)pyridin-2(1H)-one"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "C"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 33495445,
+    "pdbx_database_id_DOI": "10.1038/s41467-020-20825-6",
+    "title": "A conformation-selective monoclonal antibody against a small molecule-stabilised signalling-deficient form of TNF."
+   }
+  },
+  {
+   "rcsb_id": "7KPB",
+   "struct": {
+    "title": "Human TNF-alpha TNFR1 complex bound to conformationally selective antibody"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     3.0
+    ],
+    "polymer_entity_count": 4,
+    "deposited_polymer_entity_instance_count": 7,
+    "nonpolymer_entity_count": 3
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2021-01-13T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "7KPB_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "SVRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    },
+    {
+     "rcsb_id": "7KPB_3",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Fab1974 - Light Chain"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "DIQMTQSPASLPASPEEIVTITCQASQDIGNWLSWYQQKPGKSPQLLIYGATSLADGVPSRFSASRSGTQYSLKISRLQVEDFGIFYCLQGQSTPYTFGAGTKLELKRTDAAPTVSIFPPSSEQLTSGGASVVCFLNNFYPKDINVKWKIDGSERQNGVLNSWTDQDSKDSTYSMSSTLTLTKDEYERHNSYTCEATHKTSTSPIVKSFNRNEC",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "L"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Mus musculus"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "L"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    },
+    {
+     "rcsb_id": "7KPB_4",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Fab1974 - Heavy Chain"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "DVQLVESGGGLVQPGRSLKLSCAASGFTFSAYYMAWVRQAPTKGLEWVASINYDGANTFYRDSVKGRFTVSRDNARSSLYLQMDSLRSEDTATYYCTTEAYGYNSNWFGYWGQGTLVTVSSAKTTPPSVYPLAPGSAAQTNSMVTLGCLVKGYFPEPVTVTWNSGSLSSGVHTFPAVLQSDLYTLSSSVTVPSSTWPSETVTCNVAHPASSTKVDKKIVPRDC",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "H"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Mus musculus"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "H"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    },
+    {
+     "rcsb_id": "7KPB_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor receptor superfamily member 1A"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "GSVCPQGKYIHPQDNSICCTKCHKGTYLYNDCPGPGQDTDCRECESGSFTASENHLRHCLSCSKCRKEMGQVEISSCTVDRDTVCGCRKNQYRHYWSENLFQCFNCSLCLNGTVHLSCQEKQNTVCTCHAGFFLRENECVSSSN",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "F,E"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "E",
+       "F"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P19438"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "7KPB_5",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "GOL",
+       "name": "GLYCEROL"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "E",
+       "F",
+       "L"
+      ]
+     }
+    },
+    {
+     "rcsb_id": "7KPB_6",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "D84",
+       "name": "5-(1-{[2-(difluoromethoxy)phenyl]methyl}-2-{[3-(2-oxopyrrolidin-1-yl)phenoxy]methyl}-1H-benzimidazol-6-yl)pyridin-2(1H)-one"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "C"
+      ]
+     }
+    },
+    {
+     "rcsb_id": "7KPB_7",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "NAG",
+       "name": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "E"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 33495445,
+    "pdbx_database_id_DOI": "10.1038/s41467-020-20825-6",
+    "title": "A conformation-selective monoclonal antibody against a small molecule-stabilised signalling-deficient form of TNF"
+   }
+  },
+  {
+   "rcsb_id": "7QLF",
+   "struct": {
+    "title": "Conformational ensemble of solnatide in solution"
+   },
+   "exptl": [
+    {
+     "method": "SOLUTION NMR"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": null,
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 1,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2022-06-08T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "7QLF_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "CGQRETPEGAEAKPWYC",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 35601958,
+    "pdbx_database_id_DOI": "10.1016/j.csbj.2022.04.031",
+    "title": "Conformational ensemble of the TNF-derived peptide solnatide in solution."
+   }
+  },
+  {
+   "rcsb_id": "7TA3",
+   "struct": {
+    "title": "Trimer-to-Monomer Disruption of Tumor Necrosis Factor-alpha (TNF-alpha) by alpha-peptide-3"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.5
+    ],
+    "polymer_entity_count": 2,
+    "deposited_polymer_entity_instance_count": 4,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2022-06-29T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "7TA3_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "SVRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "B,D"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "B",
+       "D"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    },
+    {
+     "rcsb_id": "7TA3_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Alpha-peptide-3"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "ECGWRIGEAGTDPNLNHQQFRAKILSIWEECX",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,C"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "synthetic construct"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "C"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 35613436,
+    "pdbx_database_id_DOI": "10.1021/jacs.1c13717",
+    "title": "Trimer-to-Monomer Disruption Mechanism for a Potent, Protease-Resistant Antagonist of Tumor Necrosis Factor-alpha Signaling."
+   }
+  },
+  {
+   "rcsb_id": "7TA6",
+   "struct": {
+    "title": "Trimer-to-Monomer Disruption of Tumor Necrosis Factor-alpha (TNF-alpha) by unnatural alpha/beta-peptide-1"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.67
+    ],
+    "polymer_entity_count": 2,
+    "deposited_polymer_entity_instance_count": 16,
+    "nonpolymer_entity_count": 3
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2022-06-29T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "7TA6_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "SVRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C,D,E,F,G,H"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G",
+       "H"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    },
+    {
+     "rcsb_id": "7TA6_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Alpha/Beta-peptide-1"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "XLGWCIGEAGTDPNLNHAQFRAKILXCWX",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "I,J,K,L,M,N,O,P"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "synthetic construct"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "I",
+       "J",
+       "K",
+       "L",
+       "M",
+       "N",
+       "O",
+       "P"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "7TA6_3",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "EDO",
+       "name": "1,2-ETHANEDIOL"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C",
+       "E",
+       "K",
+       "N"
+      ]
+     }
+    },
+    {
+     "rcsb_id": "7TA6_4",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "K",
+       "name": "POTASSIUM ION"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "H"
+      ]
+     }
+    },
+    {
+     "rcsb_id": "7TA6_5",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "NH2",
+       "name": "AMINO GROUP"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "I",
+       "J",
+       "K",
+       "L",
+       "M",
+       "N",
+       "O",
+       "P"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 35613436,
+    "pdbx_database_id_DOI": "10.1021/jacs.1c13717",
+    "title": "Trimer-to-Monomer Disruption Mechanism for a Potent, Protease-Resistant Antagonist of Tumor Necrosis Factor-alpha Signaling."
+   }
+  },
+  {
+   "rcsb_id": "8HLB",
+   "struct": {
+    "title": "Cryo-EM structure of biparatopic antibody Bp109-92 in complex with TNFR2"
+   },
+   "exptl": [
+    {
+     "method": "ELECTRON MICROSCOPY"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     3.63
+    ],
+    "polymer_entity_count": 5,
+    "deposited_polymer_entity_instance_count": 5,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2023-10-04T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "8HLB_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor receptor superfamily member 1B,Maltose/maltodextrin-binding periplasmic protein"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "LPAQVAFTPYAPEPGSTCRLREYYDQTAQMCCSKCSPGQHAKVFCTKTSDTVCDSCEDSTYTQLWNWVPECLSCGSRCSSDQVETQACTREQNRICTCRPGWYCALSKQEGCRLCAPLRKCRPGFGVARPGTETSDVVCKPCAPGTFSNTTSSTDICRPHQICNVVAIPGNASMDAVCKIEEGKLVIWINGDKGYNGLAEVGKKFEKDTGIKVTVEHPDKLEEKFPQVAATGDGPDIIFWAHDRFGGYAQSGLLAEITPDKAFQDKLYPFTWDAVRYNGKLIAYPIAVEALSLIYNKDLLPNPPKTWEEIPALDKELKAKGKSALMFNLQEPYFTWPLIAADGGYAFKYENGKYDIKDVGVDNAGAKAGLTFLVDLIKNKHMNADTDYSIAEAAFNKGETAMTINGPWAWSNIDTSKVNYGVTVLPTFKGQPSKPFVGVLSAGINAASPNKELAKEFLENYLLTDEGLEAVNKDKPLGAVALKSYEEELVKDPRIAATMENAQKGEIMPNIPQMSAFWYAVRTAVINAASGRQTVDEALKDAQGHHHHHH",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      },
+      {
+       "ncbi_scientific_name": "Escherichia coli K-12"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P0AEX9"
+       },
+       {
+        "database_name": "UniProt",
+        "database_accession": "P20333"
+       }
+      ]
+     }
+    },
+    {
+     "rcsb_id": "8HLB_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "TR109 heavy chain"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "QVQLKESGPGLVAPSQSLSITCTVSGFSLTVYGVNWVRQPPGKGLEWLGMIWGDGSTAYNSALKSRLTITKDNSKTQVFLKMNSLQTDDTARYYCARDGRRYALDYWGQGTSVTVSSASTKGPSVFPLAPSSKSTSGGTAALGCLVKDYFPEPVTVSWNSGALTSGVHTFPAVLQSSGLYSLSSVVTVPSSSLGTQTYICNVNHKPSNTKVDKKVEPKSCFNTHTCPPCPAPELLG",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "B"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "B"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    },
+    {
+     "rcsb_id": "8HLB_3",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "TR109 light chain"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "DIVLTQSPTSLAVSLGQRATISCRASESVDSYGDSFLHWYQQKPGQPPILLIYRASNLDSGIPARFSGSGSRTDFTLTINPVEADDVATYYCQQSNEDPYTFGGGTKLEIKRTVAAPSVFIFPPSDEQLKSGTASVVCLLNNFYPREAKVQWKVDNALQSGNSQESVTEQDSKDSTYSLSSTLTLSKADYEKHKVYACEVTHQGLSSPVTKSFNRGEC",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "C"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "C"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    },
+    {
+     "rcsb_id": "8HLB_4",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "TR92 heavy chain"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "KVQLQQSGAELVKPGASVKLSCKASGYTFTESIIHWVKQRSGQGLEWIGWFYPGSDNINYNEKFKDKATLTADKSSSTVYMELTRLTSEDSAVYFCASHEGPYVYFDYWGQGTTLTVSSASTKGPSVFPLAPSSKSTSGGTAALGCLVKDYFPEPVTVSWNSGALTSGVHTFPAVLQSSGLYSLSSVVTVPSSSLGTQTYICNVNHKPSNTKVDKKVEPKSCDKTHTCPPCPAPELLG",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "D"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "D"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    },
+    {
+     "rcsb_id": "8HLB_5",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "TR92 light chain"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "DIVMTQSHKFMSTSVGDRVSITCKASQDVSTAVAWYQQKPGQSPKLLIYWTSTRHTGVPDRFTGSGSGTDYTLTISSVQAEDLALYYCQHHYSTPYTFGGGTKLEIQRTVAAPSVFIFPPSDEQLKSGTASVVCLLNNFYPREAKVQWKVDNALQSGNSQESVTEQDSKDSTYSLSSTLTLSKADYEKHKVYACEVTHQGLSSPVTKSFNRGEC",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "E"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "E"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 37758868,
+    "pdbx_database_id_DOI": "10.1038/s42003-023-05326-8",
+    "title": "Development of a 1:1-binding biparatopic anti-TNFR2 antagonist by reducing signaling activity through epitope selection."
+   }
+  },
+  {
+   "rcsb_id": "8Z8M",
+   "struct": {
+    "title": "Crystal structure of human TNF alpha in complex with TNF30(VHH) domain of ozoralizumab"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.59
+    ],
+    "polymer_entity_count": 2,
+    "deposited_polymer_entity_instance_count": 12,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2024-09-04T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "8Z8M_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "VRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,C,E,G,I,K"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "C",
+       "E",
+       "G",
+       "I",
+       "K"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    },
+    {
+     "rcsb_id": "8Z8M_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "TNF30:VHH"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "EVQLVESGGGLVQPGGSLRLSCAASGFTFSDYWMYWVRQAPGKGLEWVSEINTNGLITKYPDSVKGRFTISRDNAKNTLYLQMNSLRPEDTAVYYCARSPSGFNRGQGTLVTVSSHHHHHHHH",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "B,D,F,H,J,L"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "B",
+       "D",
+       "F",
+       "H",
+       "J",
+       "L"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 39083975,
+    "pdbx_database_id_DOI": "10.1016/j.bbrc.2024.150454",
+    "title": "Structural design of the anti-TNF alpha therapeutic NANOBODY\u00ae compound, ozoralizumab, to support its potent and sustained clinical efficacy."
+   }
+  },
+  {
+   "rcsb_id": "8P6Q",
+   "struct": {
+    "title": "Racemic structure of TNFR1 cysteine-rich domain"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     1.4
+    ],
+    "polymer_entity_count": 2,
+    "deposited_polymer_entity_instance_count": 2,
+    "nonpolymer_entity_count": 1
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2024-01-24T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "8P6Q_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "D-TNFR-1 CRD2"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "SCSKCRKEMGQVEISSCTVDRDTVCGCRKNQYRHYWSENLFQCFN",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "B"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "B"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    },
+    {
+     "rcsb_id": "8P6Q_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor-binding protein 1"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "SCSKCRKEMGQVEISSCTVDRDTVCGCRKNQYRHYWSENLFQCFN",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P19438"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "8P6Q_3",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "SO4",
+       "name": "SULFATE ION"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 38404743,
+    "pdbx_database_id_DOI": "10.1021/acsbiomedchemau.3c00060",
+    "title": "Deciphering the Synthetic and Refolding Strategy of a Cysteine-Rich Domain in the Tumor Necrosis Factor Receptor (TNF-R) for Racemic Crystallography Analysis and d-Peptide Ligand Discovery."
+   }
+  },
+  {
+   "rcsb_id": "8KB6",
+   "struct": {
+    "title": "Crystal Structure of Canine TNF-alpha"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     1.85016596237
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 1,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2024-05-22T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "8KB6_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "RTPSDKPVAHVVANPEAEGQLQWLSRRANALLANGVELTDNQLIVPSDGLYLIYSQVLFKGQGCPSTHVLLTHTISRFAVSYQTKVNLLSAIKSPCQRETPEGTEAKPWYEPIYLGGVFQLEKGDRLSAEINLPNYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Canis lupus familiaris"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P51742"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 38111376,
+    "pdbx_database_id_DOI": "10.1002/pro.4873",
+    "title": "Structure-based development of a canine TNF-alpha-specific antibody using adalimumab as a template."
+   }
+  },
+  {
+   "rcsb_id": "7K7A",
+   "struct": {
+    "title": "Transmembrane structure of TNFR1"
+   },
+   "exptl": [
+    {
+     "method": "SOLUTION NMR"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": null,
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 3,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2020-09-30T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "7K7A_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor receptor superfamily member 1A"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "GTTVLLPLVIFFGLALLSLLFIGLAYRYQR",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P19438"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 33163490,
+    "pdbx_database_id_DOI": "10.3389/fcell.2020.569684",
+    "title": "The Diversity and Similarity of Transmembrane Trimerization of TNF Receptors."
+   }
+  },
+  {
+   "rcsb_id": "8ZUI",
+   "struct": {
+    "title": "Binary cluster of TNF-TNFR1 ectodomain complex"
+   },
+   "exptl": [
+    {
+     "method": "ELECTRON MICROSCOPY"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.56
+    ],
+    "polymer_entity_count": 2,
+    "deposited_polymer_entity_instance_count": 12,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2025-06-11T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "8ZUI_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor receptor superfamily member 1A, membrane form"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "ADPLVPHLGDREKRDSVCPQGKYIHPQNNSICCTKCHKGTYLYNDCPGPGQDTDCRECESGSFTASENHLRHCLSCSKCRKEMGQVEISSCTVDRDTVCGCRKNQYRHYWSENLFQCFNCSLCLNGTVHLSCQEKQNTVCTCHAGFFLRENECVSCSNCKKSLECTKLCLPQIENVKGTEDSGTTGGGGSHHHHHHHH",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "D,E,F,J,K,L"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "D",
+       "E",
+       "F",
+       "J",
+       "K",
+       "L"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P19438"
+       }
+      ]
+     }
+    },
+    {
+     "rcsb_id": "8ZUI_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "ADPVRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIALEFRSGRLVPR",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C,G,H,I"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C",
+       "G",
+       "H",
+       "I"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 40593711,
+    "pdbx_database_id_DOI": "10.1038/s41467-025-61271-6",
+    "title": "Highly ordered clustering of TNF alpha and BAFF ligand-receptor-intracellular adaptor complexes on a lipid membrane."
+   }
+  },
+  {
+   "rcsb_id": "9BN7",
+   "struct": {
+    "title": "X-ray crystal structure of TNFa-VNAR C4 complex"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     1.92
+    ],
+    "polymer_entity_count": 2,
+    "deposited_polymer_entity_instance_count": 6,
+    "nonpolymer_entity_count": 3
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2025-11-05T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "9BN7_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "VNARC4"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "ARVDQTPQTITKETGESLTINCVLRDSNCGLSSTYWYRKKSGSTNEESISKGGRYVETINEGSKSFSLRINDLTVEDSGTYRCKLSWWTQNWRCSNSDVYGGGTVVTVNHHHHHH",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "D,E,F"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Squalus acanthias"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "D",
+       "E",
+       "F"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    },
+    {
+     "rcsb_id": "9BN7_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "VRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "9BN7_5",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "NI",
+       "name": "NICKEL (II) ION"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "D",
+       "E",
+       "F"
+      ]
+     }
+    },
+    {
+     "rcsb_id": "9BN7_4",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "SO4",
+       "name": "SULFATE ION"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "B",
+       "C",
+       "D"
+      ]
+     }
+    },
+    {
+     "rcsb_id": "9BN7_3",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "EDO",
+       "name": "1,2-ETHANEDIOL"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "C",
+       "D",
+       "E"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 41318641,
+    "pdbx_database_id_DOI": "10.1038/s41467-025-66967-3",
+    "title": "The structural basis for the selective antagonism of soluble TNF-alpha by shark variable new antigen receptors."
+   }
+  },
+  {
+   "rcsb_id": "9CU8",
+   "struct": {
+    "title": "Crystal Structure of TNFR2 TNFR2_mb1 Complex"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     1.96
+    ],
+    "polymer_entity_count": 2,
+    "deposited_polymer_entity_instance_count": 2,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2024-12-04T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "9CU8_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "TNFR2_mb1"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "LNPEQVAKIGAAIDAGRKYLDAKIEEAKKTLTLRTAQALLVIRSQYERAVDTLFTDPSAAEKELAATLATIDRLLKEHPELAAEIKAFIRSTMAEIRALLAASLAA",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "synthetic construct"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    },
+    {
+     "rcsb_id": "9CU8_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor receptor superfamily member 1B"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "LPAQVAFTPYAPEPGSTCRLREYYDQTAQMCCSKCSPGQHAKVFCTKTSDTVCDSCEDSTYTQLWNWVPECLSCGSRCSSDQVETQACTREQNRICTCRPGWYCALSKQEGCRLCAPLRKCRPGFGVARPGTETSDVVCKPCAPGTFSNTTSSTDICRPHQICNVVAIPGNASMDAVCTSTSPTRSMAPG",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "B"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "B"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P20333"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 39636970,
+    "pdbx_database_id_DOI": "10.1126/science.adp1779",
+    "title": "Target-conditioned diffusion generates potent TNFR superfamily antagonists and agonists."
+   }
+  },
+  {
+   "rcsb_id": "9DJW",
+   "struct": {
+    "title": "X-ray crystal structure of TNFa-VNAR D1 complex"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     3.43
+    ],
+    "polymer_entity_count": 2,
+    "deposited_polymer_entity_instance_count": 60,
+    "nonpolymer_entity_count": 3
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2025-09-10T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "9DJW_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "RSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "2,3,4,A,B,C,G,H,I,M,N,O,S,T,U,Y,Z,a,e,f,g,k,l,m,q,r,s,w,x,y"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "2",
+       "3",
+       "4",
+       "A",
+       "B",
+       "C",
+       "G",
+       "H",
+       "I",
+       "M",
+       "N",
+       "O",
+       "S",
+       "T",
+       "U",
+       "Y",
+       "Z",
+       "a",
+       "e",
+       "f",
+       "g",
+       "k",
+       "l",
+       "m",
+       "q",
+       "r",
+       "s",
+       "w",
+       "x",
+       "y"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    },
+    {
+     "rcsb_id": "9DJW_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Antigen receptor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "TARVDQTPQTITKETGESLTINCVLRDSHCATSSTYWYRKKSGSTNEESISKGGRYVETVNSGSKSFSLRINDLTVEDSGTYRCASECQYGLAEYDVYGGGTVVTVNAAAHHHHHHGAAESKLISEEDL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "0,1,5,6,7,D,E,F,J,K,L,P,Q,R,V,W,X,b,c,d,h,i,j,n,o,p,t,u,v,z"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Squalus acanthias"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "0",
+       "1",
+       "5",
+       "6",
+       "7",
+       "D",
+       "E",
+       "F",
+       "J",
+       "K",
+       "L",
+       "P",
+       "Q",
+       "R",
+       "V",
+       "W",
+       "X",
+       "b",
+       "c",
+       "d",
+       "h",
+       "i",
+       "j",
+       "n",
+       "o",
+       "p",
+       "t",
+       "u",
+       "v",
+       "z"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "Q8JGJ1"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "9DJW_3",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "GOL",
+       "name": "GLYCEROL"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "0",
+       "1",
+       "5",
+       "D",
+       "J",
+       "P",
+       "V",
+       "W",
+       "b",
+       "c",
+       "h",
+       "n",
+       "t",
+       "z"
+      ]
+     }
+    },
+    {
+     "rcsb_id": "9DJW_4",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "SO4",
+       "name": "SULFATE ION"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "P",
+       "h",
+       "t"
+      ]
+     }
+    },
+    {
+     "rcsb_id": "9DJW_5",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "CL",
+       "name": "CHLORIDE ION"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "S"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 41318641,
+    "pdbx_database_id_DOI": "10.1038/s41467-025-66967-3",
+    "title": "The structural basis for the selective antagonism of soluble TNF-alpha by shark variable new antigen receptors."
+   }
+  },
+  {
+   "rcsb_id": "9JEC",
+   "struct": {
+    "title": "Cryo-EM structure of canine TNF-alpha complexed with nanobody TNF30K"
+   },
+   "exptl": [
+    {
+     "method": "ELECTRON MICROSCOPY"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     3.1
+    ],
+    "polymer_entity_count": 2,
+    "deposited_polymer_entity_instance_count": 6,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2025-09-24T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "9JEC_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "nanobody TNF30K"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "MKKLLIAAGSEVQLVESGGGLVQPGGSLRLSCAASGFTFSDYWMYWVRQAPGKGLEWVSKINTNGLITKYPDSVKGRFTISRDNAKNTLYLQMNSLRPEDTAVYYCARSPSGFNRGQGTLVTVSSHHHHHH",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "D,E,F"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Lama glama"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "D",
+       "E",
+       "F"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    },
+    {
+     "rcsb_id": "9JEC_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "MKKLLIAAGSVKSSSRTPSDKPVAHVVANPEAEGQLQWLSRRANALLANGVELTDNQLIVPSDGLYLIYSQVLFKGQGCPSTHVLLTHTISRFAVSYQTKVNLLSAIKSPCQRETPEGTEAKPWYEPIYLGGVFQLEKGDRLSAEINLPNYLDFAESGQVYFGIIALHHHHHH",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Canis lupus familiaris"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P51742"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": null,
+    "pdbx_database_id_DOI": null,
+    "title": "Cryo-EM structure of canine TNF-alpha complexed with nanobody TNF30K"
+   }
+  },
+  {
+   "rcsb_id": "9LFL",
+   "struct": {
+    "title": "Cryo-EM structure of linker-extended biparatopic antibody BA1-GP4 in complex with TNFR2"
+   },
+   "exptl": [
+    {
+     "method": "ELECTRON MICROSCOPY"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     3.73
+    ],
+    "polymer_entity_count": 5,
+    "deposited_polymer_entity_instance_count": 5,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2025-08-13T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "9LFL_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor receptor superfamily member 1B"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "TPYAPEPGSTCRLREYYDQTAQMCCSKCSPGQHAKVFCTKTSDTVCDSCEDSTYTQLWNWVPECLSCGSRCSSDQVETQACTREQNRICTCRPGWYCALSKQEGCRLCAPLRKCRPGFGVARPGTETSDVVCKPCAPGTFSNTTSSTDICRP",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P20333"
+       }
+      ]
+     }
+    },
+    {
+     "rcsb_id": "9LFL_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "TR92 heavy chain"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "KVQLQQSGAELVKPGASVKLSCKASGYTFTESIIHWVKQRSGQGLEWIGWFYPGSDNINYNEKFKDKATLTADKSSSTVYMELTRLTSEDSAVYFCASHEGPYVYFDYWGQGTTLTVSSASTKGPSVFPLAPSSKSTSGGTAALGCLVKDYFPEPVTVSWNSGALTSGVHTFPAVLQSSGLYSLSSVVTVPSSSLGTQTYICNVNHKPSNTKVDKKVEPKS",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "B"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Mus musculus"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "B"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    },
+    {
+     "rcsb_id": "9LFL_4",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "TR96 heavy chain"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "EVQLQQSGAELVKPGASVKLSCTPSGFNIKDTYMHWVKQRPEQGLEWIGRIDPANGYTEYDPKFQDKATITADTSSNTAYLQLSSLTSEDTAVYYCADTQLYYWGQGTTLTVSSASVAAPSVFIFPPSDEQLKSGTASVVCLLNNFYPREAKVQWKVDNALQSGNSQESVTEQDSKDSTYSLSSTLTLSKADYEKHKVYACEVTHQGLSSPVTKSFNRG",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "D"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Mus musculus"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "D"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    },
+    {
+     "rcsb_id": "9LFL_5",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "TR96 light chain"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "QIVLTQSPAIMSASLGERVTMTCTASSSVSSTYLHWYQQKPGSSPKLWIYSTSNLASGVPARFSGSGSGTSYSLTISNMEAEDAATYYCHQYHRSPLTFGAGTKLELKSSASTKGPSVFPLAPSSKSTSGGTAALGCLVKDYFPEPVTVSWNSGALTSGVHTFPAVLQSSGLYSLSSVVTVPSSSLGTQTYICNVNHKPSNTKVDKKVEP",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "E"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Mus musculus"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "E"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    },
+    {
+     "rcsb_id": "9LFL_3",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "TR92 light chain"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "IVMTQSHKFMSTSVGDRVSITCKASQDVSTAVAWYQQKPGQSPKLLIYWTSTRHTGVPDRFTGSGSGTDYTLTISSVQAEDLALYYCQHHYSTPYTFGGGTKLEIQRTVAAPSVFIFPPSDEQLKSGTASVVCLLNNFYPREAKVQWKVDNALQSGNSQESVTEQDSKDSTYSLSSTLTLSKADYEKHKVYACEVTHQGLSSPVTKSFNRG",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "C"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Mus musculus"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "C"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 40752574,
+    "pdbx_database_id_DOI": "10.1016/j.jbc.2025.110548",
+    "title": "Conversion of an agonistic anti-TNFR2 biparatopic antibody into an antagonist by insertion of peptide linkers into the hinge region."
+   }
+  },
+  {
+   "rcsb_id": "9LQI",
+   "struct": {
+    "title": "Structure of Nanobody-161 in complex of Tumor necrosis factor receptor 2 (TNFR2)"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.95
+    ],
+    "polymer_entity_count": 2,
+    "deposited_polymer_entity_instance_count": 4,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2026-08-05T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "9LQI_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Nanobody-161 (B chain)"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "EVQLVESGGGLVQPGGSLRLSCAASGSIRFINDMGWYRQAPGKGLELVAAIGRGGGSTNYADSVKGRFTISRDNAKNTLYLQMNSLRAEDTAVYYCHAEISQLGYAFRDYWGQGTLVTVSS",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "B,A"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Vicugna pacos"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B"
+      ],
+      "reference_sequence_identifiers": null
+     }
+    },
+    {
+     "rcsb_id": "9LQI_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor receptor superfamily member 1B"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "LPAQVAFTPYAPEPGSTCRLREYYDQTAQMCCSKCSPGQHAKVFCTKTSDTVCDSCEDSTYTQLWNWVPECLSCGSRCSSDQVETQACTREQNRICTCRPGWYCALSKQEGCRLCAPLRKCRPGFGVARPGTETSDVVCKPCAPGTFSNTTSSTDICRPHQICNVVAIPGNASMDAVCTSTSPTRSMAPGAVHLPQPVSTRSQHTQPTPEPSTAPSTSFLLPMGPSPPAEGSTGD",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "R,C"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "C",
+       "R"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P20333"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": null,
+    "pdbx_database_id_DOI": null,
+    "title": "Structure of Nanobody-161 in complex of Tumor necrosis factor receptor 2 (TNFR2) reveals a non-blocking mechanism for cancer therap"
+   }
+  },
+  {
+   "rcsb_id": "9OJO",
+   "struct": {
+    "title": "Crystal structure of TNF alpha in complex with compound 1"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     1.358
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 3,
+    "nonpolymer_entity_count": 1
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2025-07-23T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "9OJO_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "MVRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "9OJO_2",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "A1CB1",
+       "name": "2-{5-[(1S,10S)-1-phenyl-1,2,3,4-tetrahydropyrido[1,2-a][1,3]benzimidazol-8-yl]pyrimidin-2-yl}propan-2-ol"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "B"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 40632677,
+    "pdbx_database_id_DOI": "10.1021/acs.jmedchem.5c00323",
+    "title": "Discovery of Orally Efficacious Bridged Piperazines as smTNF Modulators."
+   }
+  },
+  {
+   "rcsb_id": "9OJS",
+   "struct": {
+    "title": "Crystal structure of TNF alpha in complex with compound 4"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     1.849
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 3,
+    "nonpolymer_entity_count": 1
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2025-07-23T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "9OJS_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "MVRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "9OJS_2",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "A1CB0",
+       "name": "(6R,13R,14R)-10-fluoro-11-[2-(2-hydroxypropan-2-yl)pyrimidin-5-yl]-7H-6,14-methanopyrido[3',2':4,5]imidazo[1,2-b][2,5]benzodiazocin-5(14H)-one"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "B"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 40632677,
+    "pdbx_database_id_DOI": "10.1021/acs.jmedchem.5c00323",
+    "title": "Discovery of Orally Efficacious Bridged Piperazines as smTNF Modulators."
+   }
+  },
+  {
+   "rcsb_id": "9OJY",
+   "struct": {
+    "title": "Crystal structure of TNF alpha in complex with compound 3."
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.158
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 6,
+    "nonpolymer_entity_count": 1
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2025-07-23T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "9OJY_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "MVRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C,D,E,F"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "9OJY_2",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "A1CBZ",
+       "name": "(6R,13R,14S)-1-(difluoromethoxy)-11-[2-(2-hydroxypropan-2-yl)pyrimidin-5-yl]-7H-6,14-methanopyrido[3',2':4,5]imidazo[1,2-b][2,5]benzodiazocin-5(14H)-one"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "B",
+       "D"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 40632677,
+    "pdbx_database_id_DOI": "10.1021/acs.jmedchem.5c00323",
+    "title": "Discovery of Orally Efficacious Bridged Piperazines as smTNF Modulators."
+   }
+  },
+  {
+   "rcsb_id": "9VIN",
+   "struct": {
+    "title": "Ternary complex of TNFR1-DD, TRADD-DD and RIPK1-DD"
+   },
+   "exptl": [
+    {
+     "method": "ELECTRON MICROSCOPY"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     3.41
+    ],
+    "polymer_entity_count": 3,
+    "deposited_polymer_entity_instance_count": 31,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2026-04-08T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "9VIN_3",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor receptor superfamily member 1A, membrane form"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "GPGSEDSAHKPQSLDTDDPATLYAVVENVPPLRWKEFVRRLGLSDHEIDRLELQNGRCLREAQYSMLATWRRRTPRREATLELLGRVLRDMDLLGCLEDIEEALCGPAALPPAPSLLR",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C,D,G,a,b,c,d,e,f,g,h"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "G",
+       "a",
+       "b",
+       "c",
+       "d",
+       "e",
+       "f",
+       "g",
+       "h"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P19438"
+       }
+      ]
+     }
+    },
+    {
+     "rcsb_id": "9VIN_2",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Receptor-interacting serine/threonine-protein kinase 1"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "GPGSTNTNFKEEPAAKYQAIFDNTTSLTDKHLDPIRENLGKHWKNCARKLGFTQSQIDEIDHDYERDGLKEKVYQMLQKWVMREGIKGATVGKLAQALHQCSRIDLLSSLIYVSQN",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "i,j,k,l,m,n,o,p,q,r,s,t,u"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "i",
+       "j",
+       "k",
+       "l",
+       "m",
+       "n",
+       "o",
+       "p",
+       "q",
+       "r",
+       "s",
+       "t",
+       "u"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "Q13546"
+       }
+      ]
+     }
+    },
+    {
+     "rcsb_id": "9VIN_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor receptor type 1-associated DEATH domain protein"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "GPGSAQTFLFQGQPVVNRPLSLKDQQTFARSVGLKWRKVGRSLQRGCRALRDPALDSLAYEYEREGLYEQAFQLLRRFVQAEGRRATLQRLVEALEENELTSLAEDLLGLTDPNGGLA",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "E,F,N,V,W"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "E",
+       "F",
+       "N",
+       "V",
+       "W"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "Q15628"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 41922760,
+    "pdbx_database_id_DOI": "10.1038/s41586-026-10304-1",
+    "title": "Electric dipole moment drives the dynamics of the TNFR1 complex I signalosome."
+   }
+  },
+  {
+   "rcsb_id": "9V9C",
+   "struct": {
+    "title": "Cryo-EM structure of human TNFR1 DD filament"
+   },
+   "exptl": [
+    {
+     "method": "ELECTRON MICROSCOPY"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.62
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 20,
+    "nonpolymer_entity_count": 0
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2026-04-08T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "9V9C_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor receptor superfamily member 1A, membrane form"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "EDSAHKPQSLDTDDPATLYAVVENVPPLRWKEFVRRLGLSDHEIDRLELQNGRCLREAQYSMLATWRRRTPRREATLELLGRVLRDMDLLGCLEDIEEALCGPAALPPAPSLLR",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C,D,E,F,I,L,O,R,G,J,M,P,S,H,K,N,Q,T"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G",
+       "H",
+       "I",
+       "J",
+       "K",
+       "L",
+       "M",
+       "N",
+       "O",
+       "P",
+       "Q",
+       "R",
+       "S",
+       "T"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P19438"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": null,
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 41922760,
+    "pdbx_database_id_DOI": "10.1038/s41586-026-10304-1",
+    "title": "Electric dipole moment drives the dynamics of the TNFR1 complex I signalosome."
+   }
+  },
+  {
+   "rcsb_id": "9S3J",
+   "struct": {
+    "title": "Crystal structure of the human tumor necrosis factor receptor 1 extracellular domain in complex with a picolinic acid based ligand at 1.77A resolution"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     1.77
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 2,
+    "nonpolymer_entity_count": 2
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2026-07-01T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "9S3J_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor receptor superfamily member 1A, membrane form"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "GPRDSVCPQGKYIHPQNNSICCTKCHKGTYLYNDCPGPGQDTDCRECESGSFTASENHLRHCLSCSKCRKEMGQVEISSCTVDRDTVCGCRKNQYRHYWSENLFQCFNCSLCLNGTVHLSCQEKQNTVCTCHAGFFLRENECVSCSNCKKSLECTKLCLPQIEN",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P19438"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "9S3J_3",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "A1JLJ",
+       "name": "4-(4-fluorophenyl)pyridine-2-carboxylic acid"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "B"
+      ]
+     }
+    },
+    {
+     "rcsb_id": "9S3J_2",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "PO4",
+       "name": "PHOSPHATE ION"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 42399717,
+    "pdbx_database_id_DOI": "10.1002/cmdc.70365",
+    "title": "Discovery of Ligands for the TNFR1 Extracellular Domain Using Fragment-Based Drug Discovery."
+   }
+  },
+  {
+   "rcsb_id": "9S3I",
+   "struct": {
+    "title": "Crystal structure of the human tumor necrosis factor receptor 1 extracellular domain at 1.64A resolution"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     1.64
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 2,
+    "nonpolymer_entity_count": 1
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2026-07-01T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "9S3I_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor receptor superfamily member 1A, membrane form"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "GPRDSVCPQGKYIHPQNNSICCTKCHKGTYLYNDCPGPGQDTDCRECESGSFTASENHLRHCLSCSKCRKEMGQVEISSCTVDRDTVCGCRKNQYRHYWSENLFQCFNCSLCLNGTVHLSCQEKQNTVCTCHAGFFLRENECVSCSNCKKSLECTKLCLPQIEN",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P19438"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "9S3I_2",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "PO4",
+       "name": "PHOSPHATE ION"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 42399717,
+    "pdbx_database_id_DOI": "10.1002/cmdc.70365",
+    "title": "Discovery of Ligands for the TNFR1 Extracellular Domain Using Fragment-Based Drug Discovery."
+   }
+  },
+  {
+   "rcsb_id": "9OK6",
+   "struct": {
+    "title": "Crystal structure of TNF alpha in complex with compound 19"
+   },
+   "exptl": [
+    {
+     "method": "X-RAY DIFFRACTION"
+    }
+   ],
+   "rcsb_entry_info": {
+    "resolution_combined": [
+     2.776
+    ],
+    "polymer_entity_count": 1,
+    "deposited_polymer_entity_instance_count": 6,
+    "nonpolymer_entity_count": 1
+   },
+   "rcsb_accession_info": {
+    "initial_release_date": "2025-07-23T00:00:00Z"
+   },
+   "polymer_entities": [
+    {
+     "rcsb_id": "9OK6_1",
+     "rcsb_polymer_entity": {
+      "pdbx_description": "Tumor necrosis factor"
+     },
+     "entity_poly": {
+      "pdbx_seq_one_letter_code_can": "MVRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+      "rcsb_entity_polymer_type": "Protein",
+      "pdbx_strand_id": "A,B,C,D,E,F"
+     },
+     "rcsb_entity_source_organism": [
+      {
+       "ncbi_scientific_name": "Homo sapiens"
+      }
+     ],
+     "rcsb_polymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ],
+      "reference_sequence_identifiers": [
+       {
+        "database_name": "UniProt",
+        "database_accession": "P01375"
+       }
+      ]
+     }
+    }
+   ],
+   "nonpolymer_entities": [
+    {
+     "rcsb_id": "9OK6_2",
+     "nonpolymer_comp": {
+      "chem_comp": {
+       "id": "A1CCE",
+       "name": "(4S,8aR)-7-{5-[(6R,13R,14S)-5,14-dihydro-7H-6,14-methanopyrido[3',2':4,5]imidazo[1,2-b][2,5]benzodiazocin-11-yl]pyrimidin-2-yl}hexahydroimidazo[1,5-a]pyrazin-3(2H)-one"
+      }
+     },
+     "rcsb_nonpolymer_entity_container_identifiers": {
+      "auth_asym_ids": [
+       "B",
+       "E"
+      ]
+     }
+    }
+   ],
+   "rcsb_primary_citation": {
+    "pdbx_database_id_PubMed": 40632677,
+    "pdbx_database_id_DOI": "10.1021/acs.jmedchem.5c00323",
+    "title": "Discovery of Orally Efficacious Bridged Piperazines as smTNF Modulators."
+   }
+  }
+ ]
+}

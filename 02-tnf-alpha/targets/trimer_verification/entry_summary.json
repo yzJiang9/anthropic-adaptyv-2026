@@ -1,0 +1,96 @@
+{
+  "human": {
+    "species": "human",
+    "pdb": "1TNF",
+    "title": "THE STRUCTURE OF TUMOR NECROSIS FACTOR-ALPHA AT 2.6 ANGSTROMS RESOLUTION. IMPLICATIONS FOR RECEPTOR BINDING",
+    "method": "X-RAY DIFFRACTION",
+    "resolution_A": 2.6,
+    "space_group": "P 41 21 2",
+    "cell": {
+      "Z_PDB": 24,
+      "angle_alpha": 90.0,
+      "angle_beta": 90.0,
+      "angle_gamma": 90.0,
+      "length_a": 95.0,
+      "length_b": 95.0,
+      "length_c": 117.0
+    },
+    "r_work": 0.23,
+    "r_free": null,
+    "deposit_date": "1989-08-25T00:00:00.000+00:00",
+    "initial_release_date": "1990-01-15T00:00:00.000+00:00",
+    "revision_date": "2024-11-20T00:00:00.000+00:00",
+    "major_revision": 1,
+    "minor_revision": 4,
+    "citation": {
+      "title": "The structure of tumor necrosis factor-alpha at 2.6 A resolution. Implications for receptor binding.",
+      "journal": "J Biol Chem",
+      "year": 1989,
+      "doi": null,
+      "pmid": 2551905
+    },
+    "deposited_atom_count": 3552,
+    "deposited_polymer_monomer_count": 471,
+    "deposited_modeled_polymer_monomer_count": 456,
+    "deposited_unmodeled_polymer_monomer_count": 15,
+    "deposited_solvent_atom_count": 0,
+    "nonpolymer_entity_count": 0,
+    "assembly_count": 1,
+    "polymer_entity_count": 1,
+    "software": [
+      "X-PLOR"
+    ],
+    "pdb_format_atom_records": 3552,
+    "pdb_format_hetatm_records": 0,
+    "mmcif_atom_site_rows": 3552
+  },
+  "mouse": {
+    "species": "mouse",
+    "pdb": "2TNF",
+    "title": "1.4 A RESOLUTION STRUCTURE OF MOUSE TUMOR NECROSIS FACTOR, TOWARDS MODULATION OF ITS SELECTIVITY AND TRIMERISATION",
+    "method": "X-RAY DIFFRACTION",
+    "resolution_A": 1.4,
+    "space_group": "P 1",
+    "cell": {
+      "Z_PDB": 3,
+      "angle_alpha": 114.81,
+      "angle_beta": 103.65,
+      "angle_gamma": 91.05,
+      "length_a": 48.214,
+      "length_b": 48.3,
+      "length_c": 51.095
+    },
+    "r_work": 0.201,
+    "r_free": 0.235,
+    "deposit_date": "1998-10-12T00:00:00.000+00:00",
+    "initial_release_date": "1999-10-12T00:00:00.000+00:00",
+    "revision_date": "2024-10-30T00:00:00.000+00:00",
+    "major_revision": 1,
+    "minor_revision": 5,
+    "citation": {
+      "title": "The structure of mouse tumour-necrosis factor at 1.4 A resolution: towards modulation of its selectivity and trimerization.",
+      "journal": "Acta Crystallogr D Biol Crystallogr",
+      "year": 1999,
+      "doi": "10.1107/S0907444998018435",
+      "pmid": 10089307
+    },
+    "deposited_atom_count": 3729,
+    "deposited_polymer_monomer_count": 468,
+    "deposited_modeled_polymer_monomer_count": 444,
+    "deposited_unmodeled_polymer_monomer_count": 24,
+    "deposited_solvent_atom_count": 240,
+    "nonpolymer_entity_count": 2,
+    "assembly_count": 1,
+    "polymer_entity_count": 1,
+    "software": [
+      "DENZO",
+      "SCALEPACK",
+      "X-PLOR",
+      "X-PLOR",
+      "X-PLOR"
+    ],
+    "pdb_format_atom_records": 3477,
+    "pdb_format_hetatm_records": 252,
+    "mmcif_atom_site_rows": 3729
+  }
+}

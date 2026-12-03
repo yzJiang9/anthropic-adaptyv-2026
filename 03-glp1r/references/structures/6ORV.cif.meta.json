@@ -1,0 +1,19 @@
+{
+  "content_type": "chemical/x-cif",
+  "fetched_by": "glp1r_design.fetch_structures",
+  "final_url": "https://files.rcsb.org/download/6ORV.cif",
+  "http_status": 200,
+  "note": "RCSB mmCIF for 6ORV, saved untouched (never edited)",
+  "response_headers": {
+    "Content-Length": "207345",
+    "Content-Type": "chemical/x-cif",
+    "Date": "Mon, 12 Oct 2026 08:15:43 GMT",
+    "ETag": "\"202a2b7387e8b377758772843d596f21-enc\"",
+    "Last-Modified": "Mon, 22 Sep 2025 00:24:39 GMT"
+  },
+  "retrieved_utc": "2026-10-13T03:00:19Z",
+  "saved_untouched": true,
+  "sha256": "2373961e2e62f839eb182e7fe86cb6dd155f7ab1985e84866c3e91dd8796afb1",
+  "size_bytes": 922035,
+  "source_url": "https://files.rcsb.org/download/6ORV.cif"
+}

@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv*/
+
+# Caches, logs, binary dumps (anywhere in the tree)
+*.npz
+*.pkl
+*.dmnd
+*.out
+*.err
+*.log
+*.lock
+*.bin
+cache/
+results*/
+*.pre_*
+.claude/
+
+# Bulk pipeline outputs (not published; final sequences and tables are under tables/, designs/ and reports/)
+/logs/
+/designs_raw/
+/boltz_inputs/
+/structures_*/
+/validation/
+/novelty/
+/work/
+/environment/cache/
+/environment/venv_analysis/
+/targets/raw/
+/targets/ph/
+/targets/logs/
+/references/hf_dataset/
+/references/literature/
+/references/*/raw/
+
+# Not published (owner's decision): review/audit documents, agent prompts, scraped competition-site snapshots
+**/*review*
+/reports/verification/
+/environment/audit/
+/environment/agent_prompts/
+/CLAUDE_*PROMPT*.md
+/reports/*prompt*.md
+/rules/

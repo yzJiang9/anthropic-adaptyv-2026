@@ -1,0 +1,49 @@
+# Versioned filter configuration for the TNF-alpha campaign (pilot stage).
+# EVERY threshold carries a provenance label:
+#   official            - stated on the challenge page / FAQ
+#   spec_heuristic      - starting heuristic from the campaign specification (explicitly NOT an official threshold)
+#   boltzgen_default    - default of BoltzGen 0.3.2 filtering/analysis configuration
+#   project_choice      - chosen by this project before looking at pilot results, for a stated reason
+#   data_calibrated     - derived from experimental data (NONE so far: see reports/calibration_data_audit.md - 12 TNF binders in only 4
+#                         sequence clusters, no pH-dependent data, no mouse co-folds, so no threshold can be calibrated yet)
+# A threshold is never lowered after the fact to reach a target number of designs; a change creates a new filter_version.
+filter_version: "0.1-pilot"
+created_utc: "2026-10-06T03:28:00Z"
+status: "heuristic starting points; none calibrated on TNF experimental data"
+
+tier0_sequence_validity:          # hard: a sequence failing any item is not a candidate at all
+  alphabet: {value: "ACDEFGHIKLMNPQRSTVWY", provenance: official}      # form accepts only the 20 canonical residues
+  length_range: {value: [70, 100], provenance: project_choice, note: "spec default minibinder window; official single-chain range is 10-250 aa"}
+  unique_sequence: {value: true, provenance: official}                  # duplicates are rejected by the submit form
+  not_target_sequence: {value: true, provenance: official}
+  memorised_fold: {value: "antibody (VHH/VL framework) or ubiquitin motif hits >= 2 -> excluded", provenance: project_choice, note: "unconditioned BoltzGen reproduced VHH/ubiquitin on EGFR (20/20, 40/40)"}
+
+tier1_generator_internal:
+  boltzgen_pass_filters: {value: true, provenance: boltzgen_default, note: "includes complex refold RMSD <= 2.5 A, binder-alone refold RMSD, composition caps"}
+
+tier2_human_cropped_refold:       # BoltzGen metrics on the CROPPED target (frag14 spec); cropped, so only a screen
+  design_ptm_min: {value: 0.80, provenance: spec_heuristic, note: "spec: binder median pLDDT ~>= 80; mapped here to BoltzGen design_ptm - the mapping is a project choice"}
+  binder_alone_refold_rmsd_max_A: {value: 2.0, provenance: spec_heuristic, note: "spec: monomer-vs-design RMSD ~<= 2 A (BoltzGen column designfolding-filter_rmsd)"}
+  complex_refold_rmsd_max_A: {value: 2.5, provenance: boltzgen_default}
+  min_design_to_target_pae_max_A: {value: 10.0, provenance: spec_heuristic, note: "spec: contact-region PAE median ~<= 10 A; BoltzGen reports the MINIMUM interaction PAE, so this proxy is more lenient"}
+  design_to_target_iptm_min: {value: 0.30, provenance: project_choice, note: "EGFR passing BoltzGen designs had median 0.31-0.33; no TNF calibration"}
+  bridges_both_protomers: {value: "contact residues >= 3 on donor AND on neighbour protomer", provenance: project_choice, note: "inter-subunit epitope; EGFR lesson: hotspot guidance alone is a soft loss"}
+  hotspots_contacted_min: {value: 2, provenance: project_choice, note: "of 4 declared hotspots, heavy atoms <= 4.5 A in the refolded complex"}
+
+tier3_full_trimer_boltz2:         # same settings for human and mouse (single-sequence mode, forced template); PROVISIONAL - applied descriptively in the pilot
+  settings: {value: "boltz2, msa: empty, forced template (threshold 2 A), 3 recycling, 200 sampling steps, 1 sample, seed 1", provenance: project_choice}
+  ipsae_binder_to_target_min: {value: 0.25, provenance: project_choice, note: "provisional; public in-silico ipSAE of the Anthropic TNF set is NOT comparable (different pipeline)"}
+  interface_pae_median_max_A: {value: 12.0, provenance: project_choice, note: "provisional; spec heuristic was 10 A on a different summary"}
+  pose_rmsd_after_target_alignment_max_A: {value: 3.0, provenance: project_choice, note: "binder CA RMSD vs the BoltzGen refold, minimum over the 3 cyclic chain relabellings (C3 symmetry)"}
+  contacts_both_protomers: {value: true, provenance: project_choice}
+  cross_species_bottleneck: {value: "min(human_support, mouse_support) using the SAME metric and the SAME settings; never an average", provenance: spec_heuristic}
+
+flags_not_filters:                # reported, interpreted by a human, never silently dropped
+  low_complexity: {value: "composition entropy < 3.2 bits", provenance: project_choice}
+  tm_like_window: {value: "19-residue Kyte-Doolittle mean > 1.6", provenance: project_choice}
+  his_tag_mimic_risk: {value: ">= 4 His in 8 residues or HHH", provenance: project_choice, note: "mouse target carries a His tag; lab tag/assay details unverified"}
+  pI_near_assay_pH: {value: "|pI - 6.0| < 0.6 or |pI - 7.4| < 0.6", provenance: project_choice}
+  cterm_in_interface: {value: "last 2 residues within 4.0 A of the target", provenance: project_choice, note: "lab appends a C-terminal tag per generic Adaptyv docs (unverified for this challenge)"}
+  acid_strengthening_risk: {value: "interface Asp/Glu/His facing target carboxylates, or negative total linkage DDG(pH 6.0 vs 7.4)", provenance: project_choice, note: "PROPKA-based, uncalibrated, wrong-direction warning"}
+
+novelty_target: {value: "Adaptyv blog Level 4 (sequence similarity <= 30% AND structural similarity below moderate)", provenance: official, note: "blog and submit-form text differ (30% vs 50%); the stricter blog standard is applied; the server-side minimum score for Challenge 2 is not public"}

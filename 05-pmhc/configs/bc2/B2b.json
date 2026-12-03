@@ -1,0 +1,44 @@
+{
+ "targets": [
+  {
+   "name": "pmhc_G12Dm_free",
+   "target_path": "/gpfs/gibbs/pi/gerstein/yj329/pmhc/campaign/data/processed/modeled/G12Dm_7OW3_c4.cif",
+   "chains": "A,B,C",
+   "hotspots": "C4,C5,C6,C7,C8"
+  },
+  {
+   "name": "pmhc_WT_free",
+   "target_path": "/gpfs/gibbs/pi/gerstein/yj329/pmhc/campaign/data/processed/structures/WT_7OW3_c4.cif",
+   "chains": "A,B,C",
+   "objective": "detarget"
+  },
+  {
+   "name": "hla_nopep",
+   "target_path": "/gpfs/gibbs/pi/gerstein/yj329/pmhc/campaign/data/processed/structures/NOPEP_7OW6_c1.cif",
+   "chains": "A,B",
+   "objective": "detarget"
+  }
+ ],
+ "modality": "binder",
+ "binder_lengths": [
+  60,
+  100
+ ],
+ "number_of_final_designs": 20,
+ "aa_bias": {
+  "C": 0
+ },
+ "min_iptm_harden": 0.4,
+ "min_iptm_mutate": 0.4,
+ "min_iptm_final": 0.5,
+ "max_detarget_iptm_screen": 0.45,
+ "max_detarget_iptm_refine": 0.45,
+ "max_detarget_iptm_anneal": 0.45,
+ "max_detarget_iptm_harden": 0.45,
+ "max_detarget_iptm_mutate": 0.45,
+ "max_detarget_iptm_final": 0.45,
+ "max_trajectories": 36,
+ "min_plddt_screen": 0.5,
+ "min_plddt_refine": 0.55,
+ "min_iptm_anneal": 0.4
+}

@@ -1,0 +1,97 @@
+# x2model single-stage PEP2 anchor variant a_link on 6X18_active: anchor = linker set (ECL1/TM1-top/TM2/ECL2 + 4 ECD residues), n 3-5
+# Hypothesis (a computational hypothesis, not a result): ECL1/TM1-top anchors give lower polarity-correct yield (retrospective: >= 1 ECL1 anchor residue -11 pp polarity, p=0.046) but different pose clusters
+# Measurement: early-filter acceptance per independent lineage (Wilson; task-cluster bootstrap over hotspot draws), failure reasons, terminal polarity, topology (DSSP), pose/backbone clusters in the 6X18 frame, novelty-similarity descriptors; Boltz-2 receptor-template-only triage of >= 24 accepted sequences (own model and the other active models)
+# x2model experiment (receptor-model and anchor-subset diversity), SMOKE stage, written 2026-10-13. Computational screening only; acceptance = the frozen early filter (configs/geometry.yaml early_filter, native-relative to the NAMED receptor model) per independent lineage, never evidence of binding or activation. Provenance: generation inputs are receptor coordinates of the named model only (prepared crop, reference ligand chain absent); hotspot lists are residue sets of that model's regions.json; no ligand sequence or coordinates enter any input. INACTIVE by default: the experimenter activates it in waves and sets it back to false.
+recipe_id: smoke_x2model_p2_a_link
+stage: smoke
+role: generation
+family: A_ext_peptide_40_50
+backend: boltzgen
+n_tasks_target: 8
+designs_per_task: 96
+seeds:
+  policy: hash
+  base: 520420
+resources:
+  job_class: gpu_standard
+  time: 02:00:00
+  mem: 24G
+  cpus: 4
+  option: scav_a5000
+  exclude_nodes:
+  - r103u13n01
+inputs:
+  receptor_cif: data/processed/structures/6X18_active/design_crop.cif
+  regions: data/processed/structures/6X18_active/regions.json
+  residue_map: data/processed/structures/6X18_active/residue_map.tsv
+  crop_json: data/processed/structures/6X18_active/crop.json
+prepare_command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate prepare-task --task-dir .'
+command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate run-task --task-dir .
+
+  '
+expected_outputs:
+- candidates.tsv
+- lineages.tsv
+- early_filter.tsv
+- task_result.json
+scheduling:
+  max_in_flight: 8
+  active: false
+  submit_mode: array
+  array_concurrency: 8
+description: 'x2model single-stage PEP2 anchor variant a_link on 6X18_active: anchor = linker set (ECL1/TM1-top/TM2/ECL2 + 4 ECD residues), n 3-5'
+hypothesis: 'ECL1/TM1-top anchors give lower polarity-correct yield (retrospective: >= 1 ECL1 anchor residue -11 pp polarity, p=0.046) but different pose clusters'
+measurement: early-filter acceptance per independent lineage (Wilson; task-cluster bootstrap over hotspot draws), failure reasons, terminal polarity, topology (DSSP),
+  pose/backbone clusters in the 6X18 frame, novelty-similarity descriptors; Boltz-2 receptor-template-only triage of >= 24 accepted sequences (own model and the other
+  active models)
+params:
+  model_id: 6X18_active
+  crop: design_crop
+  protocol: protein-anything
+  variant: single_stage
+  length:
+    min: 40
+    max: 50
+  tip:
+    k_choices:
+    - 3
+    - 5
+    - 8
+    ss_choices:
+    - unspecified
+    - loop
+    - helix
+  anchor:
+    ss_choices:
+    - unspecified
+    - helix
+    len:
+    - 8
+    - 12
+  hotspots:
+    activation:
+      set: activation_core
+      tiers: &id001
+      - measured_function
+      - observed_contact
+      n:
+      - 6
+      - 12
+    anchor:
+      set: linker
+      tiers: *id001
+      n:
+      - 3
+      - 5
+    literature_text:
+      sets:
+      - deganutti_E364
+      p: 0.5
+  not_binding:
+    exterior_membrane: true
+  inverse_fold_num_sequences: 1
+  diffusion_batch_size: 8
+  budget: 10
+  early_filter:
+    overrides: {}
+  on_missing_filter: stop_after_design

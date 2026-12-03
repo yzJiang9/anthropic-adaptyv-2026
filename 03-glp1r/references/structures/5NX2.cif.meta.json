@@ -1,0 +1,19 @@
+{
+  "content_type": "chemical/x-cif",
+  "fetched_by": "glp1r_design.fetch_structures",
+  "final_url": "https://files.rcsb.org/download/5NX2.cif",
+  "http_status": 200,
+  "note": "RCSB mmCIF for 5NX2, saved untouched (never edited)",
+  "response_headers": {
+    "Content-Length": "195372",
+    "Content-Type": "chemical/x-cif",
+    "Date": "Tue, 13 Oct 2026 01:13:00 GMT",
+    "ETag": "\"67d10dde7a9406c00a6c5a049971e041-enc\"",
+    "Last-Modified": "Mon, 22 Sep 2025 00:22:19 GMT"
+  },
+  "retrieved_utc": "2026-10-13T03:01:19Z",
+  "saved_untouched": true,
+  "sha256": "a8e42e41c954811880ebe3f2e6962501c9d61bff9be67bca9fc89505f92e2dd5",
+  "size_bytes": 707796,
+  "source_url": "https://files.rcsb.org/download/5NX2.cif"
+}

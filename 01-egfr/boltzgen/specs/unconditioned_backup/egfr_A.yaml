@@ -1,0 +1,16 @@
+# BoltzGen spec: EGFR domain III (mature 306-484), hotspot set A (mature 323,355,358)
+# residue indices below are label_seq_id (1-based within chain A of the cif) = mature numbering - 305
+#   mature 323->18, 355->50, 358->53
+entities:
+  - protein:
+      id: B
+      sequence: 60..150     # designed binder, length sampled uniformly 60-150
+  - file:
+      path: ../targets/EGFR_D3_306-484.pdb   # relative to this yaml
+      include:
+        - chain:
+            id: A
+      binding_types:
+        - chain:
+            id: A
+            binding: 18,50,53

@@ -1,0 +1,8 @@
+unpaired_human_residue	aa	blosum62_global_alignment_score	trimer_rmsd_CA_all_pairs	n_CA	window_66_78_mean_dCA	window_66_78_max_dCA	window_66_78_kernel_sum	implied_by_2TNF_author_numbering	optimal_sequence	selected_by_structure_DP	best_by_window_kernel
+69	C	645	1.5397	444	1.6	4.2014	10.3859	false	false	false	false
+70	P	657	1.5125	444	1.3443	4.2114	10.7524	false	false	false	false
+71	S	665	1.4801	444	1.1112	4.2272	11.12	false	false	false	false
+72	T	666	1.4555	444	0.9754	2.5976	11.3357	false	true	true	true
+73	H	662	1.4748	444	1.1076	3.4222	11.1143	true	false	false	false
+74	V	655	1.5032	444	1.3542	3.6301	10.7473	false	false	false	false
+75	L	652	1.5407	444	1.6396	4.1532	10.3181	false	false	false	false

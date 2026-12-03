@@ -1,0 +1,131 @@
+{
+ "queried_utc": "2026-10-06T02:35:00.240622+00:00",
+ "uniprot": {
+  "P01374": {
+   "entry_name": "TNFB_HUMAN",
+   "protein_name": "Lymphotoxin-alpha",
+   "organism": "Homo sapiens",
+   "gene": [
+    "LTA"
+   ],
+   "length": 205
+  },
+  "P01375": {
+   "entry_name": "TNFA_HUMAN",
+   "protein_name": "Tumor necrosis factor",
+   "organism": "Homo sapiens",
+   "gene": [
+    "TNF"
+   ],
+   "length": 233
+  },
+  "P02768": {
+   "entry_name": "ALBU_HUMAN",
+   "protein_name": "Albumin",
+   "organism": "Homo sapiens",
+   "gene": [
+    "ALB"
+   ],
+   "length": 609
+  },
+  "P05452": {
+   "entry_name": "TETN_HUMAN",
+   "protein_name": "Tetranectin",
+   "organism": "Homo sapiens",
+   "gene": [
+    "CLEC3B"
+   ],
+   "length": 202
+  },
+  "P06804": {
+   "entry_name": "TNFA_MOUSE",
+   "protein_name": "Tumor necrosis factor",
+   "organism": "Mus musculus",
+   "gene": [
+    "Tnf"
+   ],
+   "length": 235
+  },
+  "P19438": {
+   "entry_name": "TNR1A_HUMAN",
+   "protein_name": "Tumor necrosis factor receptor superfamily member 1A",
+   "organism": "Homo sapiens",
+   "gene": [
+    "TNFRSF1A"
+   ],
+   "length": 455
+  },
+  "P20333": {
+   "entry_name": "TNR1B_HUMAN",
+   "protein_name": "Tumor necrosis factor receptor superfamily member 1B",
+   "organism": "Homo sapiens",
+   "gene": [
+    "TNFRSF1B"
+   ],
+   "length": 461
+  },
+  "P36941": {
+   "entry_name": "TNR3_HUMAN",
+   "protein_name": "Tumor necrosis factor receptor superfamily member 3",
+   "organism": "Homo sapiens",
+   "gene": [
+    "LTBR"
+   ],
+   "length": 435
+  },
+  "P51742": {
+   "entry_name": "TNFA_CANLF",
+   "protein_name": "Tumor necrosis factor",
+   "organism": "Canis lupus familiaris",
+   "gene": [
+    "TNF"
+   ],
+   "length": 233
+  },
+  "Q06643": {
+   "entry_name": "TNFC_HUMAN",
+   "protein_name": "Lymphotoxin-beta",
+   "organism": "Homo sapiens",
+   "gene": [
+    "LTB"
+   ],
+   "length": 244
+  },
+  "Q1L8A5": {
+   "entry_name": "Q1L8A5_DANRE",
+   "protein_name": "Lymphotoxin-alpha",
+   "organism": "Danio rerio",
+   "gene": [
+    "tnfa"
+   ],
+   "length": 234
+  },
+  "Q8IXJ6": {
+   "entry_name": "SIR2_HUMAN",
+   "protein_name": "NAD-dependent protein deacetylase sirtuin-2",
+   "organism": "Homo sapiens",
+   "gene": [
+    "SIRT2"
+   ],
+   "length": 389
+  },
+  "Q8JGJ1": {
+   "entry_name": "Q8JGJ1_GINCI",
+   "protein_name": "Antigen receptor",
+   "organism": "Ginglymostoma cirratum",
+   "gene": [
+    "NAR"
+   ],
+   "length": 119
+  },
+  "Q9DHW0": {
+   "entry_name": "Q9DHW0_YLDV",
+   "protein_name": "2L protein",
+   "organism": "Yaba-like disease virus",
+   "gene": [
+    "2L"
+   ],
+   "length": 338
+  }
+ }
+}

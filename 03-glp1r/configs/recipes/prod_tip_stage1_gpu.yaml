@@ -1,0 +1,88 @@
+# PRODUCTION stage 1 of the staged variant: 10-14 aa tips against a LOCAL receptor crop (12 A around the activation hotspots), tip-mode early filter; 384 tips per task (~1.1 GPU-h)
+# Hypothesis (a computational hypothesis, not a result): local-crop tips with 5-8 activation hotspots (small crop, <125 residues) were accepted at 15-17% in the hotspot arms (62/384 over cluster+random subsets) versus 5.7% with 6-12 hotspots; accepted tips feed `glp1r generate stage2-recipe`
+# Measurement that will confirm or refute it: tip acceptance (Wilson) per independent lineage and per task; accepted tips per GPU-h
+# Provenance: receptor coordinates of 6X18_active only (prepared crop, reference ligand chain absent); hotspot residues from regions.json; no ligand
+#   sequence or coordinates enter any input. Filter thresholds are native-relative screening conventions pending the control benchmark.
+recipe_id: prod_tip_stage1_gpu
+stage: prod
+role: generation
+family: A_ext_peptide_25_39
+backend: boltzgen
+n_tasks_target: 150
+designs_per_task: 64
+seeds:
+  policy: hash
+  base: 82000
+resources:
+  job_class: gpu_standard
+  time: 01:00:00
+  mem: 20G
+  cpus: 2
+  option: gpu_a5000
+  exclude_nodes: [r103u13n01]
+inputs:
+  receptor_cif: data/processed/structures/6X18_active/receptor_only.cif
+  regions: data/processed/structures/6X18_active/regions.json
+  residue_map: data/processed/structures/6X18_active/residue_map.tsv
+  crop_json: data/processed/structures/6X18_active/crop.json
+prepare_command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate prepare-task --task-dir .'
+command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate run-task --task-dir .
+
+  '
+expected_outputs:
+- candidates.tsv
+- lineages.tsv
+- early_filter.tsv
+- task_result.json
+scheduling:
+  max_in_flight: 8
+  active: true
+  submit_mode: single
+description: 'PRODUCTION stage 1 of the staged variant: 10-14 aa tips against a LOCAL receptor crop (12 A around the activation hotspots), tip-mode early filter;
+  384 tips per task (~1.1 GPU-h)'
+hypothesis: local-crop tips with 5-8 activation hotspots (small crop, <125 residues) were accepted at 15-17% in the hotspot arms (62/384 over cluster+random subsets)
+  versus 5.7% with 6-12 hotspots; accepted tips feed `glp1r generate stage2-recipe`
+measurement: tip acceptance (Wilson) per independent lineage and per task; accepted tips per GPU-h
+params:
+  model_id: 6X18_active
+  crop: receptor_only
+  protocol: protein-anything
+  variant: staged_stage1
+  length:
+    choices:
+    - 10
+    - 12
+    - 14
+  tip:
+    k_choices:
+    - 8
+    ss_choices:
+    - loop
+    - helix
+    max_fraction: 1.0
+  anchor:
+    ss_choices:
+    - unspecified
+    len:
+    - 0
+    - 0
+  hotspots:
+    activation:
+      set: activation_core
+      tiers:
+      - measured_function
+      - observed_contact
+      n:
+      - 5
+      - 8
+  not_binding:
+    exterior_membrane: true
+  inverse_fold_num_sequences: 2
+  diffusion_batch_size: 8
+  budget: 10
+  early_filter:
+    overrides:
+      min_ecd_residues: 0
+  on_missing_filter: stop_after_design
+  refold_survivors: false
+  crop_radius_A: 12

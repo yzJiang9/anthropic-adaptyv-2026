@@ -1,0 +1,24 @@
+entities:
+  - protein:
+      id: D
+      sequence: 60..100
+  - file:
+      path: target.cif
+      include:
+        - chain:
+            id: A
+        - chain:
+            id: B
+        - chain:
+            id: C
+      binding_types:
+        - chain:
+            id: C
+            binding: 4..8
+        - chain:
+            id: A
+            binding: 66,69..70,73,114,146..147,150,155..156
+            not_binding: 182..275
+        - chain:
+            id: B
+            not_binding: "all"

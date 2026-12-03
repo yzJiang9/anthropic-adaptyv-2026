@@ -1,0 +1,11 @@
+# Plan addendum 5 (mouse track). Written 2026-10-08 ~06:25Z, after A2 had finished (alternative templates: mouse 0/3 and 0/9 as in the baseline, but the HUMAN control with the 9BN7 template
+# lost most of AF2's human success) and before any other result of a template factor existed.
+extra_control:
+  A2h: >
+    human-only AF2 run (fused_template, models 1,2, recycles 3, seed 0) with a SECOND, complete alternative human template: PDB 5M2I chains A-C (VHH1 removed; residues 10-157 without gaps; trimer
+    verified by contacts A-B, A-C, B-C; CA RMSD 1.07 A to the campaign template). Reason: the 9BN7-derived control template lacks residue 31 in chain B and residue 32 in chain C (groove loop), so the A2
+    human control cannot separate 'AF2 is template-sensitive' from 'the 9BN7 file has gaps in the groove'. Descriptive only; the mouse side is not repeated.
+# (appended 2026-10-08T07:12Z) Confirmation runs of B1 (seeds 2 and 3) were queued as soon as the B1 screen (seed 1) showed FP 8 -> 4 with R unchanged and no human-control inflation,
+# i.e. before the baseline seeds were complete. This follows plan.yaml (screen -> confirm with two more seeds) and only avoids idle GPU time; the seed-range test is applied when the baseline seeds exist.
+# (appended 2026-10-08T08:05Z) B1b (UniRef90 MSA, seed 1) also screened as IMPROVES_SPECIFICITY (FP 5 < baseline seed minimum 6); its confirmation seeds 2 and 3 were queued after the B1 seeds.
+# Observation that motivated no change of rules: B1 seed 2 shows R 3, FP 9 and human-control inflation (+0.14), i.e. the seed-1 'FP 4' of B1 did not replicate.

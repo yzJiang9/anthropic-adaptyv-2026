@@ -1,0 +1,19 @@
+{
+  "content_type": "chemical/x-cif",
+  "fetched_by": "glp1r_design.fetch_structures",
+  "final_url": "https://files.rcsb.org/download/5EE7.cif",
+  "http_status": 200,
+  "note": "RCSB mmCIF for 5EE7, saved untouched (never edited)",
+  "response_headers": {
+    "Content-Length": "200424",
+    "Content-Type": "chemical/x-cif",
+    "Date": "Tue, 13 Oct 2026 03:02:27 GMT",
+    "ETag": "\"b7b14c34992c49abe75fc2f99561fdb0-enc\"",
+    "Last-Modified": "Sun, 21 Sep 2025 23:55:54 GMT"
+  },
+  "retrieved_utc": "2026-10-13T03:02:28Z",
+  "saved_untouched": true,
+  "sha256": "c48de0306203bac3d6b43dd4ae12790a4d8f2cca3d188ed09d1c37df5e3d4759",
+  "size_bytes": 740227,
+  "source_url": "https://files.rcsb.org/download/5EE7.cif"
+}

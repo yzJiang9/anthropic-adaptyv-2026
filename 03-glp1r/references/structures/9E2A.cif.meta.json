@@ -1,0 +1,19 @@
+{
+  "content_type": "chemical/x-cif",
+  "fetched_by": "glp1r_design.fetch_structures",
+  "final_url": "https://files.rcsb.org/download/9E2A.cif",
+  "http_status": 200,
+  "note": "RCSB mmCIF for 9E2A, saved untouched (never edited)",
+  "response_headers": {
+    "Content-Length": "256405",
+    "Content-Type": "chemical/x-cif",
+    "Date": "Tue, 13 Oct 2026 03:12:16 GMT",
+    "ETag": "\"509b511059cf022a5018df26f731b088-enc\"",
+    "Last-Modified": "Sat, 21 Feb 2026 07:06:36 GMT"
+  },
+  "retrieved_utc": "2026-10-13T03:12:16Z",
+  "saved_untouched": true,
+  "sha256": "81795619f4df62b5af7e2c0683b8a6b3bfe7076f1611f61e76a5bc9bc75ceb94",
+  "size_bytes": 981917,
+  "source_url": "https://files.rcsb.org/download/9E2A.cif"
+}

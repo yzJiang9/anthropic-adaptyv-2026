@@ -1,0 +1,19 @@
+{
+ "target_source": "data/processed/modeled/G12Dm_7OW3_c4.cif",
+ "target_sha256": "3a65aa468ab8dc1bc3171abe779fc44acc0d5d371f4591f06eb88ca4d8c9890c",
+ "target_name": "G12Dm_7OW3_c4",
+ "mechanism": "direct",
+ "length": "60..100",
+ "peptide_binding_positions": [
+  5,
+  6,
+  7
+ ],
+ "hla_binding_residues": [],
+ "hla_binding_rule": "none",
+ "beta2m": "not_binding all",
+ "alpha3_not_binding": true,
+ "numbering": "label_seq_id == assay-construct position",
+ "peptide_sequence": "VVVGADGVGK",
+ "spec_sha256": "fe38989018745c8a88a7d345a480f21ee5d9170223c64f3507208bf7711c0d25"
+}

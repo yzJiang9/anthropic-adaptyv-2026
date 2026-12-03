@@ -1,0 +1,56 @@
+{
+ "name": "human_E1_upper_BA_two_ssA",
+ "spec": "/gpfs/gibbs/pi/gerstein/yj329/TNF-alpha/configs/specs/wave2/human_E1_upper_BA_two_ssA.yaml",
+ "target": "/gpfs/gibbs/pi/gerstein/yj329/TNF-alpha/targets/prepared/human_trimer.cif",
+ "target_sha256": "7b3e5ec718c099310bdb6a1fdc4b300229626b1db1039f4007746f7585856b96",
+ "spec_sha256": "b3eab3970d15616c5f03b8e2178e382fb43d95213911daeafce9d6c671741bbe",
+ "species": "human",
+ "epitope": "E1_upper",
+ "groove": "BA",
+ "donor": "B",
+ "neighbor": "A",
+ "third": "C",
+ "crop": "two",
+ "ss": "A",
+ "ss_helix": "3..22,27..46",
+ "binder_length": "70..100",
+ "hotspots": {
+  "B": [
+   32,
+   147
+  ],
+  "A": [
+   87,
+   90
+  ]
+ },
+ "not_binding": {
+  "A": [
+   8,
+   34,
+   104,
+   112,
+   113,
+   115,
+   117,
+   119,
+   148,
+   155
+  ],
+  "B": [
+   55,
+   95,
+   97,
+   102,
+   121,
+   123,
+   125,
+   157
+  ]
+ },
+ "n_target_residues": 304,
+ "include": {
+  "B": null,
+  "A": null
+ }
+}

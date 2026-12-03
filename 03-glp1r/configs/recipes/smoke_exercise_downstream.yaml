@@ -1,0 +1,95 @@
+# SOFTWARE EXERCISE: inverse folding/refolding/analysis/records on filter-REJECTED backbones (not candidates)
+# Hypothesis (a computational hypothesis, not a result): none (software check that the downstream stages execute and their outputs parse on real BoltzGen output)
+# Measurement that will confirm or refute it: exercise_candidates.tsv parses, metrics columns present, resources recorded; never counted in any funnel or ledger
+# Provenance: receptor coordinates of 6X18_active only (prepared crop, reference ligand chain absent); hotspot residues from regions.json; no ligand
+#   sequence or coordinates enter any input. Filter thresholds are native-relative screening conventions pending the control benchmark.
+recipe_id: smoke_exercise_downstream
+stage: smoke
+role: generation
+family: A_ext_peptide_25_39
+backend: boltzgen
+n_tasks_target: 1
+designs_per_task: 4
+seeds:
+  policy: sequential
+  base: 1400
+resources:
+  job_class: gpu_boltzgen_full
+  time: 03:00:00
+  mem: 64G
+  cpus: 8
+inputs:
+  receptor_cif: data/processed/structures/6X18_active/design_crop.cif
+  regions: data/processed/structures/6X18_active/regions.json
+  residue_map: data/processed/structures/6X18_active/residue_map.tsv
+  crop_json: data/processed/structures/6X18_active/crop.json
+prepare_command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate prepare-task --task-dir .'
+command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate run-task --task-dir .
+
+  '
+expected_outputs:
+- candidates.tsv
+- lineages.tsv
+- early_filter.tsv
+- task_result.json
+scheduling:
+  max_in_flight: 1
+  active: false
+  submit_mode: single
+description: 'SOFTWARE EXERCISE: inverse folding/refolding/analysis/records on filter-REJECTED backbones (not candidates)'
+hypothesis: none (software check that the downstream stages execute and their outputs parse on real BoltzGen output)
+measurement: exercise_candidates.tsv parses, metrics columns present, resources recorded; never counted in any funnel or ledger
+params:
+  model_id: 6X18_active
+  crop: design_crop
+  protocol: protein-anything
+  variant: software_exercise
+  length:
+    choices:
+    - 31
+  tip:
+    k_choices:
+    - 3
+    - 5
+    - 8
+    ss_choices:
+    - unspecified
+    - loop
+    - helix
+  anchor:
+    ss_choices:
+    - unspecified
+    - helix
+    len:
+    - 8
+    - 12
+  hotspots:
+    activation:
+      set: activation_core
+      tiers:
+      - measured_function
+      - observed_contact
+      n:
+      - 6
+      - 12
+    anchor:
+      set: anchor_core
+      tiers:
+      - measured_function
+      - observed_contact
+      n:
+      - 4
+      - 8
+    literature_text:
+      sets:
+      - deganutti_E364
+      p: 0.5
+  not_binding:
+    exterior_membrane: true
+  inverse_fold_num_sequences: 2
+  diffusion_batch_size: 2
+  budget: 10
+  early_filter:
+    overrides: {}
+  on_missing_filter: stop_after_design
+  exercise_downstream_n: 2

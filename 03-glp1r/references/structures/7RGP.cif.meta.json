@@ -1,0 +1,19 @@
+{
+  "content_type": "chemical/x-cif",
+  "fetched_by": "glp1r_design.fetch_structures",
+  "final_url": "https://files.rcsb.org/download/7RGP.cif",
+  "http_status": 200,
+  "note": "RCSB mmCIF for 7RGP, saved untouched (never edited)",
+  "response_headers": {
+    "Content-Length": "270430",
+    "Content-Type": "chemical/x-cif",
+    "Date": "Tue, 13 Oct 2026 03:01:00 GMT",
+    "ETag": "\"0ac51761050534d9552a1c7b10e3246e-enc\"",
+    "Last-Modified": "Sat, 07 Mar 2026 07:41:24 GMT"
+  },
+  "retrieved_utc": "2026-10-13T03:01:01Z",
+  "saved_untouched": true,
+  "sha256": "b9326a169c6063062ed2bd799c724fd67cf36f0cb78d382ee0a57b12d63be4de",
+  "size_bytes": 1178577,
+  "source_url": "https://files.rcsb.org/download/7RGP.cif"
+}

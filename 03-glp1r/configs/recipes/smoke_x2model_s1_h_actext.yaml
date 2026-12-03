@@ -1,0 +1,89 @@
+# x2model stage 1 hotspot variant h_actext on 6X18_active: activation_extended (activation_core + 6 ECD/ECL1/TM1-top contact residues) as the tip hotspot pool
+# Hypothesis (a computational hypothesis, not a result): adding ECD/ECL1 residues to the activation pool shifts tip placement toward the pocket entrance without lowering acceptance below 0.7x control
+# Measurement: tip acceptance per independent lineage (Wilson) and per hotspot draw (task-cluster bootstrap), polarity, accepted tips per GPU-h; tip pose/backbone clusters in the 6X18 frame; stage-2 extension of a sample of the accepted tips (productive-root fraction)
+# x2model experiment (receptor-model and anchor-subset diversity), SMOKE stage, written 2026-10-13. Computational screening only; acceptance = the frozen early filter (configs/geometry.yaml early_filter, native-relative to the NAMED receptor model) per independent lineage, never evidence of binding or activation. Provenance: generation inputs are receptor coordinates of the named model only (prepared crop, reference ligand chain absent); hotspot lists are residue sets of that model's regions.json; no ligand sequence or coordinates enter any input. INACTIVE by default: the experimenter activates it in waves and sets it back to false.
+recipe_id: smoke_x2model_s1_h_actext
+stage: smoke
+role: generation
+family: A_ext_peptide_25_39
+backend: boltzgen
+n_tasks_target: 12
+designs_per_task: 64
+seeds:
+  policy: hash
+  base: 520210
+resources:
+  job_class: gpu_standard
+  time: 01:00:00
+  mem: 24G
+  cpus: 4
+  option: scav_a5000
+  exclude_nodes:
+  - r103u13n01
+inputs:
+  receptor_cif: data/processed/structures/6X18_active/receptor_only.cif
+  regions: data/processed/structures/6X18_active/regions.json
+  residue_map: data/processed/structures/6X18_active/residue_map.tsv
+  crop_json: data/processed/structures/6X18_active/crop.json
+prepare_command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate prepare-task --task-dir .'
+command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate run-task --task-dir .
+
+  '
+expected_outputs:
+- candidates.tsv
+- lineages.tsv
+- early_filter.tsv
+- task_result.json
+scheduling:
+  max_in_flight: 16
+  active: false
+  submit_mode: array
+  array_concurrency: 16
+description: 'x2model stage 1 hotspot variant h_actext on 6X18_active: activation_extended (activation_core + 6 ECD/ECL1/TM1-top contact residues) as the tip hotspot
+  pool'
+hypothesis: adding ECD/ECL1 residues to the activation pool shifts tip placement toward the pocket entrance without lowering acceptance below 0.7x control
+measurement: tip acceptance per independent lineage (Wilson) and per hotspot draw (task-cluster bootstrap), polarity, accepted tips per GPU-h; tip pose/backbone clusters
+  in the 6X18 frame; stage-2 extension of a sample of the accepted tips (productive-root fraction)
+params:
+  model_id: 6X18_active
+  crop: receptor_only
+  protocol: protein-anything
+  variant: staged_stage1
+  length:
+    choices:
+    - 10
+    - 12
+    - 14
+  tip:
+    k_choices:
+    - 8
+    ss_choices:
+    - loop
+    - helix
+    max_fraction: 1.0
+  anchor:
+    ss_choices:
+    - unspecified
+    len:
+    - 0
+    - 0
+  hotspots:
+    activation:
+      set: activation_extended
+      tiers:
+      - measured_function
+      - observed_contact
+      n:
+      - 5
+      - 8
+  not_binding:
+    exterior_membrane: true
+  inverse_fold_num_sequences: 2
+  diffusion_batch_size: 8
+  budget: 10
+  early_filter:
+    overrides:
+      min_ecd_residues: 0
+  on_missing_filter: stop_after_design
+  refold_survivors: false
+  crop_radius_A: 12

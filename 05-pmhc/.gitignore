@@ -1,0 +1,31 @@
+# Python / caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Bulk run outputs (not published; final sequences and tables are under submission/)
+analysis/
+runs/
+logs/
+figures/
+
+# Internal working state, scraped rule snapshots, agent prompts
+BLOCKERS.md
+RUN_STATE.json
+rules/
+PROMPT_*
+
+# Not published (owner's decision): review documents and review-named files, tests
+*review*
+*REVIEW*
+scripts/_pre_review_*/
+tests/
+
+# Large / derived / third-party
+tools/
+envs/cache/
+envs/*venv*/
+*.cif
+*.a3m
+*.npz
+*.pkl

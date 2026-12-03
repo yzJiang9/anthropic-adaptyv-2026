@@ -1,0 +1,7 @@
+species	pdb	chain	auth_asym_id	label_asym_id	entity_length	n_modelled_residues	first_label_seq	last_label_seq	first_auth_seq	last_auth_seq	n_missing_residues	missing_label_seq	n_polymer_atoms	n_hetero_nonwater	hetero_names	n_water	n_altloc_atoms	n_residues_with_altloc	n_residues_with_insertion_code	nonstandard_residues	occ_min	occ_max	b_mean	b_min	b_max	b_mean_CA	n_incomplete_residues	incomplete_residues	n_chain_breaks_CA_gt_4p2	gaps_in_modelled_numbering	disulfide_SG_SG	auth_minus_label_offsets
+human	1TNF	A	A	A	157	152	6	157	6	157	5	1-5	1184	0		0	0	0	0		1	1	25.9794	2	76.19	25.5509	1	ARG6:CG/CD/NE/CZ/NH1/NH2	0		C69-C101:1.99A	0
+human	1TNF	B	B	B	157	152	6	157	6	157	5	1-5	1184	0		0	0	0	0		1	1	22.9706	2	65.04	22.2316	1	ARG6:CG/CD/NE/CZ/NH1/NH2	0		C69-C101:2.03A	0
+human	1TNF	C	C	C	157	152	6	157	6	157	5	1-5	1184	0		0	0	0	0		1	1	28.1853	2	62.65	27.8197	1	ARG6:CG/CD/NE/CZ/NH1/NH2	0		C69-C101:2.02A	0
+mouse	2TNF	A	A	A	156	148	9	156	9	157	8	1-8	1159	1	TRS1196	75	0	0	0		1	1	20.284	6.52	73.37	19.236	0		0		C69-C100:2.04A	0,1
+mouse	2TNF	B	B	B	156	148	9	156	9	157	8	1-8	1159	1	IPA1195	83	0	0	0		1	1	18.2201	5.92	63.92	17.3268	0		0		C69-C100:2.03A	0,1
+mouse	2TNF	C	C	C	156	148	9	156	9	157	8	1-8	1159	0		82	0	0	0		1	1	20.3156	5.52	81.21	19.4961	0		0		C69-C100:2.04A	0,1

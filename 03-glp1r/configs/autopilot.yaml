@@ -1,0 +1,129 @@
+# configs/autopilot.yaml -- predeclared rules of the unattended campaign loop (src/glp1r_design/autopilot.py, `glp1r autopilot`).
+# Written 2026-10-13 BEFORE the first autopilot cycle. Every value is tagged:
+#   [convention]  scheduling / screening convention, not an evidence-backed constant; stated rationale; never tuned to admit particular candidates
+#   [policy]      project policy
+#   [mirror]      copy of a value defined elsewhere; the autopilot REFUSES to promote anything if the copy and its source disagree (no silent drift)
+# The autopilot uses only quantities already defined by the finished slices (geometry criteria, rank columns, developability severities). Mode stays
+# `mechanism_hypothesis` (reports/control_benchmark.md). Nothing here is evidence of binding or activation; promotion = "worth more compute", never "good".
+# `null` = no limit (never zero), as in configs/campaign.yaml.
+schema_version: 1
+
+cycle:
+  interval_s: 1200                 # [convention] loop period; one cycle is mostly file scans and small subprocesses
+  max_submit_per_cycle: 24         # [convention] sbatch calls (prediction tasks) per cycle; the shared hourly guard (configs/slurm.yaml: 120/h) still applies on top
+  step_budget_s: 2400              # [convention] a CPU-heavy step (clustering, ranking, ledger merge) that exceeds this is killed/skipped and reported, never retried in the same cycle
+  stop_file: ledger/autopilot.stop # [policy] touch to stop after the current cycle
+  lock_file: ledger/autopilot.lock # [policy] single-instance lock (lease; heartbeat every step)
+  lock_ttl_s: 600                  # [convention] a lock without heartbeat for this long is stale (holder died); a heartbeat thread refreshes it every 45 s during a cycle
+
+guards:
+  quota_fileset: "gibbs:pi_gerstein"     # [policy] row of `getquota` that holds this project
+  max_bytes_fraction: 0.997              # [policy] stop NEW generation at/above this usage (evaluation/novelty/rank continue)
+  max_files_fraction: 0.92               # [policy] same for the file count
+  quota_required: true                   # [policy] getquota unreadable => no NEW generation (fail closed); evaluation continues
+  require_queue_readable: true           # [policy] squeue/sacct unreadable => the whole cycle aborts, no counts are committed
+
+generation:
+  process_stages: [pilot, prod]    # [policy] runs whose finished tasks are collected / re-evaluated (`generate collect`, `generate reevaluate-errors`)
+  compact_stages: [prod]           # [policy] `generate compact` (idempotent; keeps accepted backbones and all tables) only for production tasks
+
+# --------------------------------------------------------------------------------------------------------------------------------- stage 2
+stage2:
+  enabled: true
+  parent_recipe_regex: "^prod_tip_stage1"   # [policy] only production stage-1 (tip) recipes are extended; their tasks are `variant: staged_stage1`
+  parent_stage: prod                        # [policy]
+  min_done_fraction_when_failed: 0.9        # [convention] a run with failed tasks counts as finished when >= this fraction is done and the last failure is older than quiet_hours
+  quiet_hours: 6                            # [convention] failures this recent may still be retried by the controller: wait
+  min_accepted_tips: 4                      # [convention] fewer accepted tips than this => nothing is extended (logged, not retried)
+  tip_cluster:                              # [convention] tips are 'the same tip' only if BOTH hold (mirrors cluster.py pose groups: related = share sequence AND pose clusters)
+    min_seq_identity: 0.7                   # = configs/cluster.yaml sequence.min_identity
+    max_pose_rmsd_A: 4.0                    # = configs/cluster.yaml pose.max_rmsd_A (receptor-aligned designed-chain CA RMSD, index-aligned from the N-terminus, no superposition)
+    min_pose_overlap: 0.8
+  K_per_tip_cluster: 2                      # [convention] staged chains from one tip are NOT independent lineages: at most K representatives per tip cluster are extended;
+                                            #   representatives are the first K by sha256(lineage_id) (no quality-based choice = no hidden selection)
+  max_tips_per_parent_run: 24               # [convention] cost bound (~1 GPU-h per tip); round-robin over clusters (1st reps of every cluster, then 2nd, ...)
+  allocation:                               # [convention] PEP1:PEP2 split of the selected tips (disjoint); extension lengths come from generate.STAGE2_EXTENSIONS
+    A_ext_peptide_25_39: 1
+    A_ext_peptide_40_50: 1
+  extension_len:                            # [mirror] extension residues inserted after the fixed tip; = params.stage2.extension_len of configs/recipes/prod_tip_stage2_*
+    A_ext_peptide_25_39: [15, 17, 19, 21, 23, 25]    #   tip 10-14 aa + 15-25 => 25-39 aa (family bin)
+    A_ext_peptide_40_50: [30, 32, 34, 36]            #   tip 10-14 aa + 30-36 => 40-50 aa
+  extension_ss_choices: [unspecified, helix]   # [mirror] = prod_tip_stage2_* recipes
+  max_outstanding_stage2_tasks: 32          # [convention] RUNNABLE stage-2 backlog of all stage-2 recipes = tasks pending_submit/queued/submitting/running/retry_wait/settling + slots the controller has not created yet
+                                            #   (autopilot.stage2_backlog); stopped / needs_diagnosis / stale / done tasks are NOT counted (they never run by themselves; reported as an anomaly); new recipes only when backlog + new <= cap
+  designs_per_task: 32                      # [convention] = the existing prod stage-2 recipes
+  recipe_prefix: prod_ap_s2                 # recipe ids: <prefix>_<pep1|pep2>_<parent suffix>
+  seed_base_start: 600000                   # [convention] sequential seed base of the first autopilot stage-2 recipe, +1000 per recipe
+  resources: {job_class: gpu_standard, option: lab_rtx3090, time: "04:00:00", mem: 48G, cpus: 8}   # = prod_tip_stage2_* recipes
+  max_in_flight: 4
+  diffusion_batch_size: 8
+  feature_cache: ledger/autopilot_tipcache.json   # [policy] per-tip pose cache (re-derivable)
+
+# --------------------------------------------------------------------------------------------------------------------------------- prediction cascade
+predict:
+  candidate_run_glob: "runs/*_prod_*/tasks/*/candidates.tsv"   # [policy] accepted lineages of PRODUCTION generation tasks (single-stage and stage 2); smoke/pilot are not auto-evaluated
+  principal_stratum: {predictor: boltz2, model_id: 6X18_active, terminal_scenario: mature, template_mode: receptor_template_only}   # [policy] strata are never pooled
+  max_plan_attempts: 3             # [convention] triage/screen: a candidate is planned at most this many times per profile (failed predictions are retried once, then reported). finalist: a required row may FAIL (real failure:
+                                   #   execution_error/oom/timeout/input_error, counted from the tasks' own failed attempts and failed rows) this many times; normal batched submission never consumes it
+  max_environment_retries: 12       # [convention] finalist: infrastructure failures (preempted/node_fail/bad_gpu/cancelled) are retried without consuming max_plan_attempts, but at most this many times per required row
+  orphan_min_age_s: 1800           # [convention] an unfinished prediction task without queue/ledger job is re-submitted (duplicate-protected) only after this age ...
+  orphan_resubmits_max: 2          # [convention] ... and at most this many times; after that the task is STUCK: reported (anomaly), its rows are `failed_terminal` (candidate `blocked_failed`) and it no longer holds a task slot (verifier A, 2026-10-13); raise this number (or re-submit the task by hand) to re-arm it
+  finalize_max_tasks_per_cycle: 40 # [convention] `predict sweep --prune` batch (CPU, seconds per task)
+  triage:
+    max_new_candidates_per_cycle: 192   # [convention] ~3.6 GPU-h per cycle (53 candidates/GPU-h, reports/prediction_cascade.md section 6)
+    max_outstanding_tasks: 8            # [convention] prediction tasks created-but-unfinished (this profile)
+  screen:
+    max_new_candidates_per_cycle: 96    # [convention] ~11 GPU-h per cycle (8.8 candidates/GPU-h); raised 2026-10-13 (was 48) because GPUs were idle and 602 candidates were promoted
+    max_outstanding_tasks: 12
+  finalist:
+    max_new_candidates_per_cycle: 30    # [convention] ~1.5 GPU-h per candidate (5 seeds x 4 scenarios x 4 models + AF2); raised 2026-10-13 (was 6), 2026-10-19 (was 12): 133 rank-eligible wave-P candidates wait and GPUs are idle
+    max_outstanding_tasks: 32
+    pareto_max_layer: 1                 # [policy] rank_pareto_front is a 1-BASED non-dominated layer: only layer 1 (== 1) qualifies. Larger = evaluate that many layers (explicit opt-in, default OFF; review 2026-10-13 P1-3)
+    top_n: 100                          # [convention] top-N by rank_position (mechanism_hypothesis mode), OR first Pareto layer (rank_pareto_front == 1); raised 20 -> 100 on 2026-10-13: final selection needs finalist-depth evidence (4 scenarios x 4 active models + AF2) for the pool from which 20 + reserve are chosen after novelty review
+    min_replicate_pass_rate: 0.67       # [convention] rank_principal_joint_pass_rate (the ranker's own replicate pass rate in the principal stratum) >= 2/3
+    min_replicates: 3                   # [convention] rank_n_principal_replicates >= 3
+
+# Promotion triage -> screen (predeclared; logged as the first decision-ledger entry). ALL must hold on the principal stratum; null/missing never promotes.
+promotion:
+  geometry_criteria_source: configs/geometry.yaml   # [mirror] adopted conventions of the control benchmark (2026-10-13)
+  require_contact_class: dual                       # [mirror] geometry.yaml criteria.require_contact_class
+  min_tip_contact_fraction: 0.66                    # [mirror] geometry.yaml criteria.min_tip_contact_fraction (admissible 0.43-0.89, midpoint)
+  min_tip_containment: 0.94                         # [mirror] geometry.yaml criteria.min_tip_containment (admissible 0.88-1.0, weak discriminator)
+  max_exterior_atoms: 0                             # [mirror] geometry.yaml criteria.max_exterior_atoms
+  max_severe_overlaps: 2                            # [mirror] geometry.yaml criteria.max_severe_overlaps (control-derived p90, 2026-10-13)
+  align_rmsd_median_max_A: 3.0                      # [convention] TMD-core alignment QC: median over the candidate's principal-stratum rows (the benchmark's native complexes align at 0.3-1.4 A)
+  min_ok_rows: 1                                    # [convention] rows with status ok and measured geometry required (triage has 1 seed)
+  dev_hard_severities: [high]                       # [convention] a non-exempt `high` developability liability (e.g. unpaired Cys) blocks promotion; lower severities do not
+  discrimination_report: true                       # triage pass fractions per criterion are reported (Boltz-2 with a forced template placed 132/132 sequences as `dual`):
+                                                    #   the gate is NOT tightened silently; the coordinator decides
+
+# --------------------------------------------------------------------------------------------------------------------------------- clustering / ranking
+cluster:
+  tag_prefix: ap_mature                # [policy] ONE tag per evaluated set: ap_mature_<model>_<hash of the evaluated candidate set>
+  max_inprocess_candidates: 20000      # [convention] raised 2026-10-14 (6000 -> 20000: 6550 evaluated candidates exceeded 6000, clustering was skipped and the cluster evidence of 12:45 EDT (n=5830) went stale; skipping leaves new candidates without cluster labels); earlier 2026-10-13: 1500 -> 6000. Cost is roughly quadratic (about 560 s for 5830); re-check cycle length, and run a dedicated CPU clustering before the final selection
+  timeout_s: 5400
+  recluster_min_new_fraction: 0.10     # [convention] 2026-10-15: clustering is ~quadratic (about 30 min at 12,000 candidates, cycles had grown to 44 min): re-cluster only when the evaluated set grew by this fraction ...
+  recluster_max_age_s: 14400           # ... or the last clustering is older than this (4 h); in between the autopilot merges/ranks with the last cluster evidence (new candidates have no labels; reported as an anomaly). Remove either key for the old behaviour. The final selection re-clusters first.
+rank:
+  mode: mechanism_hypothesis           # [policy] reports/control_benchmark.md
+  out_dir: ledger/rank_autopilot       # [policy] never `submission/`; the autopilot never exports
+
+# --------------------------------------------------------------------------------------------------------------------------------- novelty
+novelty:
+  enabled: true
+  shortlist_top_n: 40                  # [convention] shortlist = rank_selected | rank_reserve | rank_selected_provisional | first Pareto layer (rank_pareto_front == 1) | rank_position <= N
+  shortlist_pareto_max_layer: 1        # [policy] Pareto layers admitted to the shortlist (1 = non-dominated layer only; explicit opt-in for more, default OFF)
+  min_new_shortlist: 10                # [convention] M: the DIAMOND UniRef90 stage costs ~1.5 h per run regardless of size => batch
+  require_screen_promotion: true       # [policy] only candidates promoted to `screen` depth or beyond (they have a principal structure)
+  min_hours_between_runs: 6            # [convention]
+  run_dir_prefix: runs/{date}_autopilot_nov   # [policy] runs/<yyyymmdd>_autopilot_nov<nnn>/novelty
+  shards: 8
+
+status:
+  report: reports/autopilot_status.md
+  cycles_jsonl: ledger/autopilot_cycles.jsonl
+  state_json: ledger/autopilot_state.json
+  finalist_coverage_tsv: reports/finalist_coverage.tsv                  # [policy] one row per finalist-eligible / in-progress candidate: rows done/running/planned/failed/missing per predictor|model class + finalist_status
+  finalist_coverage_detail_tsv: reports/finalist_coverage_detail.tsv    # [policy] the same per terminal scenario
+  failure_burst_threshold: 0.3         # [convention] flag a failure burst when >30% of the last 20 attempts failed
+  acceptance_drift_ratio: 0.5          # [convention] flag when the latest task's early-pass rate is < this fraction of the recipe median (>= 4 done tasks)

@@ -1,0 +1,18 @@
+# GLP1R campaign CPU analysis environment (pins follow the validated TNF-alpha analysis venv, plus pytest)
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.6
+pyarrow==25.0.1
+gemmi==0.7.5
+biotite==1.7.1
+biopython==1.88
+PyYAML==6.0.3
+matplotlib==3.11.2
+scikit-learn==1.9.1
+networkx==3.7
+requests==2.34.2
+tabulate==0.10.0
+tqdm==4.70.1
+click==8.5.0
+pytest==8.4.2
+pypdf==6.20.1

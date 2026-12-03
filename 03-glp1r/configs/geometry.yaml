@@ -1,0 +1,120 @@
+# Geometry / mechanism measurement configuration (task: metrics_geometry). Owner: metrics_geometry slice.
+# Every parameter carries a tag:
+#   [evidence]    value taken from a cited source (e.g. Bondi van der Waals radii, Engh & Huber covalent geometry)
+#   [convention]  screening convention chosen for reproducibility, NOT a universal threshold. Sensitivity grids are stored next to each
+#                 convention and `glp1r evaluate geometry --sensitivity` re-measures every structure on the grid.
+#   [pending_benchmark]  a convention whose numeric value must be fixed from reports/control_benchmark.md BEFORE candidate evaluation;
+#                 `null` = "not evaluated" (never zero). Thresholds are never retrofitted to admit preferred candidates.
+# All distances Angstrom, angles degrees. UniProt positions refer to P43220-1 (463 aa) via each model's residue_map.tsv.
+schema: geometry-config/v1
+
+contacts:
+  cutoff_A: 4.5                    # [convention] heavy-atom contact cutoff; same default as the structure slice
+  cutoff_sensitivity_A: [4.0, 4.5, 5.0]   # [convention]
+  store_max_dist_A: 6.0            # [convention] residue-pair minimal distances are stored up to this value (>= largest sensitivity cutoff)
+  hbond_max_A: 3.5                 # [convention] N/O pair distance for an "H-bond-capable" label (no angles, no hydrogens)
+  salt_bridge_max_A: 4.0           # [convention] charged N/O pair
+  hydrophobic_cc_max_A: 4.5        # [convention] C-C pair
+  aromatic_ring_max_A: 5.0         # [convention] ring-atom pair
+
+segments:                          # segments of the designed chain (index 1 = N-terminal residue)
+  tip_length: 8                    # [convention] activation tip = first k residues
+  tip_length_sensitivity: [6, 8, 10, 12]   # [convention]
+  linker_fraction: 0.2             # [convention] linker = next max(linker_min_residues, round(fraction * L)) residues
+  linker_min_residues: 3           # [convention]
+  # anchor = every residue after the linker. Segments are index based and descriptive; contact-defined extents are reported separately.
+
+region:                            # activation-region CAVITY definition (not a template to copy)
+  activation_set: activation_core  # [convention] which regions.json contact set provides the receptor residues of the region ('activation_extended' optional)
+  region_radius_A: 4.0             # [convention] lattice point belongs to the region if within this distance of a reference activation-segment heavy atom
+  region_radius_sensitivity_A: [3.0, 4.0, 5.0]   # [convention]
+  receptor_probe_A: 1.0            # [convention] ... AND farther than (receptor atom vdW radius + probe) from every reference-receptor heavy atom
+  grid_spacing_A: 1.0              # [convention] lattice spacing for region_fill
+  fill_radius_A: 3.0               # [convention] region lattice point counts as filled if within this distance of a designed tip atom (~vdW + water probe)
+  containment_dilation_A: 1.0      # [convention] tip atom counts as contained if inside the region dilated by delta
+  containment_dilation_sensitivity_A: [0.5, 1.0, 1.5]   # [convention]
+
+depth:
+  reference: slab_top              # [convention] 'slab_top' = +half-thickness plane of the primary membrane frame; 'tm_ca_top' = 95th percentile of TM C-alpha w
+  tm_ca_top_percentile: 95.0       # [convention] used only for reference: tm_ca_top
+  # depth = w_reference - w(point): positive = deeper than the reference plane (into the bundle), negative = above it
+
+topology:
+  min_ecd_residues: 5              # [convention] receptor ECD residues contacted for an ECD anchor
+  min_tmd_residues: 5              # [convention] receptor TM (TM1-TM7) residues contacted for a TMD engagement; ECL contacts are counted separately
+  min_residue_count_sensitivity: [3, 5, 8]   # [convention]
+  reverse_angle_deg: 90.0          # [convention] tip->anchor vector more than this angle away from the native N->C vector = reversed by vector
+  # contact_class: dual (ECD>=min and TMD>=min), ecd_only (ECD>=min, TMD==0), tmd_only (TMD>=min, ECD==0), none (no ECD/TM/ECL contact),
+  # ambiguous (everything else, including ECL-only or sub-threshold contacts)
+
+sterics:
+  severe_overlap_A: 1.0            # [convention] vdW overlap (r_a + r_b - d) above which a heavy-atom pair is "severe"
+  moderate_overlap_A: 0.6          # [convention]
+  severe_overlap_sensitivity_A: [0.8, 1.0, 1.2]   # [convention]
+  vdw_radii_A: {C: 1.70, N: 1.55, O: 1.52, S: 1.80, P: 1.80, SE: 1.90, default: 1.80}   # [evidence] Bondi (1964); 'default' used and flagged for other elements
+  disulfide_sg_max_A: 2.3          # [convention] SG-SG pairs closer than this are treated as a disulfide bond, not a clash
+  intra_min_residue_separation: 2  # [convention] intra-chain pairs are scored only for |i-j| >= this (bonded/1-3 neighbours across the peptide bond are excluded)
+
+backbone:
+  ca_ca_trans_A: 3.80              # [evidence] Engh & Huber (1991) trans peptide
+  ca_ca_cis_A: 2.93                # [evidence] Engh & Huber (1991) cis peptide
+  ca_ca_outlier_tol_A: 0.30        # [convention] outlier if |d - 3.80| > tol and not within tol of the cis value
+  chain_break_A: 4.5               # [convention] consecutive C-alpha farther apart than this = chain break
+  cis_omega_deg: 30.0              # [convention] |omega| below this = cis
+  rama_loose: true                 # [convention] loose test: phi > 0 outside the left-handed helix box is an outlier (non-Gly); Pro phi outside [-110, -30]
+  ideal_bond_A:  {N-CA: 1.458, CA-C: 1.525, C-O: 1.231, C-N: 1.329}   # [evidence] Engh & Huber (1991)
+  ideal_bond_sd_A: {N-CA: 0.019, CA-C: 0.021, C-O: 0.020, C-N: 0.014} # [evidence] Engh & Huber (1991)
+  ideal_angle_deg: {N-CA-C: 111.0, CA-C-N: 117.2, C-N-CA: 121.7, CA-C-O: 120.1}   # [evidence] Engh & Huber (1991)
+  ideal_angle_sd_deg: {N-CA-C: 2.7, CA-C-N: 2.2, C-N-CA: 1.8, CA-C-O: 2.1}        # [evidence] Engh & Huber (1991)
+
+atoms:
+  backbone_atoms: [N, CA, C, O, OXT]   # [convention] explicit backbone set used in backbone_only mode (CB is NOT included)
+  backbone_only: auto                  # [convention] auto | true | false. auto: >=50% UNK residues, or <50% of side-chain-bearing residues have real side-chain atoms
+  backbone_only_sidechain_fraction_min: 0.5   # [convention]
+  unk_residue_names: [UNK, XAA]        # [convention] residues whose non-backbone atoms are placeholders by definition
+
+alignment:
+  min_core_residues: 20            # [convention] fewer shared TMD-core C-alpha than this = alignment not ok (measurements in the reference frame are then null)
+  max_core_rmsd_A: 3.0             # [convention] flag only (alignment_rmsd_ok); never used to drop a structure
+  numbering_min_identity: 0.90     # [convention] a residue-numbering hypothesis is accepted only if mapped residues match the UniProt residue this often
+  numbering_min_coverage: 0.50     # [convention] ... and at least this fraction of receptor residues are mapped
+
+membrane:
+  classifier_frame: null           # [convention] null = primary frame recorded in membrane.json; or OPM / PDBTM / ESTIMATE_TM_helices
+  frame_sensitivity: false         # [convention] true = also classify with every available frame (3.5 s per extra classifier build)
+
+assay_construct:
+  terminus_window_residues: 5      # [convention] receptor residues within this many positions of the construct ends (UniProt 24 and 432) are flagged
+  construct_ends_uniprot: [24, 432]   # [evidence] challenge target segment; the real assay construct is UNKNOWN (tags/linkers/thermostabilising mutations unpublished)
+
+criteria:                          # descriptive boolean flags used for replicate pass-rates; NOT validated activation evidence
+  require_contact_class: dual      # [convention] descriptive criterion only
+  max_exterior_atoms: 0            # [convention] membrane_facing_exterior atoms allowed
+  max_severe_overlaps: 2           # [convention] re-derived 2026-10-13 from CONTROLS ONLY: 90th percentile of severe-overlap counts of full-agonist Boltz-2 predictions (75 structures: median 0, p90 2, max 6; 60% have 0); the earlier 0 was never validated against controls. Sensitivity 0 / 2 / 5. Candidate pass patterns were not used.
+  min_tip_contact_fraction: 0.66   # [convention] adopted 2026-10-13 from the control benchmark (admissible interval 0.43-0.89; midpoint); descriptive flag, not validated activation evidence
+  min_tip_containment: 0.94        # [convention] adopted 2026-10-13 from the control benchmark (admissible interval 0.88-1.0; weak discriminator); descriptive flag
+
+early_filter:                      # backbone-level pre-filter for design-step outputs (convention, native-relative; pending benchmark)
+  tip_length: 8                    # [convention]
+  # Native-relative thresholds: the native reference pose is measured with the SAME atom mode and parameters, and a design passes if
+  #   value >= native_value * rel   (fractions)   or   value >= native_value + delta (depths, Angstrom).
+  min_tip_depth_delta_A: -6.0              # [convention] tip depth (residues 1-3 mean C-alpha) >= native depth - 6 A (~4 helical residues of rise)
+  min_tip_contact_fraction_rel: 0.5        # [convention] tip contact fraction (backbone atoms) >= 0.5 x native (backbone atoms)
+  min_tip_containment_rel: 0.5             # [convention] tip containment >= 0.5 x native
+  min_ecd_residues: 3                      # [convention] receptor ECD residues contacted by backbone atoms
+  max_exterior_atoms: 0                    # [convention]
+  max_cytoplasmic_atoms: 0                 # [convention]
+  max_severe_overlaps: 0                   # [convention]
+  max_chain_breaks: 0                      # [convention]
+  require_forward_orientation: true        # [convention]
+  sensitivity:                             # grid explored by `glp1r evaluate early-filter --sensitivity`
+    min_tip_depth_delta_A: [-9.0, -6.0, -3.0]      # [convention]
+    min_tip_contact_fraction_rel: [0.25, 0.5, 0.75]   # [convention]
+    min_ecd_residues: [1, 3, 5]                    # [convention]
+    max_exterior_atoms: [0, 2, 5]                  # [convention]
+
+fixtures:                          # constructed ANALYSIS fixtures from the native pose (defaults used when fixtures.json carries no numeric recipe)
+  displaced_distance_A: 15.0       # [convention] rigid translation of the native pose along the extracellular membrane normal
+  displaced_distance_sensitivity_A: [8.0, 15.0, 25.0]   # [convention]
+  membrane_exterior_probe_A: 5.0   # [convention] radial offset used by membrane.exterior_probe_point
+  membrane_exterior_step_A: 0.5    # [convention] radial push until the ligand no longer overlaps the receptor (pure translation)

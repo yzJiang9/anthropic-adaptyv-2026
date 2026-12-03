@@ -1,0 +1,19 @@
+{
+  "content_type": "chemical/x-cif",
+  "fetched_by": "glp1r_design.fetch_structures",
+  "final_url": "https://files.rcsb.org/download/5VAI.cif",
+  "http_status": 200,
+  "note": "RCSB mmCIF for 5VAI, saved untouched (never edited)",
+  "response_headers": {
+    "Content-Length": "230151",
+    "Content-Type": "chemical/x-cif",
+    "Date": "Tue, 13 Oct 2026 03:00:36 GMT",
+    "ETag": "\"99c063e49b5228abad6c63149a9e9f6b-enc\"",
+    "Last-Modified": "Mon, 22 Sep 2025 00:41:33 GMT"
+  },
+  "retrieved_utc": "2026-10-13T03:00:36Z",
+  "saved_untouched": true,
+  "sha256": "0560ed3786d2d939de11061183391562ecc93f06ad9614e4b7dc0fdbc0dea810",
+  "size_bytes": 973340,
+  "source_url": "https://files.rcsb.org/download/5VAI.cif"
+}

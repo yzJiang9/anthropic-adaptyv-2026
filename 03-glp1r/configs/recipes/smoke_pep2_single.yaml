@@ -1,0 +1,50 @@
+# Smoke recipe: single-stage BoltzGen generation of 40-50 aa peptides (protein-anything) with early geometric filter
+# Hypothesis (a computational hypothesis, not a result): longer peptides can span pocket and ECD groove more easily than 25-39 aa peptides (acceptance by length is the measurement)
+# Measurement that will confirm or refute it: acceptance of the early geometric filter by reason with Wilson intervals over independent lineages
+#   (reports/generation_funnel.tsv); pocket-targeting and terminal orientation from the filter's raw values (reports/generation_values.tsv).
+# Provenance: receptor coordinates of 6X18_active only (prepared crop, reference ligand chain absent); hotspot residues from regions.json; no ligand
+#   sequence or coordinates enter any input. Screening conventions (filter thresholds) are native-relative and pending the control benchmark.
+recipe_id: smoke_pep2_single
+stage: smoke
+role: generation
+family: A_ext_peptide_40_50
+backend: boltzgen
+n_tasks_target: 4
+designs_per_task: 8
+seeds: {policy: sequential, base: 1200}
+resources:
+  job_class: gpu_boltzgen_full
+  time: "03:00:00"
+  mem: "64G"
+  cpus: 8
+inputs:
+  receptor_cif: data/processed/structures/6X18_active/design_crop.cif
+  regions: data/processed/structures/6X18_active/regions.json
+  residue_map: data/processed/structures/6X18_active/residue_map.tsv
+  crop_json: data/processed/structures/6X18_active/crop.json
+prepare_command: "{{ root }}/envs/analysis/bin/python -m glp1r_design.generate prepare-task --task-dir ."
+command: |
+  {{ root }}/envs/analysis/bin/python -m glp1r_design.generate run-task --task-dir .
+expected_outputs: [candidates.tsv, lineages.tsv, early_filter.tsv, task_result.json]
+scheduling: {max_in_flight: 6, active: false, submit_mode: single}
+description: "single-stage BoltzGen generation of 40-50 aa peptides (protein-anything) with early geometric filter"
+hypothesis: "longer peptides can span pocket and ECD groove more easily than 25-39 aa peptides (acceptance by length is the measurement)"
+measurement: "early-filter acceptance by reason (Wilson, per independent lineage and per task); BoltzGen refolding metrics are tool-internal numbers"
+params:
+  model_id: 6X18_active
+  crop: design_crop
+  protocol: protein-anything
+  variant: single_stage
+  length: {choices: [40, 43, 46, 50]}
+  tip: {k_choices: [3, 5, 8], ss_choices: [unspecified, loop, helix]}
+  anchor: {ss_choices: [unspecified, helix], len: [8, 12]}
+  hotspots:
+    activation: {set: activation_core, tiers: [measured_function, observed_contact], n: [6, 12]}
+    anchor: {set: anchor_core, tiers: [measured_function, observed_contact], n: [4, 8]}
+    literature_text: {sets: [deganutti_E364], p: 0.5}
+  not_binding: {exterior_membrane: true}
+  inverse_fold_num_sequences: 2
+  diffusion_batch_size: 2
+  budget: 10
+  early_filter: {overrides: {}}
+  on_missing_filter: stop_after_design

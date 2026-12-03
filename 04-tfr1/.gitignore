@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Run outputs, logs, caches, scratch (bulk; final sequences and tables are under final/, reports/ and branches/)
+*.log
+*.out
+*.err
+*.lock
+*.npz
+*.pkl
+logs/
+runs/
+tmp/
+ledger/
+cache/
+/results/
+.claude/
+
+# Third-party tools and environments (see THIRD_PARTY.md)
+tools/*
+!tools/gromacs-constantph/
+tools/gromacs-constantph/*
+!tools/gromacs-constantph/patches/
+!tools/rfd4_proteina/
+tools/rfd4_proteina/*
+!tools/rfd4_proteina/licenses_installed.tsv
+!tools/rfd4_proteina/pip_freeze.txt
+
+# Bulk intermediate outputs (not published)
+final/provenance/
+final/snapshots/
+target/validation_controls/
+
+# Not published (owner's decision): review documents / review-named scripts, agent briefs, prompts, superseded drafts, tests
+review*/
+*review*.md
+*review*.py
+docs/AGENT_BRIEF*
+docs/CODEX_CONTINUATION*
+docs/RESUME.md
+docs/*.v1
+prompts/
+requirements.yaml
+*.v1
+*.v2_unreviewed
+final/prev_draft_v2_unreviewed/
+final/SELECT_CHANGES_*.md
+tests/

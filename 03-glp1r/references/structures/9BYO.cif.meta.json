@@ -1,0 +1,19 @@
+{
+  "content_type": "chemical/x-cif",
+  "fetched_by": "glp1r_design.fetch_structures",
+  "final_url": "https://files.rcsb.org/download/9BYO.cif",
+  "http_status": 200,
+  "note": "RCSB mmCIF for 9BYO, saved untouched (never edited)",
+  "response_headers": {
+    "Content-Length": "229923",
+    "Content-Type": "chemical/x-cif",
+    "Date": "Tue, 13 Oct 2026 03:11:57 GMT",
+    "ETag": "\"8dc6401985c810168019ac5f0d7c15cf-enc\"",
+    "Last-Modified": "Sun, 21 Sep 2025 23:49:12 GMT"
+  },
+  "retrieved_utc": "2026-10-13T03:11:58Z",
+  "saved_untouched": true,
+  "sha256": "9f34250a70afbcaecb0a4faf33d0dda94327249d91c98bdcc8473c62e44e713a",
+  "size_bytes": 995737,
+  "source_url": "https://files.rcsb.org/download/9BYO.cif"
+}

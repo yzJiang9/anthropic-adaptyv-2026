@@ -1,0 +1,166 @@
+{
+  "human": {
+    "species": "human",
+    "pdb": "1TNF",
+    "n_CA_common_all_chains": 152,
+    "forward_rotation_angles_deg": {
+      "A->B": 115.8323895146321,
+      "B->C": 120.50195229079803,
+      "C->A": 123.61699560369543
+    },
+    "forward_axis_dot_products": {
+      "AB.BC": 0.9999312275668447,
+      "BC.CA": 0.999935794830182,
+      "AB.CA": 0.9999264601264913
+    },
+    "max_angle_between_forward_axes_deg": 0.6948670703896545,
+    "max_distance_between_forward_axes_A": 0.24418915901324723,
+    "screw_translation_along_axis_A": {
+      "A->B": 0.14245200530872212,
+      "B->C": 0.3542011828208905,
+      "C->A": -0.49690777156351656
+    },
+    "cycle_closure_rotation_deg": 0.08432538017969235,
+    "cycle_closure_translation_A": 0.07754940639676025,
+    "c3_fit": {
+      "axis_direction": [
+        -0.5712585798224735,
+        0.6649875414830057,
+        -0.4810979158670286
+      ],
+      "axis_point_closest_to_origin": [
+        21.32862480330388,
+        48.067253823913326,
+        41.11421891291036
+      ],
+      "rmsd_CA_c3_constrained": 1.338983983507339,
+      "rmsd_per_pair": {
+        "A->B": 1.4802012734503884,
+        "B->C": 1.3596929733325778,
+        "C->A": 1.1570970281758604
+      },
+      "trimer_centroid": [
+        20.00079824561402,
+        49.612942982456126,
+        39.99596052631582
+      ],
+      "CA_axial_range_A": [
+        -28.407728496575288,
+        34.49752034330759
+      ]
+    },
+    "unconstrained_pair_rmsd_CA": {
+      "A->B": 1.2989086230730693,
+      "A->C": 0.9186168693517092,
+      "B->A": 1.2989086230730702,
+      "B->C": 1.30558551286057,
+      "C->A": 0.9186168693517086,
+      "C->B": 1.3055855128605698
+    },
+    "rcsb_symmetry": {
+      "symbol": "C3",
+      "oligomeric_state": "Homo 3-mer",
+      "type": "Cyclic",
+      "stoichiometry": [
+        "A3"
+      ],
+      "avg_rmsd": 1.2186973930046057,
+      "axis_order": 3,
+      "axis_start": [
+        39.357441860680474,
+        26.61537378799815,
+        56.89576354413311
+      ],
+      "axis_end": [
+        -2.9778545172609228,
+        76.91381018953292,
+        19.933871611006843
+      ],
+      "provenance": "biojava-7.2.2"
+    },
+    "angle_my_c3_axis_vs_rcsb_axis_deg": 0.7751325455381152,
+    "distance_my_c3_axis_to_rcsb_axis_A": 1.117560048219916e-08
+  },
+  "mouse": {
+    "species": "mouse",
+    "pdb": "2TNF",
+    "n_CA_common_all_chains": 148,
+    "forward_rotation_angles_deg": {
+      "A->B": 119.86247264539597,
+      "B->C": 119.10135218313081,
+      "C->A": 120.97897771906638
+    },
+    "forward_axis_dot_products": {
+      "AB.BC": 0.9999272351916749,
+      "BC.CA": 0.9999268690958294,
+      "AB.CA": 0.9999204740791149
+    },
+    "max_angle_between_forward_axes_deg": 0.7225948497284614,
+    "max_distance_between_forward_axes_A": 0.15976356709789402,
+    "screw_translation_along_axis_A": {
+      "A->B": 0.17436893030963557,
+      "B->C": -0.238558217010739,
+      "C->A": 0.07263738899763256
+    },
+    "cycle_closure_rotation_deg": 0.0964105611190174,
+    "cycle_closure_translation_A": 0.13000570138858283,
+    "c3_fit": {
+      "axis_direction": [
+        -0.5620320193688471,
+        -0.5801302095114,
+        -0.5895497851890331
+      ],
+      "axis_point_closest_to_origin": [
+        -5.58030861711115,
+        50.388336886250165,
+        -44.263410774728214
+      ],
+      "rmsd_CA_c3_constrained": 1.2411460336457538,
+      "rmsd_per_pair": {
+        "A->B": 1.1744397515813438,
+        "B->C": 1.3104923396872132,
+        "C->A": 1.234759704570264
+      },
+      "trimer_centroid": [
+        -8.183204954954952,
+        47.70162387387385,
+        -46.993747747747776
+      ],
+      "CA_axial_range_A": [
+        -27.515575180443733,
+        33.9980820433682
+      ]
+    },
+    "unconstrained_pair_rmsd_CA": {
+      "A->B": 1.1460528558106187,
+      "A->C": 1.1989914792927034,
+      "B->A": 1.1460528558106169,
+      "B->C": 1.2681477271631532,
+      "C->A": 1.1989914792927037,
+      "C->B": 1.2681477271631523
+    },
+    "rcsb_symmetry": {
+      "symbol": "C3",
+      "oligomeric_state": "Homo 3-mer",
+      "type": "Cyclic",
+      "stoichiometry": [
+        "A3"
+      ],
+      "avg_rmsd": 1.2214922542513398,
+      "axis_order": 3,
+      "axis_start": [
+        10.83280466923416,
+        67.15547967229469,
+        -27.224722069396726
+      ],
+      "axis_end": [
+        -30.904934791470343,
+        24.456723157796574,
+        -70.61523666534089
+      ],
+      "provenance": "biojava-7.2.2"
+    },
+    "angle_my_c3_axis_vs_rcsb_axis_deg": 0.23871354681478676,
+    "distance_my_c3_axis_to_rcsb_axis_A": 1.4343354232480002e-07
+  }
+}

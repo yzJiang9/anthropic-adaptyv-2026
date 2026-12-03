@@ -1,0 +1,145 @@
+pdb_id	entity_id	entity_type	description	uniprot	organism	auth_chains	label_asym_ids	length	is_TNF_alpha_by_accession	sequence_comparison_to_official
+1A8M	1	polymer	TUMOR NECROSIS FACTOR ALPHA	P01375	Homo sapiens	A,B,C	A,B,C	157	yes (human TNF-alpha, P01375)	diffs_vs_official[R31D];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=0;extra_Cterm=0
+1TNF	1	polymer	TUMOR NECROSIS FACTOR-ALPHA	P01375	Homo sapiens	A,B,C	A,B,C	157	yes (human TNF-alpha, P01375)	diffs_vs_official[D143L];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=0;extra_Cterm=0
+1TNR	1	polymer	TUMOR NECROSIS FACTOR BETA	P01374	Homo sapiens	A	A	144	NO (lymphotoxin-alpha = TNF-beta, P01374)	
+1TNR	2	polymer	TUMOR NECROSIS FACTOR RECEPTOR P55	P19438	Homo sapiens	R	B	139	none	
+21TV	1	polymer	Ozoralizumab (OZR)		Homo sapiens	A	A	363	none	
+21TV	2	polymer	Tumor necrosis factor	P01375	Homo sapiens	B,C,D	B,C,D	158	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=1;extra_Cterm=0
+21TV	3	polymer	Serum albumin	P02768	Homo sapiens	E	E	585	none	
+21TW	1	polymer	anti-TNF-alpha nanobodies, TNF30, derived from Ozoralizumab (OZR)		Homo sapiens	A	A	363	none	
+21TW	2	polymer	Tumor necrosis factor	P01375	Homo sapiens	B,C,D	B,C,D	158	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=1;extra_Cterm=0
+2AZ5	1	polymer	Tumor necrosis factor (TNF-alpha) (Tumor necrosis factor ligand superfamily member 2) (TNF-a) (Cachectin) [Contains: Tumor necrosis factor, membrane form; Tumor necrosis factor, soluble form]	P01375	Homo sapiens	A,B,C,D	A,B,C,D	148	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=9;Cterm=0;extra_Nterm=0;extra_Cterm=0
+2AZ5	2	non-polymer	307 6,7-DIMETHYL-3-[(METHYL{2-[METHYL({1-[3-(TRIFLUOROMETHYL)PHENYL]-1H-INDOL-3-YL}METHYL)AMINO]ETHYL}AMINO)METHYL]-4H-CHROMEN-4-ONE			A,C	E,F			
+2E7A	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,B,C	A,B,C	157	yes (human TNF-alpha, P01375)	diffs_vs_official[K11M,K65S,A84S,V85T,S86T,Y87H,Q88N,T89Q,K90P,K98R,K112N,K128P];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=0;extra_Cterm=0
+2TNF	1	polymer	PROTEIN (TUMOR NECROSIS FACTOR ALPHA)	P06804	Mus musculus	A,B,C	A,B,C	156	yes (mouse TNF-alpha, P06804)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=0;extra_Cterm=0
+2TNF	2	non-polymer	TRS 2-AMINO-2-HYDROXYMETHYL-PROPANE-1,3-DIOL			A	D			
+2TNF	3	non-polymer	IPA ISOPROPYL ALCOHOL			B	E			
+2TUN	1	polymer	TUMOR NECROSIS FACTOR-ALPHA	P01375	Homo sapiens	A,B,C,D,E,F	A,B,C,D,E,F	157	yes (human TNF-alpha, P01375)	diffs_vs_official[A84V,D143L];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=0;extra_Cterm=0
+2ZJC	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,B,C	A,B,C	157	yes (human TNF-alpha, P01375)	diffs_vs_official[K11M,L29K,R31A,R32G,K65S,K90P,K98R,K112N,K128P,E146S,S147T];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=0;extra_Cterm=0
+2ZJC	2	non-polymer	GOL GLYCEROL			B	D			
+2ZPX	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,B,C	A,B,C	157	yes (human TNF-alpha, P01375)	diffs_vs_official[K11M,K65S,A84T,V85P,S86A,Y87I,Q88N,T89R,K90P,K98R,K112N,K128P];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=0;extra_Cterm=0
+3ALQ	2	polymer	Tumor necrosis factor receptor superfamily member 1B	P20333	Homo sapiens	R,S,T,U,V,W	G,H,I,J,K,L	173	none	
+3ALQ	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,B,C,D,E,F	A,B,C,D,E,F	157	yes (human TNF-alpha, P01375)	diffs_vs_official[K11M,K65S,K90P,K98R,K112N,K128P];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=0;extra_Cterm=0
+3ALQ	3	non-polymer	CO COBALT (II) ION			R,S,T,U,V,W	M,N,O,P,Q,R			
+3IT8	2	polymer	2L protein	Q9DHW0	Yaba-like disease virus	D,E,F,J,K,L	D,E,F,J,K,L	324	none	
+3IT8	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,B,C,G,H,I	A,B,C,G,H,I	161	yes (human TNF-alpha, P01375)	diffs_vs_official[V1H,R2H,S3H,S4H,S5H,D143L];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=4;extra_Cterm=0
+3IT8	3	non-polymer	NAG 2-acetamido-2-deoxy-beta-D-glucopyranose			D,E,F,J,K,L	AA,BA,CA,DA,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z			
+3L9J	2	polymer	Tumor necrosis factor, soluble form	P01375	Homo sapiens	T	B	149	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=8;Cterm=0;extra_Nterm=0;extra_Cterm=0
+3L9J	1	polymer	TNFalpha	P05452	Homo sapiens	C	A	134	none	
+3L9J	3	non-polymer	MG MAGNESIUM ION			C	C			
+3WD5	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A	A	157	yes (human TNF-alpha, P01375)	diffs_vs_official[R31D];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=0;extra_Cterm=0
+3WD5	3	polymer	Adalimumab Heavy Chain		Homo sapiens	H	C	219	none	
+3WD5	2	polymer	Adalimumab Light Chain		Homo sapiens	L	B	213	none	
+4G3Y	3	polymer	Tumor necrosis factor	P01375	Homo sapiens	C	C	157	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=0;extra_Cterm=0
+4G3Y	2	polymer	infliximab Fab H		Homo sapiens	H	B	226	none	
+4G3Y	1	polymer	infliximab Fab L		Homo sapiens	L	A	214	none	
+4MXV	3	polymer	anti-Lymphotoxin alpha antibody heavy chain		Homo sapiens	F,H,Y	E,G,I	213	none	
+4MXV	2	polymer	anti-Lymphotoxin alpha antibody light chain		Homo sapiens	E,L,X	D,F,H	211	none	
+4MXV	1	polymer	Lymphotoxin-alpha	P01374	Homo sapiens	A,B,D	A,B,C	157	NO (lymphotoxin-alpha = TNF-beta, P01374)	
+4MXW	5	polymer	anti-Lymphotoxin alpha antibody light chain		Homo sapiens	L,V	K,L	211	none	
+4MXW	4	polymer	anti-Lymphotoxin alpha antibody heavy chain		Homo sapiens	H,W	I,J	213	none	
+4MXW	3	polymer	Lymphotoxin-beta	Q06643	Homo sapiens	B,D,Y,Z	C,D,F,G	210	none	
+4MXW	2	polymer	Lymphotoxin-alpha	P01374	Homo sapiens	A,X	B,E	157	NO (lymphotoxin-alpha = TNF-beta, P01374)	
+4MXW	1	polymer	Tumor necrosis factor receptor superfamily member 3	P36941	Homo sapiens	R,S	A,H	193	none	
+4TSV	1	polymer	TUMOR NECROSIS FACTOR-ALPHA	P01375	Homo sapiens	A	A	150	yes (human TNF-alpha, P01375)	diffs_vs_official[L29S,S52I,Y56F];official_residues_missing_Nterm=7;Cterm=0;extra_Nterm=0;extra_Cterm=0
+4TWT	2	polymer	ALA-CYS-PRO-PRO-CYS-LEU-TRP-GLN-VAL-LEU-CYS-GLY		synthetic construct	E,F	C,D	12	none	
+4TWT	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,B,C,D	A,B,E,F	157	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=0;extra_Cterm=0
+4TWT	4	non-polymer	38A (2,4,6-trimethylbenzene-1,3,5-triyl)trimethanol			E,F	K,L			
+4TWT	3	non-polymer	GOL GLYCEROL			B,C,D,E	G,H,I,J,M,N			
+4Y6O	2	polymer	peptide LEU-PRO-LYS-MYK-THR-GLY-GLY	P01375	Homo sapiens	C,D	C,D	7	yes (human TNF-alpha, P01375) -- FRAGMENT only (7 aa), not a TNF protomer	
+4Y6O	1	polymer	NAD-dependent protein deacetylase sirtuin-2	Q8IXJ6	Homo sapiens	A,B	A,B	293	none	
+4Y6O	3	non-polymer	ZN ZINC ION			A,B	E,F			
+5M2I	2	polymer	VHH1		Lama glama	G,H,I,J,K,L	G,H,I,J,K,L	121	none	
+5M2I	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,B,C,D,E,F	A,B,C,D,E,F	157	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=0;extra_Cterm=0
+5M2J	2	polymer	Anti-(ED-B) scFV		Homo sapiens	D	B	115	none	
+5M2J	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A	A	157	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=0;extra_Cterm=0
+5M2M	2	polymer	Llama nanobody VHH3		Lama glama	D,E,F,H,J,N	D,E,F,H,J,L	129	none	
+5M2M	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,B,C,G,I,M	A,B,C,G,I,K	157	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=0;extra_Cterm=0
+5MU8	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,B,C,D,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z,a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w	A,AA,B,BA,C,CA,D,DA,E,EA,F,FA,G,GA,H,HA,I,IA,J,JA,K,KA,L,LA,M,MA,N,NA,O,OA,P,PA,Q,QA,R,RA,S,SA,T,TA,U,UA,V,VA,W,X,Y,Z	159	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=2;extra_Cterm=0
+5MU8	2	non-polymer	JNI ~{N}4-(phenylmethyl)-~{N}4-[2-[3-(2-piperazin-1-ylpyrimidin-5-yl)phenyl]phenyl]pyrimidine-2,4-diamine			A,C,D,F,H,J,L,M,N,P,Q,R,U,V,X,Z,b,d,f,h,j,l,n,o,p,r,t,v	AB,AC,BB,BC,CB,CC,DB,DC,EB,EC,FB,FC,GB,GC,HB,HC,IB,IC,JB,JC,KB,KC,LB,LC,MB,MC,NB,NC,OB,OC,PB,PC,QB,RB,SB,TB,UB,VB,WA,WB,XA,XB,YA,YB,ZA,ZB			
+5TSW	1	polymer	PROTEIN (TUMOR NECROSIS FACTOR-ALPHA)	P01375	Homo sapiens	A,B,C,D,E,F	A,B,C,D,E,F	150	yes (human TNF-alpha, P01375)	diffs_vs_official[L29S,S52I,Y56F];official_residues_missing_Nterm=7;Cterm=0;extra_Nterm=0;extra_Cterm=0
+5UUI	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A	A	158	yes (human TNF-alpha, P01375)	diffs_vs_official[T77C];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=1;extra_Cterm=0
+5UUI	2	non-polymer	MTN S-[(1-oxyl-2,2,5,5-tetramethyl-2,5-dihydro-1H-pyrrol-3-yl)methyl] methanesulfonothioate			A	B			
+5WUX	1	polymer	heavy		Homo sapiens	A,C,H	A,C,E	224	none	
+5WUX	2	polymer	light		Homo sapiens	B,D,L	B,D,F	214	none	
+5WUX	3	polymer	Tumor necrosis factor alpha	P01375	Homo sapiens	E,F,G	G,H,I	157	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=0;extra_Cterm=0
+5YOY	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,B,C,J,K,L	A,B,C,J,K,L	173	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=8;extra_Cterm=8
+5YOY	2	polymer	Golimumab light chain variable region		Homo sapiens	D,E,F,M,N,O	D,E,F,M,N,O	119	none	
+5YOY	3	polymer	Golimumab heavy chain variable region		Homo sapiens	G,H,I,P,Q,R	G,H,I,P,Q,R	129	none	
+6OOY	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,B,C	A,B,C	157	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=0;extra_Cterm=0
+6OOY	2	non-polymer	MRD (4R)-2-METHYLPENTANE-2,4-DIOL			A	D			
+6OOY	3	non-polymer	A7M {1-[(2,5-dimethylphenyl)methyl]-1H-benzimidazol-2-yl}methanol			C	E			
+6OOZ	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,B,C	A,B,C	157	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=0;extra_Cterm=0
+6OOZ	3	non-polymer	A6Y (S)-{1-[(2,5-dimethylphenyl)methyl]-1H-benzimidazol-2-yl}(pyridin-4-yl)methanol			C	E			
+6OOZ	2	non-polymer	CL CHLORIDE ION			C	D			
+6OP0	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,B,C	A,B,C	158	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=1;extra_Cterm=0
+6OP0	2	non-polymer	A7A (R)-{1-[(2,5-dimethylphenyl)methyl]-6-(1-methyl-1H-pyrazol-4-yl)-1H-benzimidazol-2-yl}(pyridin-4-yl)methanol			C	D			
+6RMJ	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,B,C	A,B,C	163	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=6;extra_Cterm=0
+6X81	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,B,C,D,E,F	A,B,C,D,E,F	158	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=1;extra_Cterm=0
+6X81	2	non-polymer	UTJ [4-(isoquinolin-8-yl)phenyl]acetonitrile			A,B,E,F	G,H,I,J			
+6X82	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,B,C,D,E,F	A,B,C,D,E,F	158	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=1;extra_Cterm=0
+6X82	2	non-polymer	UTM 8-[4-(2-{5-[(4-methylpiperazin-1-yl)methyl]-2-(1H-pyrrolo[3,2-c]pyridin-3-yl)phenoxy}ethyl)phenyl]isoquinoline			A,D	G,H			
+6X83	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,B,C,D,E,F	A,B,C,D,E,F	158	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=1;extra_Cterm=0
+6X83	2	non-polymer	UTS 1-benzyl-1H-benzimidazole			A,C,E,F	G,H,I,J			
+6X85	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,B,C,D,E,F	A,B,C,D,E,F	158	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=1;extra_Cterm=0
+6X85	2	non-polymer	UTV 1-{[2-(difluoromethoxy)phenyl]methyl}-2,2-dimethyl-1,2-dihydro-3H-indol-3-one			B	G			
+6X86	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,B,C,D,E,F	A,B,C,D,E,F	158	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=1;extra_Cterm=0
+6X86	2	non-polymer	UTY 3-[(6-{2-[(3R)-4-(hydroxyacetyl)-3-methylpiperazin-1-yl]pyrimidin-5-yl}-2,2-dimethyl-3-oxo-2,3-dihydro-1H-indol-1-yl)methyl]pyridine-2-carbonitrile			B,F	G,H			
+7ASY	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A	A	33	yes (human TNF-alpha, P01375) -- FRAGMENT only (33 aa), not a TNF protomer	
+7AT7	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A	A	33	yes (human TNF-alpha, P01375) -- FRAGMENT only (33 aa), not a TNF protomer	
+7ATB	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A	A	33	yes (human TNF-alpha, P01375) -- FRAGMENT only (33 aa), not a TNF protomer	
+7DOV	1	polymer	Lymphotoxin-alpha	Q1L8A5	Danio rerio	A,B,C	A,B,C	155	ortholog only (zebrafish gene tnfa; UniProt names it 'Lymphotoxin-alpha'; NOT human/mouse)	
+7JRA	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,B,C	A,B,C	160	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=3;extra_Cterm=0
+7JRA	2	non-polymer	VGY 2-[5-(3-chloro-4-{[(1R)-1-(2-fluorophenyl)ethyl]amino}quinolin-6-yl)pyrimidin-2-yl]propan-2-ol			B	D			
+7JRA	3	non-polymer	GOL GLYCEROL			B	E			
+7KP7	2	polymer	Tumor necrosis factor receptor superfamily member 1A	P19438	Homo sapiens	D,E,F	D,E,F	144	none	
+7KP7	1	polymer	Tumor necrosis factor	P06804	Mus musculus	A,B,C	A,B,C	148	yes (mouse TNF-alpha, P06804)	diffs_vs_official[none];official_residues_missing_Nterm=8;Cterm=0;extra_Nterm=0;extra_Cterm=0
+7KP7	3	non-polymer	SO4 SULFATE ION			A,B,C,D,E,F	AA,BA,CA,DA,EA,G,H,HA,I,IA,J,JA,K,KA,L,LA,M,MA,N,NA,O,P,Q,R,S,T,U,V,W,X			
+7KP7	4	non-polymer	NAG 2-acetamido-2-deoxy-beta-D-glucopyranose			D,E,F	FA,GA,OA,Y,Z			
+7KP8	2	polymer	Tumor necrosis factor receptor superfamily member 1A	P19438	Homo sapiens	E,F	D,E	142	none	
+7KP8	1	polymer	Tumor necrosis factor	P06804	Mus musculus	A,B,C	A,B,C	147	yes (mouse TNF-alpha, P06804)	diffs_vs_official[none];official_residues_missing_Nterm=9;Cterm=0;extra_Nterm=0;extra_Cterm=0
+7KP8	3	non-polymer	A7G 1-{[2-(difluoromethoxy)phenyl]methyl}-2-methyl-6-[6-(piperazin-1-yl)pyridin-3-yl]-1H-benzimidazole			C	F			
+7KP9	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,B,C	A,B,C	158	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=1;extra_Cterm=0
+7KP9	2	non-polymer	A7G 1-{[2-(difluoromethoxy)phenyl]methyl}-2-methyl-6-[6-(piperazin-1-yl)pyridin-3-yl]-1H-benzimidazole			C	D			
+7KPA	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,B,C	A,B,C	158	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=1;extra_Cterm=0
+7KPA	2	non-polymer	D84 5-(1-{[2-(difluoromethoxy)phenyl]methyl}-2-{[3-(2-oxopyrrolidin-1-yl)phenoxy]methyl}-1H-benzimidazol-6-yl)pyridin-2(1H)-one			C	D			
+7KPB	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,B,C	A,B,C	158	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=1;extra_Cterm=0
+7KPB	2	polymer	Tumor necrosis factor receptor superfamily member 1A	P19438	Homo sapiens	E,F	D,E	144	none	
+7KPB	3	polymer	Fab1974 - Light Chain		Mus musculus	L	F	214	none	
+7KPB	4	polymer	Fab1974 - Heavy Chain		Mus musculus	H	G	223	none	
+7KPB	5	non-polymer	GOL GLYCEROL			A,B,E,F,L	H,I,J,L,M,N,P,Q,R			
+7KPB	6	non-polymer	D84 5-(1-{[2-(difluoromethoxy)phenyl]methyl}-2-{[3-(2-oxopyrrolidin-1-yl)phenoxy]methyl}-1H-benzimidazol-6-yl)pyridin-2(1H)-one			C	K			
+7KPB	7	non-polymer	NAG 2-acetamido-2-deoxy-beta-D-glucopyranose			E	O			
+7QLF	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A	A	17	yes (human TNF-alpha, P01375) -- FRAGMENT only (17 aa), not a TNF protomer	
+7TA3	2	polymer	Tumor necrosis factor	P01375	Homo sapiens	B,D	B,D	158	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=1;extra_Cterm=0
+7TA3	1	polymer	Alpha-peptide-3		synthetic construct	A,C	A,C	32	none	
+7TA6	2	polymer	Alpha/Beta-peptide-1		synthetic construct	I,J,K,L,M,N,O,P	I,J,K,L,M,N,O,P	29	none	
+7TA6	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,B,C,D,E,F,G,H	A,B,C,D,E,F,G,H	158	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=1;extra_Cterm=0
+7TA6	5	non-polymer	NH2 AMINO GROUP			I,J,K,L,M,N,O,P	BA,CA,DA,FA,GA,X,Y,Z			
+7TA6	4	non-polymer	K POTASSIUM ION			H	W			
+7TA6	3	non-polymer	EDO 1,2-ETHANEDIOL			A,B,C,E,K,N	AA,EA,Q,R,S,T,U,V			
+8KB6	1	polymer	Tumor necrosis factor	P51742	Canis lupus familiaris	A	A	152	ortholog only (canine TNF-alpha P51742; NOT human/mouse)	
+8Z8M	2	polymer	TNF30:VHH		Homo sapiens	B,D,F,H,J,L	B,D,F,H,J,L	123	none	
+8Z8M	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,C,E,G,I,K	A,C,E,G,I,K	157	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=0;extra_Cterm=0
+8ZUI	2	polymer	Tumor necrosis factor receptor superfamily member 1A, membrane form	P19438	Homo sapiens	D,E,F,J,K,L	D,E,F,J,K,L	198	none	
+8ZUI	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,B,C,G,H,I	A,B,C,G,H,I	170	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=3;extra_Cterm=10
+9BN7	2	polymer	VNARC4		Squalus acanthias	D,E,F	D,E,F	115	none	
+9BN7	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,B,C	A,B,C	157	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=0;extra_Cterm=0
+9BN7	5	non-polymer	NI NICKEL (II) ION			D,E,F	P,R,S,T			
+9BN7	4	non-polymer	SO4 SULFATE ION			B,C,D	H,I,J,K,M,O			
+9BN7	3	non-polymer	EDO 1,2-ETHANEDIOL			A,C,D,E	G,L,N,Q			
+9DJW	2	polymer	Tumor necrosis factor	P01375	Homo sapiens	2,3,4,A,B,C,G,H,I,M,N,O,S,T,U,Y,Z,a,e,f,g,k,l,m,q,r,s,w,x,y	AA,AB,BA,C,CA,D,E,EB,FB,GA,GB,HA,I,IA,J,K,MA,NA,O,OA,P,Q,SA,TA,U,UA,V,W,YA,ZA	156	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=1;Cterm=0;extra_Nterm=0;extra_Cterm=0
+9DJW	1	polymer	Antigen receptor	Q8JGJ1	Squalus acanthias	0,1,5,6,7,D,E,F,J,K,L,P,Q,R,V,W,X,b,c,d,h,i,j,n,o,p,t,u,v,z	A,B,BB,CB,DA,DB,EA,F,FA,G,H,HB,JA,KA,L,LA,M,N,PA,QA,R,RA,S,T,VA,WA,X,XA,Y,Z	129	none	
+9DJW	5	non-polymer	CL CHLORIDE ION			S	PB			
+9DJW	4	non-polymer	SO4 SULFATE ION			P,h,t	NB,WB,ZB			
+9DJW	3	non-polymer	GOL GLYCEROL			0,1,5,D,J,P,V,W,b,c,h,n,t,z	AC,BC,CC,IB,JB,KB,LB,MB,OB,QB,RB,SB,TB,UB,VB,XB,YB			
+9JEC	2	polymer	nanobody TNF30K		Lama glama	D,E,F	D,E,F	131	none	
+9JEC	1	polymer	Tumor necrosis factor	P51742	Canis lupus familiaris	A,B,C	A,B,C	173	ortholog only (canine TNF-alpha P51742; NOT human/mouse)	
+9OJO	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,B,C	A,B,C	158	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=1;extra_Cterm=0
+9OJO	2	non-polymer	A1CB1 2-{5-[(1S,10S)-1-phenyl-1,2,3,4-tetrahydropyrido[1,2-a][1,3]benzimidazol-8-yl]pyrimidin-2-yl}propan-2-ol			B	D			
+9OJS	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,B,C	A,B,C	158	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=1;extra_Cterm=0
+9OJS	2	non-polymer	A1CB0 (6R,13R,14R)-10-fluoro-11-[2-(2-hydroxypropan-2-yl)pyrimidin-5-yl]-7H-6,14-methanopyrido[3',2':4,5]imidazo[1,2-b][2,5]benzodiazocin-5(14H)-one			B	D			
+9OJY	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,B,C,D,E,F	A,B,C,D,E,F	158	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=1;extra_Cterm=0
+9OJY	2	non-polymer	A1CBZ (6R,13R,14S)-1-(difluoromethoxy)-11-[2-(2-hydroxypropan-2-yl)pyrimidin-5-yl]-7H-6,14-methanopyrido[3',2':4,5]imidazo[1,2-b][2,5]benzodiazocin-5(14H)-one			B,D	G,H			
+9OK6	1	polymer	Tumor necrosis factor	P01375	Homo sapiens	A,B,C,D,E,F	A,B,C,D,E,F	158	yes (human TNF-alpha, P01375)	diffs_vs_official[none];official_residues_missing_Nterm=0;Cterm=0;extra_Nterm=1;extra_Cterm=0
+9OK6	2	non-polymer	A1CCE (4S,8aR)-7-{5-[(6R,13R,14S)-5,14-dihydro-7H-6,14-methanopyrido[3',2':4,5]imidazo[1,2-b][2,5]benzodiazocin-11-yl]pyrimidin-2-yl}hexahydroimidazo[1,5-a]pyrazin-3(2H)-one			B,E	G,H			

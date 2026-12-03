@@ -1,0 +1,22 @@
+NOTE on the mouse assay construct (TASK S, written 2026-10-05 America/New_York)
+
+Source of the statement: the competition page for the TNF-alpha challenge (snapshot archived under
+rules/snapshots/20261006T022746Z/, text/challenge_tnf-alpha.*) lists for the MOUSE target 'Assay construct: TNA-M52H3 -
+C-terminal polyhistidine tag' and states 'The mouse sequence leaves out the C-terminal polyhistidine tag carried by the
+assay construct'.  The HUMAN target is listed as 'TNA-H4211 - tag-free'.
+
+What is NOT known to us (unverified): the exact tag/linker residues and the tag length used by the vendor (Acro Biosystems).
+One attempt (2026-10-06 ~03:31 UTC, neutral User-Agent, plain GET of the two product URLs linked on the competition page) returned only
+a JavaScript shell: HTTP 200, but the static HTML contained no product text (no mention of TNA-M52H3 / TNA-H4211), so no tag
+information could be obtained and the downloaded files were discarded.  For that reason NO tag sequence is written anywhere in targets/.
+
+Consequences for the project:
+ * targets/mouse.fasta (156 aa = UniProt P06804 80-235) and targets/prepared/mouse_trimer.* contain NO tag residues.
+ * The tag is C-terminal, i.e. it follows mouse mature residue 156 (the C-terminal Leu of '...GVIAL'; vendor linker residues, if any,
+   are unknown to us).  Never place a designed binding
+   site on the tag, and treat the neighbourhood of the mouse C-termini (3 per trimer) as possibly sterically/electrostatically
+   perturbed in the assay.
+ * A mouse-specific His-tag binder (false positive) cannot be excluded by the design target alone; this has to be handled in
+   the downstream screening (counter-screen logic), not in these structure files.
+ * The assay's binder-side construct (Twin-Strep tag appended to the DESIGN) is a different tag and is described in
+   rules/snapshots/.../raw/adaptyv_docs_construct-tag-design.md (not part of this task).

@@ -1,0 +1,131 @@
+# x1fuse (experimenter) smoke recipe, arm hhhb: the same three-helix pattern spelled as one design_insertions block per segment (mechanism comparison with the fuse spelling; identical seeds).
+# Hypothesis (a computational hypothesis, not a result): a compact designed domain fused behind an accepted pocket tip can anchor on the ECD surface (whole chain passes the frozen early filter).
+# Provenance: every task's file input is a BACKBONE GENERATED IN THIS CAMPAIGN (production stage-1 tip, receptor-only conditioning), copied with its sha256; parent lineage and tip sequence are
+#   recorded in optimization_steps; receptor residues only for hotspots (regions.json); no ligand sequence or coordinates enter any input. Nothing here is experimental evidence.
+recipe_id: smoke_x1fuse_hhhb
+stage: smoke
+role: generation
+family: B_compact_50_90
+backend: boltzgen
+n_tasks_target: 3
+designs_per_task: 32
+seeds:
+  policy: list
+  values:
+  - 1384648696
+  - 1826177139
+  - 2129773283
+  - 227441372
+  - 1813824438
+  - 226909719
+  - 1197790175
+  - 1772334762
+  - 692315709
+  - 1497669203
+  - 911286914
+  - 1764880390
+resources:
+  job_class: gpu_standard
+  time: 02:00:00
+  mem: 32G
+  cpus: 4
+  option: scav_a5000
+  exclude_nodes:
+  - r103u13n01
+  - r106u37n01
+inputs:
+  receptor_cif: data/processed/structures/6X18_active/design_crop.cif
+  regions: data/processed/structures/6X18_active/regions.json
+  residue_map: data/processed/structures/6X18_active/residue_map.tsv
+  crop_json: data/processed/structures/6X18_active/crop.json
+prepare_command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate prepare-task --task-dir .'
+command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate run-task --task-dir .
+
+  '
+expected_outputs:
+- candidates.tsv
+- lineages.tsv
+- early_filter.tsv
+- task_result.json
+scheduling:
+  max_in_flight: 6
+  active: false
+  submit_mode: array
+  array_concurrency: 6
+description: 'x1fuse SMOKE arm hhhb: the same three-helix pattern spelled as one design_insertions block per segment (mechanism comparison with the fuse spelling; identical
+  seeds); 12 tips of x1fuse_tipsA, 32 samples per tip'
+hypothesis: a compact designed domain (explicit secondary-structure pattern, 40-80 aa chain) fused behind an accepted pocket tip can anchor on the ECD surface so that the whole
+  chain passes the frozen early filter, with non-single-helix topology
+measurement: early-filter acceptance per diffusion sample and per tip (paired arms, Wilson / tip bootstrap), failure reasons, topology (DSSP), diversity vs the pool inventory,
+  Boltz-2 receptor-template-only triage of >= 24 accepted sequences
+params:
+  model_id: 6X18_active
+  crop: design_crop
+  protocol: protein-anything
+  variant: staged_stage2
+  length:
+    choices:
+    - 12
+  tip:
+    k_choices:
+    - 8
+    ss_choices:
+    - unspecified
+  anchor:
+    ss_choices:
+    - unspecified
+    len:
+    - 8
+    - 12
+  hotspots:
+    anchor:
+      set: anchor_core
+      tiers:
+      - measured_function
+      - observed_contact
+      n:
+      - 4
+      - 8
+  not_binding:
+    exterior_membrane: true
+  inverse_fold_num_sequences: 2
+  diffusion_batch_size: 8
+  budget: 10
+  early_filter:
+    overrides: {}
+  on_missing_filter: stop_after_design
+  stage2:
+    parent_run: _x1fuse_views/x1fuse_tipsA
+    parent_recipe: prod_tip_stage1_scav
+    hotspot_draw:
+      mode: tip
+      salt: x1fuse_A
+    domain:
+      mode: blocks
+      patterns:
+      - id: HHH
+        segments:
+        - ss: L
+          len:
+          - 5
+          - 7
+        - ss: H
+          len:
+          - 12
+          - 16
+        - ss: L
+          len:
+          - 3
+          - 5
+        - ss: H
+          len:
+          - 12
+          - 16
+        - ss: L
+          len:
+          - 3
+          - 5
+        - ss: H
+          len:
+          - 12
+          - 16

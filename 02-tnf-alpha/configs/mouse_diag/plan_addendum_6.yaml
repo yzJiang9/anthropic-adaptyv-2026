@@ -1,0 +1,11 @@
+# Plan addendum 6 (mouse track). Written 2026-10-08 ~08:25Z, before any B5 prediction was analysed (9 of 28 predictions existed, none looked at).
+classification_additions:
+  B5_baseline: >
+    B5 (5 diffusion samples) reports the design-level MEAN over the 5 samples. A mean over replicates is stricter on the interface-PAE criterion than a single run (one failed sample with
+    PAE ~26 A pushes a mean above 8 A), so B5 is judged against the pooled 3-seed baseline B0_pool3 (also a mean over replicates), not against single-sample seeds, and the 'outside the baseline
+    seed range' condition is not applied to B5 (its comparator is already an average). Worst-sample values are reported next to the means.
+  pooled_confirmation: >
+    The pooled confirmation protocols (<factor>_pool3 = seeds 1-3 as three replicates) are judged against B0_pool3 with the same rules; an IMPROVES_* label there is called CONFIRMED_*, anything else NOT_CONFIRMED.
+  per_seed_reporting: >
+    Because Boltz-2 outcomes are bimodal per run (ipSAE ~0.6-0.9 or exactly 0), the per-seed R, FP, Youden J = R/3 - FP/9 and SEP = mean ipSAE(POS) - mean ipSAE(NEG9) are reported for every seed next to the pooled values
+    (descriptive, they do not change any decision).

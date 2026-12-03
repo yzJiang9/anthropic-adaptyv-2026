@@ -1,0 +1,10 @@
+cand_id	rank_position	support	af2_k	af2_class	b2_class_rederived
+G1R-PEP1-1058d0a90d2f	89	5.0	3	supported	robust
+G1R-PEP2-77fd82da5293	91	4.0	2	partial	robust
+G1R-CMP-094eb4fd880b	103	4.0	2	partial	robust
+G1R-CMP-11345ddc6603	146	6.0	4	supported	robust
+G1R-PEP1-e0197e2c2e6d	211	6.0	4	supported	robust
+G1R-CMP-7c6565d7a695	494	6.0	4	supported	robust
+G1R-PEP1-c08883248e66	535	6.0	4	supported	robust
+G1R-PEP2-505dfdff2f3d	829	6.0	4	supported	robust
+G1R-PEP2-ad9bea8876aa	1259	5.0	3	supported	robust

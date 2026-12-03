@@ -1,0 +1,19 @@
+open_gap_score	extend_gap_score	n_optimal_alignments	score	gap_columns_in_mouse	gap_columns_in_human	identical	same_as_primary
+-6	-0.5	1	670	72		124	true
+-6	-1	1	670	72		124	true
+-6	-2	1	670	72		124	true
+-8	-0.5	1	668	72		124	true
+-8	-1	1	668	72		124	true
+-8	-2	1	668	72		124	true
+-10	-0.5	1	666	72		124	true
+-10	-1	1	666	72		124	true
+-10	-2	1	666	72		124	true
+-11	-0.5	1	665	72		124	true
+-11	-1	1	665	72		124	true
+-11	-2	1	665	72		124	true
+-12	-0.5	1	664	72		124	true
+-12	-1	1	664	72		124	true
+-12	-2	1	664	72		124	true
+-14	-0.5	1	662	72		124	true
+-14	-1	1	662	72		124	true
+-14	-2	1	662	72		124	true

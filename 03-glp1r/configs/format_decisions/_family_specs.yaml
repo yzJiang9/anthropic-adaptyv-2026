@@ -1,0 +1,122 @@
+# Authoring source of the three molecular-format decision records (configs/format_decisions/<family>.json).
+# Regenerate with:  PYTHONNOUSERSITE=1 envs/analysis/bin/python -m glp1r_design.rules build-decisions
+# The evidence lists are resolved against the saved snapshot (quotes and negative searches are re-checked); prose below may only cite
+# evidence ids (E##) of _evidence_catalog.yaml. Nothing here is experimental evidence about any design. "unresolved" is the absence of
+# documentation, not a prediction that a design will fail or succeed, and a favourable predicted pose never upgrades it.
+schema: glp1r.format_family_specs/1
+
+common:
+  # ids of the catalogue items that every family record carries (format-relevant items; track/terms items E56-E68 are in the report only)
+  evidence_core: [E01, E02, E03, E04, E05, E06, E07, E08, E09, E10, E11, E12, E13, E14, E15, E16, E17, E18, E19, E20, E21, E22, E23,
+                  E24, E25, E26, E27, E28, E37, E38, E39, E40, E41, E42, E43, E44, E45, E46, E47, E48, E49, E50, E51, E52, E53, E54,
+                  E55, E69, E70, E71, E72]
+  terminus_compatibility: unresolved     # documented tested-format compatibility does not exist (no Challenge 03 statement, E11/E17/E49)
+  branch_decision: exploratory_format_unresolved
+  reassess_after_each_production_batch: true
+  modeled_alternatives: [mature, met_extended, tag_adaptyv_cterm, tag_adaptyv_cterm_met]
+  terminal_chemistry: >-
+    N terminus: not documented for Challenge 03 (E11, negative search over the organiser pages and Adaptyv documentation). Inferred, not
+    documented: the platform supplies a start codon, so the tested chain most probably starts with Met (E10); a PURE-type system lists a
+    formyl-transferase and no deformylase or aminopeptidase (E08, E09), so that Met may be N-formylated and retained. Whether it is
+    retained, formylated, removed, or added in front of a design that already starts with Met is unknown. C terminus: in the standard
+    Adaptyv construct the design's last residue is joined by a GGGSGGGS linker to a 64-residue tail, so it is not a free carboxylate
+    (documented for the standard binding service, E02, E03; not stated for Challenge 03). No amidation, acetylation or other terminal
+    modification is documented (E44) and none is assumed.
+  tags_fusions: >-
+    Documented for Adaptyv's standard binding service only (not confirmed for Challenge 03): C-terminal GGGSGGGS-[split-GFP11
+    RDHMVLHEYVNAAGIT]-GGGSGGGS-[Twin-Strep-tag II GGSAWSHPQFEK-GGGSGGGS-GGSAWSHPQFEK], 64 residues, not cleaved (E03, E05); the same tail is
+    the capture handle (E12). N-terminal placement is a request option of the standard service (E18) but the Challenge 03 CSV has only name,
+    sequence, molecule_class (E20). The receptor's own N-FLAG / C-His tags are a separate matter (E51). Whether the activation assay uses
+    tail-bearing material is unknown (E49).
+  processing_source: >-
+    Public documentation of the standard Adaptyv platform (docs.adaptyvbio.com, E01-E07, E70), a peer-reviewed review of the PURE system
+    (E08), derived statistics of the public Proteinbase table (E10, E29-E36) and the organisers' Proteinbase pages (E11, E17, E27, E45-E51),
+    all saved in references/live/2026-10-12. Challenge 03 pages say nothing about construct processing; no organiser statement has been
+    obtained (nobody was contacted). Statements about the standard platform are labelled scope adaptyv_standard_platform in the evidence list.
+  cleavage_assumptions: >-
+    None are assumed. No tail or tag cleavage (E05: tags are not cleaved before binding); no signal-peptide or propeptide processing (no
+    signal peptidase in the documented system, E08); no removal of an initiator Met (no aminopeptidase documented, E08, E09); no amidation
+    or acetylation (E44). A design whose predicted function needs a cleaved, trimmed or chemically modified terminus is not supported by
+    documented production and must carry that dependency in its review record.
+  what_would_resolve: >-
+    (1) An organiser or Adaptyv statement of the exact tested chain for Challenge 03: initiator Met added, retained, formylated or removed,
+    for sequences that do and do not start with M; whether the standard C-terminal tail (or an N-terminal tail) is present in the binding
+    and in the activation assay. (2) How designs reach the cells in the activation assay (crude cell-free reaction or Strep-purified
+    material), at which concentrations, against which reference agonist, with which activation criterion. (3) The binding format
+    (immobilised partner, instrument, receptor concentrations, buffer containing DDM/CHS). (4) Any update of the Proteinbase FAQ or the
+    Adaptyv documentation that answers these (detected by `glp1r audit rules`), or published tested sequences of earlier problems that show
+    the sequence as tested. Exact questions: reports/organizer_questions.md (Q1-Q6, Q8).
+  retire_and_upgrade_rules: >-
+    Upgrade to documented_compatible / confirmed only with documented, challenge_03-scoped evidence of the tested form (organiser pages),
+    never from a predicted pose and never from standard-platform documentation alone. Set incompatible/retire for a family only if the
+    documented tested form puts a fixed element on the N terminus that is incompatible with an exposed activation tip for every modelled
+    architecture of the family; a documented C-terminal tail that blocks anchoring in the modelled poses calls for redesign of the anchor
+    region first, not for retirement. Record any change in reports/campaign_decisions.jsonl (coordinator).
+  not_evidence_note: >-
+    terminus_compatibility 'unresolved' means that no public document establishes compatibility. It is not a measurement and not a prediction
+    of function; it must stay visible in ranking, review sheets and export status for every candidate of the family.
+  organiser_questions: reports/organizer_questions.md
+
+families:
+  A_ext_peptide_25_39:
+    length_range_aa: [25, 39]
+    evidence_extra: [E29, E30, E31, E36]
+    expected_tested_form: >-
+      Most probable, inferred and not documented: [Met or N-formyl-Met]-<DESIGN 25-39 aa>-GGGSGGGS-RDHMVLHEYVNAAGIT-GGGSGGGS-GGSAWSHPQFEK-
+      GGGSGGGS-GGSAWSHPQFEK, made cell-free from linear DNA, tail uncleaved. The 'mature' chain (free N and C termini) is an idealised
+      reference scenario, not a documented tested form.
+    rationale: >-
+      The family's activation segment is the N-terminal tip, which is the element most sensitive to terminal identity: for native GLP-1 a
+      free N-terminal His7 matters and one-residue extension or truncation abolished activity at 10 nM in an old perfused-pancreas assay
+      (E22, E23; native hormone, motivates the analysis but does not decide it). The probable tested form puts at least one extra residue
+      (Met) in front of the tip (E10) and a 64-residue tail behind the anchoring region (E02, E03); neither is confirmed for Challenge 03
+      (E11, E17, E49). Peptides below 40 aa are the organisers' 'protein microbinder' class (E28) and the challenge allows them (E27, 10-250
+      aa). Expression is unlikely to be the limiting issue on public data (E29-E31: 94-97% positive expression calls for 10-40 aa designs of
+      many other campaigns) but yield evidence at this length is sparse (E36) and Adaptyv's own pages disagree on the supported length
+      range (E24 versus E26). The branch continues only as exploratory_format_unresolved with every geometry result stratified by terminal
+      scenario.
+    sensitivity_plan: >-
+      Predict and score every candidate in `mature` and `met_extended` from the first pilot batch (one added residue). Run
+      `tag_adaptyv_cterm` and `tag_adaptyv_cterm_met` for all finalists and for at least 10% of each pilot batch (random, seeded) to measure how
+      often the 64-residue tail perturbs the ECD anchoring pose or the tip. Report per scenario, never pooled; a candidate whose geometry
+      criteria hold only in `mature` is format-fragile and keeps that flag in ranking and review. Treat the N-terminal tip flexibility and one
+      added leading residue as design variables, and flag designs whose own sequence starts with M (design_starts_with_met: the platform's
+      behaviour for them is unknown, rules.compose_scenario_sequence neither de-duplicates nor assumes). Add pocket-occupancy sensitivity to
+      the length of the tip beyond the first residue.
+
+  A_ext_peptide_40_50:
+    length_range_aa: [40, 50]
+    evidence_extra: [E32]
+    expected_tested_form: >-
+      Most probable, inferred and not documented: [Met or N-formyl-Met]-<DESIGN 40-50 aa>-GGGSGGGS-RDHMVLHEYVNAAGIT-GGGSGGGS-GGSAWSHPQFEK-
+      GGGSGGGS-GGSAWSHPQFEK, made cell-free from linear DNA, tail uncleaved. The 'mature' chain is an idealised reference scenario.
+    rationale: >-
+      Same terminal dependence as the 25-39 family (N-terminal activation tip, anchoring region adjacent to the C-terminal tail), with a longer
+      chain that can carry a more structured anchor. Public expression calls for 41-50 aa designs are 96.8% positive (E32; 122 of 126, other
+      campaigns), and 40-100 aa is the organisers' 'minibinder' class (E28). Nothing public establishes the tested N or C terminus for
+      Challenge 03 (E11, E17, E49), so the branch is exploratory_format_unresolved, reassessed after each production batch.
+    sensitivity_plan: >-
+      As for A_ext_peptide_25_39: `mature` and `met_extended` for every candidate; both tail scenarios for finalists and for at least 10% of
+      each pilot batch; per-scenario reporting; format-fragile flag; design_starts_with_met flag. Because the longer chain may fold back on
+      its own tip, additionally record whether the added Met changes the tip's contact with the transmembrane pocket in more than half of the
+      ensemble members (a screening convention to be calibrated on the control benchmark, not a universal threshold).
+
+  B_compact_50_90:
+    length_range_aa: [50, 90]
+    evidence_extra: [E33, E34, E35]
+    expected_tested_form: >-
+      Most probable, inferred and not documented: [Met or N-formyl-Met]-<DESIGN 50-90 aa, exposed N-terminal activation segment on an
+      extracellular-anchor scaffold>-GGGSGGGS-RDHMVLHEYVNAAGIT-GGGSGGGS-GGSAWSHPQFEK-GGGSGGGS-GGSAWSHPQFEK, made cell-free from linear DNA, tail
+      uncleaved. The 'mature' chain is an idealised reference scenario.
+    rationale: >-
+      A compact scaffold keeps the activation segment as a short exposed N-terminal extension, so the extra leading residue changes only the
+      tip, not the fold; that reasoning (not a documented fact) suggests the family may be less sensitive to the probable tested form than the
+      peptides, but whether the extended tip still reaches the pocket is the open geometric question and documents cannot answer it. Public expression calls for 51-100 aa designs are
+      94.5-96.0% positive (E33-E35; other campaigns). Adaptyv advises against long hydrophobic patches (E38), which may be in tension with a
+      pocket-facing tip rich in hydrophobic residues; the 64-residue tail adds a second flexible element behind the scaffold. As for the peptide families,
+      nothing public establishes the tested form for Challenge 03 (E11, E17, E49): exploratory_format_unresolved.
+    sensitivity_plan: >-
+      `mature` and `met_extended` for every candidate from the first pilot batch; `tag_adaptyv_cterm` and `tag_adaptyv_cterm_met` for finalists
+      and for at least 10% of each pilot batch, to check that the scaffold's C terminus (where the tail attaches) points away from the pocket and
+      the membrane-side face; per-scenario reporting, format-fragile and design_starts_with_met flags as above; vary the length and flexibility
+      of the N-terminal tip (brief section 2) so that robustness to one added residue is measured, not assumed.

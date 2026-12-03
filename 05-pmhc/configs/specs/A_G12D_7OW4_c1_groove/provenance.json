@@ -1,0 +1,29 @@
+{
+ "target_source": "data/processed/structures/G12D_7OW4_c1.cif",
+ "target_sha256": "8589f4bfc01c7732ee91d58d3168fd1e6f98e0cadb45fdf2abe272e41b278be5",
+ "target_name": "G12D_7OW4_c1",
+ "mechanism": "groove",
+ "length": "60..100",
+ "peptide_binding_positions": [
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "hla_binding_residues": [
+  66,
+  146,
+  147,
+  150,
+  152,
+  155,
+  163
+ ],
+ "hla_binding_rule": "HLA residues with a heavy atom <= 4.5 A of peptide positions [4, 5, 6, 7, 8] in the target file",
+ "beta2m": "not_binding all",
+ "alpha3_not_binding": true,
+ "numbering": "label_seq_id == assay-construct position",
+ "peptide_sequence": "VVVGADGVGK",
+ "spec_sha256": "1bd9581cd239f0911bc8b22a481f5b0b45802266f87a270a8d5706830f2e8042"
+}

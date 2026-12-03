@@ -1,0 +1,595 @@
+{
+ "script": "scripts/epitopes/06_epitope_analysis.py",
+ "run_utc": "2026-10-06T03:15:12.359457+00:00",
+ "python": "3.12.3",
+ "gemmi": "0.7.5",
+ "biotite": "1.7.1",
+ "numpy": "2.5.3",
+ "scipy": "1.18.1",
+ "biopython": "1.88",
+ "pandas": "3.0.6",
+ "parameters": {
+  "contact_cutoff_A": 4.5,
+  "dSASA_min_A2": 1.0,
+  "probe_A": 1.4,
+  "sasa_points": 1000,
+  "sasa_algorithm": "Shrake-Rupley (biotite.structure.sasa), ProtOr-style radii, element radii otherwise",
+  "protomer_neighbour_min_pairs": 30,
+  "dimer_min_pairs": 100,
+  "major_protomer_fraction": 0.2,
+  "major_protomer_min_A2": 50.0,
+  "superposition": "C\u03b1 (mature 12-155), iterative pruning cutoff 2.0 A, 5 cycles; reference targets/raw/1TNF.pdb chains A,B,C"
+ },
+ "n_rows_epitope_table": 3845,
+ "n_binder_instances": 154,
+ "entries": {
+  "3ALQ": {
+   "species": "human",
+   "tnf_accession": "P01375",
+   "tnf_chains_auth": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "entity_declared_mutations": {
+    "1": "'K11M, K65S, K90P, K98R, K112N, K128P'"
+   },
+   "ref_seq_dif_details": [
+    "engineered mutation"
+   ],
+   "crystal_rebuild": null,
+   "mode": "assembly",
+   "config_note": "TNF here is a Lys-reduced engineered mutant (K11M,K65S,K90P,K98R,K112N,K128P per entity.pdbx_mutation)"
+  },
+  "7KP7": {
+   "species": "mouse",
+   "tnf_accession": "P06804",
+   "tnf_chains_auth": [
+    "A",
+    "B",
+    "C"
+   ],
+   "entity_declared_mutations": {
+    "2": "'N25D, C153S'"
+   },
+   "ref_seq_dif_details": [
+    "engineered mutation",
+    "expression tag"
+   ],
+   "crystal_rebuild": null,
+   "mode": "assembly",
+   "config_note": ""
+  },
+  "7KPB": {
+   "species": "human",
+   "tnf_accession": "P01375",
+   "tnf_chains_auth": [
+    "A",
+    "B",
+    "C"
+   ],
+   "entity_declared_mutations": {
+    "1": "'N25D, C153S'"
+   },
+   "ref_seq_dif_details": [
+    "engineered mutation",
+    "expression tag"
+   ],
+   "crystal_rebuild": null,
+   "mode": "assembly",
+   "config_note": ""
+  },
+  "8ZUI": {
+   "species": "human",
+   "tnf_accession": "P01375",
+   "tnf_chains_auth": [
+    "A",
+    "B",
+    "C",
+    "G",
+    "H",
+    "I"
+   ],
+   "entity_declared_mutations": {},
+   "ref_seq_dif_details": [
+    "expression tag"
+   ],
+   "crystal_rebuild": null,
+   "mode": "assembly",
+   "config_note": ""
+  },
+  "4G3Y": {
+   "species": "human",
+   "tnf_accession": "P01375",
+   "tnf_chains_auth": [
+    "C"
+   ],
+   "entity_declared_mutations": {},
+   "ref_seq_dif_details": [],
+   "crystal_rebuild": null,
+   "mode": "assembly",
+   "config_note": ""
+  },
+  "3WD5": {
+   "species": "human",
+   "tnf_accession": "P01375",
+   "tnf_chains_auth": [
+    "A"
+   ],
+   "entity_declared_mutations": {},
+   "ref_seq_dif_details": [
+    "conflict"
+   ],
+   "crystal_rebuild": {
+    "found": true,
+    "n_candidates": 2,
+    "contacts_seed_T1": 368,
+    "contacts_seed_T2": 368,
+    "contacts_T1_T2": 368,
+    "ops": [
+     {
+      "op_index": 4,
+      "shift": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "op_index": 8,
+      "shift": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "mode": "crystal",
+   "config_note": ""
+  },
+  "5WUX": {
+   "species": "human",
+   "tnf_accession": "P01375",
+   "tnf_chains_auth": [
+    "E",
+    "F",
+    "G"
+   ],
+   "entity_declared_mutations": {},
+   "ref_seq_dif_details": [],
+   "crystal_rebuild": null,
+   "mode": "asu",
+   "config_note": ""
+  },
+  "5YOY": {
+   "species": "human",
+   "tnf_accession": "P01375",
+   "tnf_chains_auth": [
+    "A",
+    "B",
+    "C",
+    "J",
+    "K",
+    "L"
+   ],
+   "entity_declared_mutations": {},
+   "ref_seq_dif_details": [
+    "cloning artifact",
+    "expression tag"
+   ],
+   "crystal_rebuild": null,
+   "mode": "assembly",
+   "config_note": ""
+  },
+  "5M2I": {
+   "species": "human",
+   "tnf_accession": "P01375",
+   "tnf_chains_auth": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "entity_declared_mutations": {},
+   "ref_seq_dif_details": [],
+   "crystal_rebuild": null,
+   "mode": "assembly",
+   "config_note": ""
+  },
+  "5M2J": {
+   "species": "human",
+   "tnf_accession": "P01375",
+   "tnf_chains_auth": [
+    "A"
+   ],
+   "entity_declared_mutations": {},
+   "ref_seq_dif_details": [],
+   "crystal_rebuild": {
+    "found": true,
+    "n_candidates": 2,
+    "contacts_seed_T1": 249,
+    "contacts_seed_T2": 249,
+    "contacts_T1_T2": 249,
+    "ops": [
+     {
+      "op_index": 2,
+      "shift": [
+       -1,
+       -1,
+       0
+      ]
+     },
+     {
+      "op_index": 4,
+      "shift": [
+       0,
+       -1,
+       0
+      ]
+     }
+    ]
+   },
+   "mode": "crystal",
+   "config_note": ""
+  },
+  "5M2M": {
+   "species": "human",
+   "tnf_accession": "P01375",
+   "tnf_chains_auth": [
+    "A",
+    "B",
+    "C",
+    "G",
+    "I",
+    "M"
+   ],
+   "entity_declared_mutations": {},
+   "ref_seq_dif_details": [],
+   "crystal_rebuild": null,
+   "mode": "assembly",
+   "config_note": ""
+  },
+  "8Z8M": {
+   "species": "human",
+   "tnf_accession": "P01375",
+   "tnf_chains_auth": [
+    "A",
+    "C",
+    "E",
+    "G",
+    "I",
+    "K"
+   ],
+   "entity_declared_mutations": {},
+   "ref_seq_dif_details": [],
+   "crystal_rebuild": null,
+   "mode": "assembly",
+   "config_note": ""
+  },
+  "9BN7": {
+   "species": "human",
+   "tnf_accession": "P01375",
+   "tnf_chains_auth": [
+    "A",
+    "B",
+    "C"
+   ],
+   "entity_declared_mutations": {},
+   "ref_seq_dif_details": [],
+   "crystal_rebuild": null,
+   "mode": "assembly",
+   "config_note": ""
+  },
+  "9DJW": {
+   "species": "human",
+   "tnf_accession": "P01375",
+   "tnf_chains_auth": [
+    "2",
+    "3",
+    "4",
+    "A",
+    "B",
+    "C",
+    "G",
+    "H",
+    "I",
+    "M",
+    "N",
+    "O",
+    "S",
+    "T",
+    "U",
+    "Y",
+    "Z",
+    "a",
+    "e",
+    "f",
+    "g",
+    "k",
+    "l",
+    "m",
+    "q",
+    "r",
+    "s",
+    "w",
+    "x",
+    "y"
+   ],
+   "entity_declared_mutations": {},
+   "ref_seq_dif_details": [
+    "conflict",
+    "deletion",
+    "expression tag"
+   ],
+   "crystal_rebuild": null,
+   "mode": "assembly",
+   "config_note": "ASU holds 10 TNF trimers + 30 VNAR D1; downloaded in a second step (2026-10-06T03:10Z) to add the groove/N-terminal-tail epitope"
+  },
+  "3L9J": {
+   "species": "human",
+   "tnf_accession": "P01375",
+   "tnf_chains_auth": [
+    "T"
+   ],
+   "entity_declared_mutations": {},
+   "ref_seq_dif_details": [],
+   "crystal_rebuild": {
+    "found": true,
+    "n_candidates": 2,
+    "contacts_seed_T1": 291,
+    "contacts_seed_T2": 291,
+    "contacts_T1_T2": 291,
+    "ops": [
+     {
+      "op_index": 2,
+      "shift": [
+       1,
+       1,
+       0
+      ]
+     },
+     {
+      "op_index": 4,
+      "shift": [
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "mode": "crystal",
+   "config_note": ""
+  },
+  "3IT8": {
+   "species": "human",
+   "tnf_accession": "P01375",
+   "tnf_chains_auth": [
+    "A",
+    "B",
+    "C",
+    "G",
+    "H",
+    "I"
+   ],
+   "entity_declared_mutations": {},
+   "ref_seq_dif_details": [
+    "conflict",
+    "expression tag"
+   ],
+   "crystal_rebuild": null,
+   "mode": "assembly",
+   "config_note": ""
+  },
+  "4TWT": {
+   "species": "human",
+   "tnf_accession": "P01375",
+   "tnf_chains_auth": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "entity_declared_mutations": {},
+   "ref_seq_dif_details": [],
+   "crystal_rebuild": null,
+   "mode": "assembly",
+   "config_note": ""
+  },
+  "7TA3": {
+   "species": "human",
+   "tnf_accession": "P01375",
+   "tnf_chains_auth": [
+    "B",
+    "D"
+   ],
+   "entity_declared_mutations": {},
+   "ref_seq_dif_details": [
+    "expression tag"
+   ],
+   "crystal_rebuild": null,
+   "mode": "assembly",
+   "config_note": ""
+  },
+  "2AZ5": {
+   "species": "human",
+   "tnf_accession": "P01375",
+   "tnf_chains_auth": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "entity_declared_mutations": {},
+   "ref_seq_dif_details": [],
+   "crystal_rebuild": null,
+   "mode": "assembly",
+   "config_note": ""
+  },
+  "5MU8": {
+   "species": "human",
+   "tnf_accession": "P01375",
+   "tnf_chains_auth": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y",
+    "Z",
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h",
+    "i",
+    "j",
+    "k",
+    "l",
+    "m",
+    "n",
+    "o",
+    "p",
+    "q",
+    "r",
+    "s",
+    "t",
+    "u",
+    "v",
+    "w"
+   ],
+   "entity_declared_mutations": {},
+   "ref_seq_dif_details": [
+    "expression tag"
+   ],
+   "crystal_rebuild": null,
+   "mode": "assembly",
+   "config_note": ""
+  },
+  "6OOZ": {
+   "species": "human",
+   "tnf_accession": "P01375",
+   "tnf_chains_auth": [
+    "A",
+    "B",
+    "C"
+   ],
+   "entity_declared_mutations": {},
+   "ref_seq_dif_details": [],
+   "crystal_rebuild": null,
+   "mode": "assembly",
+   "config_note": ""
+  },
+  "6X82": {
+   "species": "human",
+   "tnf_accession": "P01375",
+   "tnf_chains_auth": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "entity_declared_mutations": {},
+   "ref_seq_dif_details": [
+    "initiating methionine"
+   ],
+   "crystal_rebuild": null,
+   "mode": "assembly",
+   "config_note": ""
+  },
+  "7JRA": {
+   "species": "human",
+   "tnf_accession": "P01375",
+   "tnf_chains_auth": [
+    "A",
+    "B",
+    "C"
+   ],
+   "entity_declared_mutations": {
+    "1": "YES"
+   },
+   "ref_seq_dif_details": [
+    "expression tag"
+   ],
+   "crystal_rebuild": null,
+   "mode": "assembly",
+   "config_note": ""
+  },
+  "9OJO": {
+   "species": "human",
+   "tnf_accession": "P01375",
+   "tnf_chains_auth": [
+    "A",
+    "B",
+    "C"
+   ],
+   "entity_declared_mutations": {},
+   "ref_seq_dif_details": [
+    "initiating methionine"
+   ],
+   "crystal_rebuild": null,
+   "mode": "assembly",
+   "config_note": ""
+  },
+  "1TNF": {
+   "species": "human",
+   "tnf_accession": "P01375",
+   "tnf_chains_auth": [
+    "A",
+    "B",
+    "C"
+   ],
+   "entity_declared_mutations": {},
+   "ref_seq_dif_details": [
+    "conflict"
+   ],
+   "crystal_rebuild": null,
+   "mode": "assembly",
+   "config_note": ""
+  },
+  "2TNF": {
+   "species": "mouse",
+   "tnf_accession": "P06804",
+   "tnf_chains_auth": [
+    "A",
+    "B",
+    "C"
+   ],
+   "entity_declared_mutations": {},
+   "ref_seq_dif_details": [],
+   "crystal_rebuild": null,
+   "mode": "assembly",
+   "config_note": ""
+  }
+ },
+ "runtime_s": 81.2
+}

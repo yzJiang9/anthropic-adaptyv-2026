@@ -1,0 +1,300 @@
+# configs/ranking.yaml -- ranking, ledger-collection and export policy for the GLP1R campaign.
+#
+# Status legend used in the comments below:
+#   [policy]      project policy from configs/campaign.yaml
+#   [convention]  screening convention WITHOUT calibration: not a universal threshold, shown with a sensitivity analysis,
+#                 must never be retrofitted to admit preferred candidates
+#   [evidence]    value backed by a cited source or by the control-benchmark report (path recorded in calibration_evidence)
+#
+# `null` means "not set": for entries of `calibrated.thresholds` it means "not calibrated yet" (a calibrated gate refuses to run while any
+# required threshold is null or lacks calibration evidence); for principal.receptor_construct / principal.predictor it means "choose
+# automatically by coverage and log the choice". Everywhere else values are explicit (numbers, true/false, empty lists).
+#
+# Nothing in this file is an experimentally validated predictor of GLP1R agonism. Computational prediction != experimental evidence.
+
+schema_version: 1
+
+# auto: use calibrated gates only if every required threshold is filled AND documented in calibration_evidence, otherwise run in
+#       mechanism_hypothesis mode (every output is labelled with the mode). [policy]
+# calibrated: refuse (UncalibratedGateError) unless all required thresholds are filled and documented.
+# mechanism_hypothesis: transparent logical geometry/chemistry criteria, no calibrated cutoffs.
+mode: auto
+
+# ----------------------------------------------------------------------------------------------------- principal evidence
+# The stratum that carries the principal agonist hypothesis. Strata (state x construct x terminal scenario x template mode x predictor)
+# are never pooled; all other strata are reported as separate sensitivity fields. [policy]
+principal:
+  receptor_state: active                    # [policy] active-state geometry evaluates the principal hypothesis
+  terminal_scenario: mature                 # [policy] designed sequence with free termini; other scenarios are sensitivities
+  receptor_construct: null                  # null here = auto: the construct with most principal-state coverage (logged in the report)
+  predictor: boltz2                         # [policy 2026-10-13] explicit: the auto choice could select boltzgen_refold (same model family as the generator); AF2-multimer is the independent-family sensitivity stratum
+  independent_template_modes: [receptor_template_only, none]   # predictions without binder coordinates / pose-enforcing template
+  assisted_template_modes: [design_initial_guess]              # template/initial-guess assisted: a separate evidence tier, never pooled
+
+# Role -> ledger column. Change a mapping here if a producing module names a metric differently.
+columns:
+  contact_class: geom_contact_class
+  reverse_orientation: geom_reverse_orientation
+  tip_contact_fraction: geom_tip_contact_fraction
+  tip_containment: geom_tip_containment
+  region_fill: geom_region_fill
+  severe_overlap_count: geom_n_severe_overlaps                 # glp1r evaluate geometry: designed-receptor heavy-atom pairs above the severe-overlap convention
+  chain_break_count: geom_n_chain_breaks
+  membrane_exterior_count: geom_mem_residues_exterior_n       # designed residues with >= 1 atom classified membrane-facing exterior
+  cytoplasmic_count: geom_mem_residues_cytoplasmic_n
+  construct_sensitivity_flag: geom_construct_sensitivity_flag   # boolean per replicate; derived from counts below when the producer gives no flag
+  iptm: pred_iptm
+  ipsae: pred_ipsae
+  interface_pae: pred_interface_pae_mean_A
+  designed_plddt: pred_designed_plddt_mean
+  tip_refold_rmsd: pred_rmsd_tip_design_vs_refold_A
+  mechanism_record_path: geom_mechanism_record_path
+  nearest_known_identity: nov_nka_ident_query          # fraction 0-1 (empty when there is no known-ligand alignment)
+  window_identity: nov_nka_best_window12               # text 'k/12 ...' (parsed with norm ratio_prefix)
+  nearest_overall_identity: nov_max_pident_all_dbs     # percent 0-100
+  struct_tm_score: nov_struct_best_qtm                 # query-normalised TM-score 0-1 (empty when there is no structural hit)
+  # roles of the terminal-scenario robustness evidence (terminal_robustness block below)
+  membrane_exterior_atoms: geom_mem_atoms_exterior_n        # ATOMS classified membrane-facing exterior (criterion T_NO_EXTERIOR; gate G2_MEMBRANE_EXTERIOR keeps using residues)
+  design_residue_count: geom_n_design_residues              # residues of the designed chain in the modelled complex (added-residue mask check)
+  tag_residue_count: geom_n_tag_residues                    # residues the terminal scenario adds to the designed chain (Met / tail): must be excluded from designed-chain metrics
+  tag_receptor_contacts: geom_tag_receptor_contacts_n       # residue pairs between added residues and the receptor (descriptive note only)
+
+# Replicate-level boolean flags derived from count columns of the geometry module (a count column that is missing is never read as 0).
+# from_counts: flag = True if any listed count is > 0; False only if every listed count is present and 0; otherwise null. An existing
+# non-null producer value is kept. Glycosite contacts are not listed: they concern a potential modification of the receptor, not an
+# artificial tag/mutation of the assay construct. [convention]
+derived_columns:
+  construct_sensitivity_flag:
+    from_counts: [geom_assay_construct_end_contacts_n, geom_assay_engineered_position_contacts_n, geom_tag_receptor_contacts_n]
+
+# ----------------------------------------------------------------------------------------------------- gates
+# Replicate-level criteria evaluated JOINTLY in the same replicate (a replicate counts only if all enabled criteria hold together).
+# They are logical statements about categorical/count outputs of the geometry module; they contain no calibrated cutoff.
+# Tests: is_true | is_false | equals | not_equal | equals_zero | greater_than_zero | at_most (numeric <= value) | at_least (numeric >= value). `required: true` => if the column is missing for
+# a replicate the replicate is "not evaluable" (never counted as a pass). [convention]
+gates:
+  gate2:      # serious geometry/assay incompatibilities (a candidate fails only if EVERY evaluable replicate violates one)
+    min_passing_replicates: 1
+    criteria:
+      - {id: G2_REVERSE_ORIENTATION, role: reverse_orientation, test: is_false, required: true}
+      - {id: G2_ECD_ONLY_POSE, role: contact_class, test: not_equal, value: ecd_only, required: true}
+      - {id: G2_SEVERE_OVERLAP, role: severe_overlap_count, test: at_most, value: 6, required: true}   # [convention 2026-10-13] serious = more severe overlaps than ANY full-agonist control prediction (Boltz-2, 6X18_active, mature: 75 structures, max 6); equals_zero would reject 40% of full-agonist control structures
+      - {id: G2_MEMBRANE_EXTERIOR, role: membrane_exterior_count, test: equals_zero, required: false}
+      - {id: G2_CYTOPLASMIC_PENETRATION, role: cytoplasmic_count, test: equals_zero, required: false}
+      - {id: G2_CHAIN_BREAK, role: chain_break_count, test: equals_zero, required: false}
+  gate3:      # support for binding AND a specific activation hypothesis (mechanism_hypothesis mode: logical criteria only)
+    min_passing_replicates: 1
+    criteria:
+      - {id: G3_DUAL_CONTACT, role: contact_class, test: equals, value: dual, required: true}
+      - {id: G3_TIP_CONTACTS_ACTIVATION_REGION, role: tip_contact_fraction, test: greater_than_zero, required: true}
+    # binding support in mechanism_hypothesis mode is a ranking axis (no uncalibrated numeric cutoff); the gate only requires that the
+    # primary confidence metric exists, so that a candidate is never ranked on missing binding evidence.
+    require_binding_metric_present: true
+
+# ----------------------------------------------------------------------------------------------------- terminal-scenario robustness (evidence)
+# Candidate-level evidence of whether the DESCRIPTIVE geometry criteria of configs/geometry.yaml hold in EACH modelled terminal scenario (mature,
+# met_extended, tag_*) of the candidate's principal stratum keys. Every scenario is its own stratum (never pooled); an independent second predictor is a
+# separate stratum. The result (rev_terminal_robustness, reports/ranking_procedure.md section 8) is informational: it changes no gate, axis, order or
+# selection, and it is a statement about PREDICTED poses, not evidence of the tested molecular form or of activity. Only the user switch
+# export.accept_exploratory_format (below) can make it matter for eligibility. Full definition: docs/format_gate_spec.md section 1.
+# Thresholds are READ from configs/geometry.yaml `criteria` at rank time; no number is copied here. A required threshold that is null there makes the
+# evidence `not_evaluated` for every candidate (a number is never invented).
+terminal_robustness:
+  required_for_robust: [mature, met_extended]   # [policy] minimum scenario coverage for `robust`; validation refuses a list lacking either scenario
+  min_evaluable_replicates: 3                   # [convention] fewer evaluable replicates in a scenario stratum = `insufficient` (same value as export.min_principal_replicates)
+  min_pass_fraction: 0.5                        # [convention] a scenario `holds` when at least this fraction of its evaluable replicates pass every criterion (majority rule; lenient)
+  sensitivity_fractions: [0.34, 0.5, 0.67, 1.0] # [convention] report-only: class counts at other pass fractions (ranking_report.json terminal_robustness.sensitivity_min_pass_fraction)
+  geometry_config: configs/geometry.yaml        # thresholds are read from its `criteria` block
+  second_predictor: {predictors: [af2_multimer_v3]}   # independent predictor family evaluated as a SEPARATE stratum (empty list = none); never pooled, never a substitute
+  criteria:                                     # ids/roles fixed by docs/format_gate_spec.md 1.2; `geometry_key` names the threshold in geometry.yaml `criteria`
+    - {id: T_DUAL, role: contact_class, test: equals, geometry_key: require_contact_class, required: true}
+    - {id: T_FORWARD, role: reverse_orientation, test: is_false, required: true}
+    - {id: T_NO_EXTERIOR, role: membrane_exterior_atoms, test: at_most, geometry_key: max_exterior_atoms, required: false}
+    - {id: T_NO_SEVERE_OVERLAP, role: severe_overlap_count, test: at_most, geometry_key: max_severe_overlaps, required: true}
+    - {id: T_TIP_CONTACT_FRACTION, role: tip_contact_fraction, test: at_least, geometry_key: min_tip_contact_fraction, required: true}
+    - {id: T_TIP_CONTAINMENT, role: tip_containment, test: at_least, geometry_key: min_tip_containment, required: true}
+
+# Calibrated thresholds: null until reports/control_benchmark.md justifies them. Each filled value needs an entry in
+# calibration_evidence with the benchmark report path (+ sha256) and the sensitivity range reported there. [evidence]
+calibrated:
+  required_thresholds: [tip_contact_fraction_min, tip_containment_min, iptm_min]
+  thresholds:
+    tip_contact_fraction_min: null     # replicate-level: geom_tip_contact_fraction >= value
+    tip_containment_min: null          # replicate-level: geom_tip_containment >= value
+    region_fill_min: null              # replicate-level: geom_region_fill >= value
+    severe_overlap_count_max: null     # replicate-level: geom_severe_overlap_count <= value
+    iptm_min: null                     # stratum-level (median over replicates): pred_iptm >= value
+    ipsae_min: null                    # stratum-level (median): pred_ipsae >= value
+    interface_pae_max_A: null          # stratum-level (median): pred_interface_pae_mean_A <= value
+  calibration_evidence: {}             # e.g. {iptm_min: {report: reports/control_benchmark.md, sha256: <hex>, sensitivity_range: [0.4, 0.6]}}
+
+# ----------------------------------------------------------------------------------------------------- Pareto axes
+# Five axes, each in [0, 1], higher = better. Each axis is built from exposed components; correlated confidence metrics are
+# averaged INSIDE one axis (a single predictor-confidence axis), so they never count as independent evidence.
+# Within-axis weights and transforms are conventions (their effect is part of the sensitivity analysis).
+# norm: natural01 (value already in [0,1]; values outside raise UnitError), percent (value/100, must lie in [0,100]),
+#       ratio_prefix (text 'k/n ...' -> k/n), percentile (rank within the evidence tier pool), exp_decay (exp(-x/scale), x >= 0).
+#       direction: higher | lower (lower => 1 - normalised).
+# source: strata (aggregate over principal-stratum replicates), derived (computed by rank.py), candidate (ledger column).
+# enabled: false components are documented but not used; a component whose column is absent from the pool is skipped for ALL candidates.
+axes:
+  activation_plausibility:
+    components:
+      - {name: tip_contact_fraction, source: strata, role: tip_contact_fraction, agg: median, direction: higher, norm: natural01, weight: 1.0, required: true}
+      - {name: tip_containment, source: strata, role: tip_containment, agg: median, direction: higher, norm: natural01, weight: 1.0, required: false}
+      - {name: region_fill, source: strata, role: region_fill, agg: median, direction: higher, norm: natural01, weight: 1.0, required: false}
+  binding_support:
+    components:
+      - {name: iptm, source: strata, role: iptm, agg: median, direction: higher, norm: natural01, weight: 1.0, required: true}
+      - {name: ipsae, source: strata, role: ipsae, agg: median, direction: higher, norm: natural01, weight: 1.0, required: false, enabled: false}
+      - {name: interface_pae, source: strata, role: interface_pae, agg: median, direction: lower, norm: percentile, weight: 1.0, required: false, enabled: false}
+  assay_robustness:
+    components:
+      - {name: principal_joint_pass_rate, source: derived, derived: principal_joint_pass_rate, direction: higher, norm: natural01, weight: 1.0, required: true}
+      - {name: construct_insensitive, source: derived, derived: construct_insensitive_fraction, direction: higher, norm: natural01, weight: 1.0, required: false}
+      - {name: tip_refold_consistency, source: strata, role: tip_refold_rmsd, agg: median, direction: lower, norm: percentile, weight: 1.0, required: false}
+  expression_prospects:
+    components:
+      - {name: liability_load, source: candidate, column: dev_penalty_load, direction: lower, norm: exp_decay, scale: 2.0, weight: 1.0, required: true}
+  novelty:      # distance from known molecules as reported by `glp1r novelty` (approximate local searches, never organiser-equivalent)
+    components:
+      # 'no hit found' is reported by the novelty module as an EMPTY cell, which is not a measured 0; such components are dropped for that
+      # candidate (it is not penalised) instead of being filled with a fabricated zero. required: true components must exist.
+      - {name: max_identity_all_dbs, source: candidate, role: nearest_overall_identity, direction: lower, norm: percent, weight: 1.0, required: true}
+      - {name: nearest_known_agonist_identity, source: candidate, role: nearest_known_identity, direction: lower, norm: natural01, weight: 1.0, required: false}
+      - {name: struct_tm_score, source: candidate, role: struct_tm_score, direction: lower, norm: natural01, weight: 1.0, required: false}
+      - {name: max_window_identity, source: candidate, role: window_identity, direction: lower, norm: ratio_prefix, weight: 1.0, required: false, enabled: false}
+
+axis_weights: {activation_plausibility: 1.0, binding_support: 1.0, assay_robustness: 1.0, expression_prospects: 1.0, novelty: 1.0}   # [convention] equal
+
+# ----------------------------------------------------------------------------------------------------- selection
+selection:
+  allowed_run_stages: [prod, final]          # [policy] smoke/pilot/controls outputs are excluded unless a run is explicitly allowed
+  cluster_columns: [clu_pose_group, clu_sequence_id, rank_cluster_lineage, rank_cluster_sequence]   # [policy 2026-10-13] cap applies to EACH listed column; backbone/contact-fingerprint clusters stay descriptive (per-column caps on coarse clusters made >=20 selections impossible: <=12/228 on real data)
+  sequence_identity_cutoff: 0.5              # [convention] single-linkage fallback clustering (ungapped best-offset identity / shorter length)
+  sequence_cluster_max_offset: 3
+  sequence_cluster_max_pool: 4000
+  # [policy 2026-10-14, independent review 2026-10-14] EVIDENCE-DEPTH GATE: exploratory ranking (allocates compute; rank_selected_exploratory) and the FINAL pool (rank_selected,
+  # rank_reserve, rank_selected_provisional: what export and readiness use) are different things. A candidate may enter the final pool only if its rank_evidence_depth reaches this
+  # minimum. complete = every required prediction row of configs/predict.yaml profiles.<evidence_depth.profile> (finalist: Boltz-2 4 receptor models x 4 scenarios x 5 seeds + AF2
+  # 4 x 4 x 1 = 96) is present AND analysed by the geometry module (the autopilot's finalist definition, applied to the ledger). partial = complete or deep checks started;
+  # any = NO depth gate (explicit opt-out, never a default: the key is required). When fewer candidates qualify than cap + reserve, the pool lists only those and reports the
+  # exact shortfall; nothing lowers the bar silently. Depth never changes a gate, an axis, an order or a diversity cap. See docs/evidence_depth_selection_spec.md.
+  require_evidence_depth: complete          # [policy] complete | partial | any
+  evidence_depth:
+    profile: finalist                       # [policy] configs/predict.yaml profiles.<profile> defines the required rows
+    predict_config: configs/predict.yaml    # [policy] relative to the project root
+    not_applicable: []                      # [policy] [{predictor: af2_multimer_v3, model_id: <id>}] only for a receptor construct the predictor cannot take (autopilot.finalist_required lists such models as not_applicable); empty today
+  # cap per cluster (max_candidates_per_backbone_cluster) and reserve size come from configs/campaign.yaml [policy]; no family has guaranteed slots
+  # [convention 2026-10-16, user report] MAXIMUM PAIRWISE SEQUENCE IDENTITY among the designs of every selected list. The competition checks the similarity between a participant's
+  # OWN submitted sequences and they must satisfy a condition; the organisers' threshold and measure are NOT public (their public pages only say that designs must be unique), so
+  # this is a PROJECT CONVENTION: max 0.40 is the project owner's stated rule ("below 40 percent"), chosen BEFORE looking at which candidates it admits, and the project owner asked
+  # for the STRICTEST reading ("follow the strictest, keep the redundancy of my sequences low"): a pair is INCOMPATIBLE when ANY of two views flags it --
+  #   (i)  union identity > max (>= max when equal_is_incompatible is true). measure conservative_union = max(global alignment identity, ungapped best-offset identity), defined in
+  #        docs/pairwise_identity_spec.md (global: match 1, mismatch 0, gap -0.5 per gap position, most identical positions among optimal alignments, / longer length; ungapped:
+  #        best of offsets -3..+3, / shorter length). equal_is_incompatible (optional, default false = an identity exactly equal to max passes): [convention, USER DECISION 2026-10-18,
+  #        decision `adapt`: "below 40 percent", exactly 0.400 is NOT compatible] -- true makes the union view flag an identity equal to max like the local view does.
+  #   (ii) local-alignment view (local_view): an MMseqs2 all-vs-all search (easy-search -s <sensitivity> --min-seq-id 0 -e 100000) reports an alignment with identity >= max whose
+  #        coverage is >= min_coverage on the query OR the target side (a short shared window already counts: two designs that are 0.40 by view (i) can share 23 residues at 65 %).
+  #        backend mmseqs = the project's binary (configs/novelty.yaml tools.mmseqs); the constraint FAILS CLOSED (ConfigError, exit 2) when the tool is unavailable.
+  #        backend biopython = deterministic Smith-Waterman fallback for tests and tool-less environments (approximates MMseqs2, NOT the production setting).
+  #        `local_view: null` disables view (ii) explicitly (a warning is then written into ranking_report.json and readiness.json).
+  #        optional threads (default 2) and batch (candidates searched ahead of the greedy walk per MMseqs2 call, default 256) change speed only, not the selection.
+  # The final pool and the reserve are built so that EVERY pair among ranked + reserve satisfies both views; the lists are shorter (never relaxed silently) when too few compatible
+  # candidates exist. The key is REQUIRED: a missing/duplicated/invalid block is a ConfigError (exit 2); `max: null` disables the constraint EXPLICITLY (a warning is then written
+  # into ranking_report.json and readiness.json). Values must lie in (0, 1].
+  #   applies_to              lists the rule is enforced on: provisional, final (rank_selected), reserve (rank_reserve; also against the ranked list), exploratory
+  #   external_sequences_file null, or a CSV (column `sequence`) / FASTA / one-sequence-per-line file, relative to the project root, of sequences already committed by
+  #                           teammates: every selected list must also be compatible with them (counts and a file hash are reported, the sequences are never exported)
+  #   optimise                greedy-by-rank is not optimal: when the rule skipped candidates and a list stays short, a maximum-weight clique of the compatibility graph on the
+  #                           best `window` eligible candidates is solved (networkx for the relaxed bound, an exact cap-aware branch and bound for the cluster caps) with a
+  #                           wall-clock limit `time_limit_s`; the greedy list is the incumbent and the fall-back (never smaller than greedy).
+  #                           priority_*: pairwise_priority.tsv (candidates that would enlarge the largest compatible set); sensitivity_time_limit_s: exact table entries
+  #                           polish (optional, default false): after the clique solver, improve a list that has `cap` members by single swaps to better-ranked compatible candidates (higher total
+  #                           rank weight at the same size). OFF because it trades the reserve for rank quality (real what-if 2026-10-18: final mean pool position 222 -> 188, reserve 3 -> 0): the owner's call.
+  pairwise_identity:
+    max: 0.40                               # [convention] null disables; (0, 1]
+    measure: conservative_union             # conservative_union | global_alignment | ungapped_best_offset
+    applies_to: [provisional, final, reserve, exploratory]
+    local_view: {backend: mmseqs, min_coverage: 0.5, sensitivity: 8}     # [convention] null disables the local-alignment view; backend mmseqs | biopython
+    equal_is_incompatible: true             # [convention, user decision 2026-10-18] union view: an identity exactly equal to max (e.g. 0.400) is NOT compatible; false = it passes
+    external_sequences_file: null
+    optimise: {enabled: true, window: 300, time_limit_s: 120, priority_max_candidates: 2000, priority_time_limit_s: 60, sensitivity_time_limit_s: 10, polish: false}
+
+sensitivity:                                 # weight-sensitivity analysis of the convenience scalar and of the selected set
+  n_draws: 200
+  seed: 20261012
+  dirichlet_concentration: 20.0              # axis weights ~ Dirichlet(c * 1): larger c => closer to equal weights   [convention]
+  within_axis_jitter_sigma: 0.35             # multiplicative lognormal jitter of within-axis component weights         [convention]
+  top_k: [10, 20]
+  max_pool: 1000                             # [convention] the analysis covers the best N fully evaluated candidates of the baseline order (cost control:
+                                             # O(N^2) per draw); candidates outside it get a null selection frequency, never 0
+
+# ----------------------------------------------------------------------------------------------------- export
+export:
+  name_prefix: ""
+  # evaluations a candidate must have for candidates_ranked.csv (others stay in the review bundle with named blockers)
+  required_evaluations: [geometry_principal, independent_prediction, novelty_complete, format_decision, developability, mechanism_record]
+  min_principal_replicates: 3                # [convention] minimum evaluable replicates in the principal stratum to report a pass rate
+  second_predictor_required: false           # [policy] "where possible": reported, and a documented limitation is accepted
+  # terminal/format statuses that may be cleared. `unresolved`/missing can never be cleared; `plausible` is flagged as not documented.
+  terminal_statuses_allowed_for_cleared: [confirmed]
+  # ---------------------------------------------------------------------------------------------------------------------------------
+  # USER DECISION, DEFAULT OFF. This setting requires an explicit decision by the project owner.
+  # Context: the tested molecular form of Challenge 03 (initiator Met, tags/fusions, N/C-terminal chemistry, activation-assay material) is
+  # undocumented (reports/format_evidence.md; open organiser questions Q1, Q2, Q3, Q8 in reports/organizer_questions.md).
+  # When `enabled` is set to true, a candidate of a family whose decision record is `unresolved` + `exploratory_format_unresolved` can reach
+  # submission/candidates_ranked.csv ONLY IF ALL hold (nothing else is relaxed):
+  #   * rev_terminal_robustness == robust (terminal_robustness block) and every scenario in required_scenarios holds
+  #   * novelty axis computational_review_cleared (documented de novo origin, gen_known_ligand_input explicitly false, complete searches, rationale)
+  #   * gates 1-3 pass; family record not incompatible/retire/missing; allowed run stage; every usual export guard
+  # Every output keeps the flag FORMAT_UNRESOLVED_ACCEPTED_BY_USER; readiness.json never says 'ready'; the family status stays `unresolved`.
+  # To enable, set all three fields (the statement in your own words, plain descriptive text, copied verbatim into readiness.json, review
+  # sheets and methods.md, and subject to the export identity/directive scans: no names, e-mail, institution, paths, no instructions to reviewers):
+  #   acceptance_statement  >= 40 characters: which unresolved assumptions you accept, that they are NOT confirmed for Challenge 03, and what
+  #                         the exported candidates are taken to represent (no <...> spans, no TODO/TBD/PLACEHOLDER/LOREM, no capitalised FILL/EXAMPLE,
+  #                         no hidden or control characters; line breaks are collapsed to single spaces)
+  #   accepted_utc          UTC time of your decision, quoted: 'YYYY-MM-DDTHH:MM:SSZ' (or 'YYYY-MM-DD'); not in the future
+  #   enabled               true
+  # Also required when enabled: principal.predictor set explicitly (not null). A bare `accept_exploratory_format: true`, enabled with an
+  # empty statement/date, unknown keys, non-boolean `enabled` are REFUSED by rank and export (exit 2). Check an edit with `glp1r rank --check-config`
+  # (an invalid block makes every `rank` call, including the autopilot's, fail until it is fixed).
+  accept_exploratory_format:
+    enabled: false
+    acceptance_statement: ""
+    accepted_utc: ""
+    required_scenarios: [mature, met_extended]      # may add tag_adaptyv_cterm / tag_adaptyv_cterm_met to demand the 64-aa tail evidence
+    second_predictor_policy: report_only            # report_only | require_if_evaluated (block when a listed second predictor is conclusively partial/fragile)
+  novelty_search_statuses_allowed_for_cleared: [complete_no_significant_match, complete_informational_matches, complete_review]
+  review_bundle_max: 100
+  review_sheets_max_review_bundle: 40
+  identity_scan:                             # exported metadata is scanned for these (plus runtime-derived user/home/group names)
+    extra_strings: []
+    institution_patterns: [yale, mccleary, ycrc]
+    hostname_patterns: ['\br\d{3}u\d{2}n\d{2}\b']   # this cluster's compute/login node names (manifests and logs record them); the running host's own name is added at runtime
+    absolute_path_prefixes: ["/gpfs/", "/home/", "/vast/", "/scratch/", "/Users/", "/tmp/"]
+
+# ----------------------------------------------------------------------------------------------------- ledger collection
+ledger:
+  dev_contact_flag_min_fraction: 0.5         # [convention] a designed position counts as receptor-contact if it contacts in >= this fraction
+                                             # of ok active-state mature predictions (exempts contact hydrophobics from liability penalties)
+  extra_families: {}                         # {X_name: EXP}; X_<name> families are accepted by default
+  sources:                                   # evidence discovery (globs relative to the project root). Files in runs/*/tasks/*/ are gated by the task status.
+    designs:     {patterns: ["runs/*/tasks/*/candidates.tsv", "runs/*/tasks/*/candidates.jsonl"]}
+    lineages:    {patterns: ["runs/*/tasks/*/lineages.tsv", "runs/*/tasks/*/lineages.jsonl"]}
+    predictions: {patterns: ["runs/*/tasks/*/predictions.tsv", "runs/*/tasks/*/predictions.jsonl"]}
+    # `glp1r evaluate geometry --out DIR` writes DIR/geom_structures.tsv (+ DIR/mechanism/<cand_id>.json); a producer directory with DONE/FAILED/manifest
+    # records is only used if it finished with exit code 0 and its manifest input hashes still match (like task directories)
+    geometry:    {patterns: ["runs/*/tasks/*/geometry*.tsv", "runs/*/metrics/geometry*.tsv", "runs/*/tasks/*/geom_structures*.tsv", "runs/*/metrics/**/geom_structures*.tsv", "ledger/evidence/**/geom_structures*.tsv"], key: [prediction_id], prefixes: [geom_, pred_, res_]}
+    mechanism:   {patterns: ["runs/*/tasks/*/mechanism/*.json", "runs/*/metrics/**/mechanism/*.json", "ledger/evidence/**/mechanism/*.json"]}
+    early_filter: {patterns: ["runs/*/tasks/*/early_filter*.tsv", "runs/*/metrics/early_filter*.tsv", "runs/*/metrics/**/early_filter*.tsv"], key: [lineage_id, cand_id], prefixes: [geom_]}
+    # `glp1r novelty run --out DIR` writes DIR/novelty_results.tsv (columns cand_id + nov_*); put DIR anywhere matched below
+    novelty:     {patterns: ["runs/*/novelty/**/novelty_results.tsv", "runs/*/tasks/*/novelty_results.tsv", "runs/*/tasks/*/novelty/**/novelty_results.tsv", "ledger/evidence/**/novelty_results.tsv"], key: [cand_id], prefixes: [nov_]}
+    clusters:    {patterns: ["runs/*/clusters/*.tsv", "ledger/evidence/clusters*.tsv"], key: [cand_id], prefixes: [clu_]}
+    review:      {patterns: ["ledger/evidence/review*.tsv"], key: [cand_id], prefixes: [rev_ann_]}
+
+# ----------------------------------------------------------------------------------------------------- developability
+# Sequence-level liability scan parameters (all screening conventions; see developability.PARAM_DOC). Overrides of
+# developability.DevParams defaults go under `params`; unknown keys are an error.
+developability:
+  params: {}

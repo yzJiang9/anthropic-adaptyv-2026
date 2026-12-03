@@ -1,0 +1,19 @@
+{
+  "content_type": "chemical/x-cif",
+  "fetched_by": "glp1r_design.fetch_structures",
+  "final_url": "https://files.rcsb.org/download/9MZE.cif",
+  "http_status": 200,
+  "note": "RCSB mmCIF for 9MZE, saved untouched (never edited)",
+  "response_headers": {
+    "Content-Length": "231174",
+    "Content-Type": "chemical/x-cif",
+    "Date": "Tue, 13 Oct 2026 03:11:40 GMT",
+    "ETag": "\"d01db73d41604947e970a79d51ccd1fb-enc\"",
+    "Last-Modified": "Sat, 18 Apr 2026 04:59:35 GMT"
+  },
+  "retrieved_utc": "2026-10-13T03:11:40Z",
+  "saved_untouched": true,
+  "sha256": "224f86dca9a931ed4fe30303930f922337c4fd6bd859f96dfc7789db803a4de8",
+  "size_bytes": 998185,
+  "source_url": "https://files.rcsb.org/download/9MZE.cif"
+}

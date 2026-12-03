@@ -1,0 +1,19 @@
+{
+  "content_type": "chemical/x-cif",
+  "fetched_by": "glp1r_design.fetch_structures",
+  "final_url": "https://files.rcsb.org/download/6VCB.cif",
+  "http_status": 200,
+  "note": "RCSB mmCIF for 6VCB, saved untouched (never edited)",
+  "response_headers": {
+    "Content-Length": "236992",
+    "Content-Type": "chemical/x-cif",
+    "Date": "Tue, 13 Oct 2026 03:00:06 GMT",
+    "ETag": "\"cbbb0cfeefa911e863579ccdea650b6e-enc\"",
+    "Last-Modified": "Mon, 22 Sep 2025 00:41:41 GMT"
+  },
+  "retrieved_utc": "2026-10-13T03:00:07Z",
+  "saved_untouched": true,
+  "sha256": "961390cde7884abe281671dd7234870a433789f497753c236cb36f58a4bc46f6",
+  "size_bytes": 1122567,
+  "source_url": "https://files.rcsb.org/download/6VCB.cif"
+}

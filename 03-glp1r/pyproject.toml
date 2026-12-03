@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "glp1r-design"
+version = "0.1.0"
+description = "Computational campaign pipeline for de novo GLP1R agonist hypotheses (Anthropic x Adaptyv 2026, Challenge 03)"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy",
+  "scipy",
+  "pandas",
+  "pyarrow",
+  "gemmi",
+  "biotite",
+  "biopython",
+  "PyYAML",
+  "requests",
+  "tabulate",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+glp1r = "glp1r_design.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+  "slow: tests that need large fixtures or network (skipped by default)",
+]

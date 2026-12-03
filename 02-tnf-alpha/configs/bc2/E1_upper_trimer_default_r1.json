@@ -1,0 +1,39 @@
+{
+  "targets": [
+    {
+      "name": "hTNF",
+      "target_path": "/gpfs/gibbs/pi/gerstein/yj329/TNF-alpha/configs/bc2/targets/human_trimer_ABC.pdb",
+      "chains": "A,B,C",
+      "hotspots": "A87,A90,B32,B147"
+    },
+    {
+      "name": "mTNF",
+      "target_path": "/gpfs/gibbs/pi/gerstein/yj329/TNF-alpha/configs/bc2/targets/mouse_trimer_ABC.pdb",
+      "chains": "A,B,C",
+      "hotspots": "A86,A89,B32,B146"
+    }
+  ],
+  "modality": "binder",
+  "binder_lengths": [
+    70,
+    100
+  ],
+  "min_plddt_refine": 0.65,
+  "min_iptm_anneal": 0.5,
+  "min_iptm_harden": 0.5,
+  "min_plddt_mutate": 0.65,
+  "min_iptm_mutate": 0.5,
+  "min_iptm_final": 0.6,
+  "min_monomer_plddt_final": 0.7,
+  "min_hotspot_contact_final": 0.5,
+  "save_design_trajectory": true,
+  "min_receptor_chains_contacted_final": 2,
+  "number_of_final_designs": 100,
+  "max_trajectories": 600,
+  "campaign_name": "bc2_E1_upper_trimer_default_r1",
+  "project_folder": "/gpfs/gibbs/pi/gerstein/yj329/TNF-alpha/designs_raw/bc2_E1_upper_trimer_default_r1",
+  "aa_bias": {
+    "C": 0
+  },
+  "campaign_seed": 628513425
+}

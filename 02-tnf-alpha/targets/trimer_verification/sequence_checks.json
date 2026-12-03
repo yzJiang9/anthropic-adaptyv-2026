@@ -1,0 +1,426 @@
+{
+  "human": {
+    "species": "human",
+    "pdb": "1TNF",
+    "entity_length": 157,
+    "entity_sequence_equals_official": false,
+    "entity_vs_official_differences(mature_pos, entity_aa, official_aa)": [
+      [
+        143,
+        "L",
+        "D"
+      ]
+    ],
+    "entity_vs_official_differences_mature_numbering_note": "label_seq_id == mature_position (entity position 1 = official residue 1; checked by SIFTS offset below)",
+    "uniprot_offset_derived_from_sequences": 76,
+    "sifts_aligned_region": {
+      "entity_beg_seq_id": 1,
+      "length": 157,
+      "ref_beg_seq_id": 77
+    },
+    "sifts_offset_consistent": true,
+    "rcsb_conflict_count": 1,
+    "rcsb_mutation_count": 0,
+    "rcsb_deletion_count": 0,
+    "rcsb_insertion_count": 0,
+    "rcsb_artifact_monomer_count": 0,
+    "rcsb_entity_pdbx_mutation": null,
+    "rcsb_entity_fragment": null,
+    "pdbx_seq_one_letter_code_can_equals_entity": true,
+    "struct_ref_seq_dif_records_in_mmcif": {
+      "align_id": [
+        "1",
+        "2",
+        "3"
+      ],
+      "pdbx_pdb_id_code": [
+        "1TNF",
+        "1TNF",
+        "1TNF"
+      ],
+      "mon_id": [
+        "ASP",
+        "ASP",
+        "ASP"
+      ],
+      "pdbx_pdb_strand_id": [
+        "A",
+        "B",
+        "C"
+      ],
+      "seq_num": [
+        "45",
+        "45",
+        "45"
+      ],
+      "pdbx_pdb_ins_code": [
+        null,
+        null,
+        null
+      ],
+      "pdbx_seq_db_name": [
+        "UNP",
+        "UNP",
+        "UNP"
+      ],
+      "pdbx_seq_db_accession_code": [
+        "P01375",
+        "P01375",
+        "P01375"
+      ],
+      "db_mon_id": [
+        "LEU",
+        "LEU",
+        "LEU"
+      ],
+      "pdbx_seq_db_seq_num": [
+        "219",
+        "219",
+        "219"
+      ],
+      "details": [
+        "conflict",
+        "conflict",
+        "conflict"
+      ],
+      "pdbx_auth_seq_num": [
+        "45",
+        "45",
+        "45"
+      ],
+      "pdbx_ordinal": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "per_chain": {
+      "A": {
+        "atom_vs_seqres_mismatches": [],
+        "atom_vs_official_mismatches": [
+          [
+            143,
+            "L",
+            "D"
+          ]
+        ],
+        "n_modelled": 152
+      },
+      "B": {
+        "atom_vs_seqres_mismatches": [],
+        "atom_vs_official_mismatches": [
+          [
+            143,
+            "L",
+            "D"
+          ]
+        ],
+        "n_modelled": 152
+      },
+      "C": {
+        "atom_vs_seqres_mismatches": [],
+        "atom_vs_official_mismatches": [
+          [
+            143,
+            "L",
+            "D"
+          ]
+        ],
+        "n_modelled": 152
+      }
+    },
+    "nonstandard_monomers_per_rcsb": 0,
+    "unmodelled_residue_cross_check": {
+      "A": {
+        "gemmi": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "rcsb_api": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "mmcif": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "remark465": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "all_agree": true,
+        "partial_gemmi": [
+          6
+        ],
+        "partial_rcsb_api": [
+          6
+        ]
+      },
+      "B": {
+        "gemmi": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "rcsb_api": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "mmcif": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "remark465": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "all_agree": true,
+        "partial_gemmi": [
+          6
+        ],
+        "partial_rcsb_api": [
+          6
+        ]
+      },
+      "C": {
+        "gemmi": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "rcsb_api": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "mmcif": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "remark465": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "all_agree": true,
+        "partial_gemmi": [
+          6
+        ],
+        "partial_rcsb_api": [
+          6
+        ]
+      }
+    }
+  },
+  "mouse": {
+    "species": "mouse",
+    "pdb": "2TNF",
+    "entity_length": 156,
+    "entity_sequence_equals_official": true,
+    "entity_vs_official_differences(mature_pos, entity_aa, official_aa)": [],
+    "entity_vs_official_differences_mature_numbering_note": "label_seq_id == mature_position (entity position 1 = official residue 1; checked by SIFTS offset below)",
+    "uniprot_offset_derived_from_sequences": 79,
+    "sifts_aligned_region": {
+      "entity_beg_seq_id": 1,
+      "length": 156,
+      "ref_beg_seq_id": 80
+    },
+    "sifts_offset_consistent": true,
+    "rcsb_conflict_count": 0,
+    "rcsb_mutation_count": 0,
+    "rcsb_deletion_count": 0,
+    "rcsb_insertion_count": 0,
+    "rcsb_artifact_monomer_count": 0,
+    "rcsb_entity_pdbx_mutation": null,
+    "rcsb_entity_fragment": "RESIDUES 80-235",
+    "pdbx_seq_one_letter_code_can_equals_entity": true,
+    "struct_ref_seq_dif_records_in_mmcif": null,
+    "per_chain": {
+      "A": {
+        "atom_vs_seqres_mismatches": [],
+        "atom_vs_official_mismatches": [],
+        "n_modelled": 148
+      },
+      "B": {
+        "atom_vs_seqres_mismatches": [],
+        "atom_vs_official_mismatches": [],
+        "n_modelled": 148
+      },
+      "C": {
+        "atom_vs_seqres_mismatches": [],
+        "atom_vs_official_mismatches": [],
+        "n_modelled": 148
+      }
+    },
+    "nonstandard_monomers_per_rcsb": 0,
+    "unmodelled_residue_cross_check": {
+      "A": {
+        "gemmi": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "rcsb_api": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "mmcif": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "remark465": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "all_agree": true,
+        "partial_gemmi": [],
+        "partial_rcsb_api": []
+      },
+      "B": {
+        "gemmi": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "rcsb_api": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "mmcif": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "remark465": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "all_agree": true,
+        "partial_gemmi": [],
+        "partial_rcsb_api": []
+      },
+      "C": {
+        "gemmi": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "rcsb_api": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "mmcif": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "remark465": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "all_agree": true,
+        "partial_gemmi": [],
+        "partial_rcsb_api": []
+      }
+    }
+  }
+}

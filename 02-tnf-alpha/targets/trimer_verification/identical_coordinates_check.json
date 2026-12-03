@@ -1,0 +1,20 @@
+{
+  "human": {
+    "species": "human",
+    "n_atoms_sharing_rounded_xyz_across_chains": 0,
+    "min_interchain_heavy_atom_distance_A": {
+      "A-B": 2.50628829147806,
+      "A-C": 2.6949962894223045,
+      "B-C": 2.4777477676309174
+    }
+  },
+  "mouse": {
+    "species": "mouse",
+    "n_atoms_sharing_rounded_xyz_across_chains": 0,
+    "min_interchain_heavy_atom_distance_A": {
+      "A-B": 2.5529365444522925,
+      "A-C": 2.396817473234037,
+      "B-C": 2.6531177885649955
+    }
+  }
+}

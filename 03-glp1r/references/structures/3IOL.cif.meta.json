@@ -1,0 +1,19 @@
+{
+  "content_type": "chemical/x-cif",
+  "fetched_by": "glp1r_design.fetch_structures",
+  "final_url": "https://files.rcsb.org/download/3IOL.cif",
+  "http_status": 200,
+  "note": "RCSB mmCIF for 3IOL, saved untouched (never edited)",
+  "response_headers": {
+    "Content-Length": "45111",
+    "Content-Type": "chemical/x-cif",
+    "Date": "Tue, 13 Oct 2026 03:01:37 GMT",
+    "ETag": "\"f24fb34ccad6cf4898d7367ce61795c6-enc\"",
+    "Last-Modified": "Mon, 22 Sep 2025 00:08:08 GMT"
+  },
+  "retrieved_utc": "2026-10-13T03:01:37Z",
+  "saved_untouched": true,
+  "sha256": "a1ad1ac413318521c4b7210d908b750685f6a9078b3ae2b0f673361595bbf3fa",
+  "size_bytes": 179329,
+  "source_url": "https://files.rcsb.org/download/3IOL.cif"
+}

@@ -1,0 +1,92 @@
+# PROD stage 2 of the staged variant for A_ext_peptide_40_50: extend each accepted stage-1 tip of 20261013_smoke_011 (n=4) with BoltzGen design_insertions
+# Hypothesis (a computational hypothesis, not a result): a tip that enters the pocket N-terminus-first can be extended toward the ECD groove so that the whole chain passes the full early filter
+# Measurement: full-filter acceptance of stage-2 backbones per accepted tip and per diffusion sample, compared with single-stage lineages on equal numbers of independent root lineages
+# Provenance: the file input of every task is a BACKBONE GENERATED IN THIS CAMPAIGN (stage 1, receptor-only conditioning), copied into the task directory with its sha256; parent lineage and tip sequence are recorded in optimization_steps.
+recipe_id: prod_tip_stage2_pep2_a
+stage: prod
+role: generation
+family: A_ext_peptide_40_50
+backend: boltzgen
+n_tasks_target: 4
+designs_per_task: 32
+seeds:
+  policy: hash
+  base: 91500
+resources:
+  job_class: gpu_standard
+  time: 04:00:00
+  mem: 24G
+  cpus: 4
+  option: lab_rtx3090
+inputs:
+  receptor_cif: data/processed/structures/6X18_active/design_crop.cif
+  regions: data/processed/structures/6X18_active/regions.json
+  residue_map: data/processed/structures/6X18_active/residue_map.tsv
+  crop_json: data/processed/structures/6X18_active/crop.json
+prepare_command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate prepare-task --task-dir .'
+command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate run-task --task-dir .
+
+  '
+expected_outputs:
+- candidates.tsv
+- lineages.tsv
+- early_filter.tsv
+- task_result.json
+scheduling:
+  max_in_flight: 4
+  active: true
+  submit_mode: single
+description: 'PRODUCTION stage 2 (PEP2): extend every accepted tip of 20261013_smoke_011 (smoke_tip_stage1_localcrop) with A_ext_peptide_40_50 chains; 32 extension
+  samples per tip (~1 GPU-h per task); inactive until the stage is advanced'
+hypothesis: a tip that enters the pocket N-terminus-first can be extended toward the ECD groove so that the whole chain passes the full early filter
+measurement: full-filter acceptance of stage-2 backbones per accepted tip and per diffusion sample, compared with single-stage lineages on equal numbers of independent
+  root lineages
+params:
+  model_id: 6X18_active
+  crop: design_crop
+  protocol: protein-anything
+  variant: staged_stage2
+  length:
+    choices:
+    - 12
+  tip:
+    k_choices:
+    - 8
+    ss_choices:
+    - unspecified
+  anchor:
+    ss_choices:
+    - unspecified
+    - helix
+    len:
+    - 8
+    - 12
+  hotspots:
+    anchor:
+      set: anchor_core
+      tiers:
+      - measured_function
+      - observed_contact
+      n:
+      - 4
+      - 8
+  not_binding:
+    exterior_membrane: true
+  inverse_fold_num_sequences: 2
+  diffusion_batch_size: 8
+  budget: 10
+  early_filter:
+    overrides: {}
+  on_missing_filter: stop_after_design
+  stage2:
+    parent_run: 20261013_smoke_011
+    parent_recipe: smoke_tip_stage1_localcrop
+    extension_len:
+      choices:
+      - 30
+      - 32
+      - 34
+      - 36
+    extension_ss_choices:
+    - unspecified
+    - helix

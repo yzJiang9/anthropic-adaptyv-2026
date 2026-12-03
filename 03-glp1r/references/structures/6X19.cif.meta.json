@@ -1,0 +1,19 @@
+{
+  "content_type": "chemical/x-cif",
+  "fetched_by": "glp1r_design.fetch_structures",
+  "final_url": "https://files.rcsb.org/download/6X19.cif",
+  "http_status": 200,
+  "note": "RCSB mmCIF for 6X19, saved untouched (never edited)",
+  "response_headers": {
+    "Content-Length": "266588",
+    "Content-Type": "chemical/x-cif",
+    "Date": "Tue, 13 Oct 2026 02:59:57 GMT",
+    "ETag": "\"dae6357ec28e8e0dec53ce0abdbe7727-enc\"",
+    "Last-Modified": "Mon, 22 Sep 2025 00:45:59 GMT"
+  },
+  "retrieved_utc": "2026-10-13T02:59:57Z",
+  "saved_untouched": true,
+  "sha256": "cbbd8cc53559b464974059695c3dfe13c0d3e9c54fcb8fe22462529fa4dcd123",
+  "size_bytes": 1173076,
+  "source_url": "https://files.rcsb.org/download/6X19.cif"
+}

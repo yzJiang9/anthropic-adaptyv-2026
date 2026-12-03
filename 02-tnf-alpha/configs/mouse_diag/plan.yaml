@@ -1,0 +1,87 @@
+# Track "mouse" - analysis plan (PRE-REGISTRATION). Written BEFORE any factor run; sha256 + UTC time are recorded in work/mouse_diag/plan.sha256.
+# Nothing below may be changed after results exist; additions go in a new file plan_addendum_<n>.yaml with the reason and the time.
+track: mouse
+purpose: >
+  Diagnose why the campaign's mouse-TNF evidence is unusable as a gate (AF2-multimer gives ipSAE 0 for all 3 public mouse binders; Boltz-2 gives ipSAE 0.62-0.90
+  for 8 of the 9 public human-binders that do not bind mouse), by changing ONE protocol factor at a time and measuring recovery of positives AND false positives.
+  A negative or null result is a valid result. No threshold is tuned to make anything pass.
+data_policy: >
+  The 14 sequences are PUBLIC CALIBRATION sequences (tables/cal2_designs.tsv). They are never design starting points and never candidates. Nothing produced here
+  enters tables/af2mm_*.tsv, tables/*_predictions.tsv or the unified candidate table.
+
+set:
+  file: tables/mouse_diag_set.tsv            # built by scripts/mouse_diag/make_set.py
+  POS:   "3 sequences with mouse_call == binder (mouse KD 66-297 nM)"
+  NEG9:  "9 sequences with label == binder (bind human) and mouse_call == non_binder"
+  DECOY: >
+    2 sequences with label == non_binder and mouse_call == non_binder, chosen as the two with the highest baseline Boltz-2 HUMAN ipSAE in tables/cal2_predictions.tsv
+    (cal_3d7858b1851a 0.722, cal_cd36f8ad7957 0.593). The criterion uses the human score only. They check whether a factor merely raises every score.
+  label_caveat: >
+    The mouse call comes from Twist SPR (design-Fc captured, TNF titrated 4.1-1000 nM). The 3 positives are the strongest human binders of their family and their
+    Twist mouse KD is 2.2-6.1 x their Twist human KD. A negative whose human Twist KD is weak or undetected would be a mouse non-binder even with an identical
+    binding mode. Informativeness of each negative (informative / borderline / uninformative) is stored in the set table (rule in make_set.py, fixed before runs)
+    and is used ONLY for a descriptive sensitivity analysis, never for the pre-registered decisions.
+
+metrics:
+  ipsae: "ipsae_binder_to_target (Dunbrack d0res, PAE cutoff 10 A, binder residues aligned, scored on pooled chains A,B,C), scripts/pilot/trimer_metrics.py"
+  interface_pae: "median PAE over binder-target residue pairs with CB-CB <= 8 A, both directions pooled (interface_pae_median)"
+  threshold_fixed_in_advance: {ipsae_min: 0.50, interface_pae_max_A: 8.0}          # given by the task owner; NOT tuned
+  design_level_score: "mean over the replicates of one design/species/protocol (AF2: models; Boltz-2: diffusion samples; one sample: that run)"
+  PASS: "mean ipSAE >= 0.50 AND mean interface PAE <= 8.0 A"                          # primary
+  PASS_ALL: "every replicate passes (robust); PASS_ANY: at least one replicate passes (lenient, diagnostic only, never used for a decision)"
+  endpoints:
+    - "R   = number of the 3 POS designs that PASS on MOUSE"
+    - "FP  = number of the 9 NEG9 designs that PASS on MOUSE (FP_decoy for the 2 decoys)"
+    - "AUC = POS vs NEG9, score = design-level mean ipSAE; exact one-sided permutation p over C(12,3)=220 labelings; ANECDOTAL (n = 3 x 9)"
+    - "mean ipSAE shift of POS and of NEG9 relative to the baseline of the same predictor"
+    - "human control (same sequences, same factor): mean ipSAE shift of the 12 human binders, pass counts for the 12 binders and the 2 decoys"
+    - "species mirroring: Spearman rho of mouse vs human design-level ipSAE over the 14 sequences (diagnostic)"
+    - "sensitivity: AUC / FP restricted to the negatives whose label is informative or borderline (descriptive only)"
+
+baselines:
+  boltz: >
+    Boltz-2 2.2.1, single-sequence trimer (msa: empty for target and binder), forced template targets/prepared/<species>_trimer.cif (force: true, threshold 2),
+    seed 1, recycling_steps 3, sampling_steps 200, diffusion_samples 1, --no_kernels. Reference values: the existing cal2 run (tables/cal2_predictions.tsv, job 12193268/12193269),
+    re-run here through the factor pipeline (B0_s1) to prove that the pipeline reproduces it, plus seeds 2 and 3 as the NOISE FLOOR of every metric.
+  af2: >
+    AF2-multimer v3 via scripts/validate/af2_multimer_check.py, fused_template, models 1 and 2, recycles 3, seed 0 (tables/af2mm_af2_cal2.tsv); a seed-1 re-run (A0_s1)
+    checks whether the seed matters at all (dropout is off, no MSA).
+  expected_baseline_from_saved_files:      # computed from the saved tables before any factor run (scripts/mouse_diag/mdiag_lib.py, mean over replicates, PASS rule above)
+    boltz_cal2: {R: 2, FP: 8, FP_decoy: 1, AUC: 0.5185, mouse_ipsae_pos: 0.5764, mouse_ipsae_neg9: 0.695}
+    af2_cal2:   {R: 0, FP: 0, FP_decoy: 0, AUC: 0.3889, mouse_ipsae_pos: 0.0, mouse_ipsae_neg9: 0.0728}
+
+factors:                       # ONE factor at a time; everything else = baseline. Human control = same factor on the human target.
+  boltz2:
+    B1:  "target-side MSA for the TNF entity only (MMseqs2 vs Swiss-Prot + PDB seqres, species-specific query); binder msa: empty; template unchanged (baseline)"
+    B2:  "other template: mouse = 7KP7 chains A-C (receptor-bound mouse TNF, receptor removed); human control = 9BN7 chains A-C (VNAR removed); binder never templated"
+    B3:  "no template (templates block removed)"
+    B4a: "recycling_steps 10 (baseline 3)"
+    B4b: "sampling_steps 500 (baseline 200)"
+    B5:  "diffusion_samples 5 (baseline 1): design-level MEAN and WORST sample reported"
+    B6a: "template force: false (template as input feature only, no steering potential)"
+    B6b: "template force: true, threshold 5 A (baseline 2 A)"
+    B6c: "template force: true, threshold 10 A"
+  af2:
+    A1:  "mode chains_template (three separate chains, intra-chain template) instead of fused_template"
+    A2:  "other template: mouse = 7KP7 trimer, human control = 9BN7 trimer (fused_template, otherwise baseline)"
+    A3:  "recycles 12 (baseline 3)"
+    A4:  "target-side MSA (copy of the checker; only if it can be added without touching the original checker's behaviour)"
+    A5:  "EXTRA, not in the assigned list: models 1-5 instead of 1,2 (does any AF2 model ever recover a mouse positive?)"
+
+decision_rules:
+  screening: "each factor is run once (seed 1 / seed 0). Its endpoints are compared with the baseline of the same predictor AND with the range over baseline seeds."
+  IMPROVES_RECOVERY: >
+    R_f >= R_0 + 1  AND  FP_f <= FP_0 (no rise)  AND  AUC_f >= AUC_0  AND  mean-ipSAE shift of the human control binders <= +0.10
+    AND the effect lies outside the baseline seed range (Boltz) -> then it must be CONFIRMED (below) before it is called an improvement.
+  IMPROVES_SPECIFICITY: "FP_f <= FP_0 - 2 AND R_f >= R_0 AND human control shift <= +0.10 AND outside the baseline seed range; also needs confirmation"
+  INFLATES_ALL_SCORES: "mean ipSAE of NEG9 rises by >= 0.10 together with POS (or the human control binders rise by >= 0.10)"
+  DEGRADES: "R_f < R_0 or AUC_f < AUC_0 - 0.15"
+  NO_DETECTABLE_CHANGE: "none of the above"
+  confirmation: "a factor that screens as IMPROVES_* is re-run with two further seeds (Boltz seeds 2,3; AF2 seed 1 and models 3-5 if the seed is inert); it counts only if the improvement holds in the pooled replicates"
+  multiplicity: "about 14 factor variants are screened on 3 positives: even a perfect AUC (p = 1/220) is not significant after correction. Say so."
+  combination: "at most ONE combination of the two best individually CONFIRMED factors, labelled as such. If fewer than two factors are confirmed, no combination is run."
+  forbidden: "best-single-run ranking, tuning the 0.50 / 8 A thresholds, dropping inconvenient designs, using the label-informativeness stratum to choose a protocol"
+
+recommendation_rule: >
+  Mouse evidence stays labelled 'structural compatibility / uncertain' unless a factor is CONFIRMED to raise recovery without a comparable rise in false positives
+  and without inflating the human control. Even then it is a pose-compatibility signal for sequences of the positives' family, not an affinity or cross-reactivity prediction.

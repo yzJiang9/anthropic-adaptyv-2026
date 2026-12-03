@@ -1,0 +1,36 @@
+# Python / OS
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+
+# Not published (owner's decision): review/audit documents and review-named code, tests, agent prompts
+*review*
+tests/
+test_*.py
+*_test.py
+conftest.py
+
+# Local narrative report templates
+/02-tnf-alpha/scripts/campaign/write_final_report.py
+/02-tnf-alpha/scripts/epitopes/14_build_report.py
+/02-tnf-alpha/scripts/ph/s10_make_report.py
+/02-tnf-alpha/scripts/shortlist/make_report.py
+
+# Local competition submission validators
+/02-tnf-alpha/scripts/submission_package_20261011/validate_package.py
+/05-pmhc/scripts/validate_submission.py
+
+# Local submission packaging tools and report templates
+/01-egfr/scripts/r4_finalize.py
+/01-egfr/scripts/r5_finalize.py
+/02-tnf-alpha/scripts/campaign/make_submission.py
+/02-tnf-alpha/scripts/mouse_diag/make_appendix.py
+/02-tnf-alpha/scripts/next_round/build_manifest.py
+/02-tnf-alpha/scripts/next_round/build_submission_draft.py
+/02-tnf-alpha/scripts/submission_package_20261011/
+/03-glp1r/scripts/evidence_depth_export_inspect.py
+/04-tfr1/final/cards_job.sbatch
+/04-tfr1/final/novelty/build_deliverables.py
+/05-pmhc/scripts/build_submission.py
+/05-pmhc/scripts/make_package_inputs.py

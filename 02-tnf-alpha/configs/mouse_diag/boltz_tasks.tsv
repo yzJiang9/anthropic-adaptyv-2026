@@ -1,0 +1,13 @@
+tag	kind	factor	level	seed	recycling	sampling	samples	inputs	n_yaml
+mdiag_b0_s1	boltz	B0	baseline seed 1 (reproduction of cal2)	1	3	200	1	work/mouse_diag/inputs/mdiag_b0_s1	28
+mdiag_b0_s2	boltz	B0	baseline seed 2 (noise floor)	2	3	200	1	work/mouse_diag/inputs/mdiag_b0_s2	28
+mdiag_b0_s3	boltz	B0	baseline seed 3 (noise floor)	3	3	200	1	work/mouse_diag/inputs/mdiag_b0_s3	28
+mdiag_b1_msa	boltz	B1	target-side MSA (Swiss-Prot+PDB, MMseqs2)	1	3	200	1	work/mouse_diag/inputs/mdiag_b1_msa	28
+mdiag_b2_tpl	boltz	B2	template 7KP7 (mouse) / 9BN7 (human control)	1	3	200	1	work/mouse_diag/inputs/mdiag_b2_tpl	28
+mdiag_b3_notpl	boltz	B3	no template	1	3	200	1	work/mouse_diag/inputs/mdiag_b3_notpl	28
+mdiag_b4a_rec10	boltz	B4a	recycling_steps 10	1	10	200	1	work/mouse_diag/inputs/mdiag_b4a_rec10	28
+mdiag_b4b_steps500	boltz	B4b	sampling_steps 500	1	3	500	1	work/mouse_diag/inputs/mdiag_b4b_steps500	28
+mdiag_b5_ds5	boltz	B5	diffusion_samples 5	1	3	200	5	work/mouse_diag/inputs/mdiag_b5_ds5	28
+mdiag_b6a_forcefalse	boltz	B6a	template force false	1	3	200	1	work/mouse_diag/inputs/mdiag_b6a_forcefalse	28
+mdiag_b6b_thr5	boltz	B6b	template threshold 5 A	1	3	200	1	work/mouse_diag/inputs/mdiag_b6b_thr5	28
+mdiag_b6c_thr10	boltz	B6c	template threshold 10 A	1	3	200	1	work/mouse_diag/inputs/mdiag_b6c_thr10	28

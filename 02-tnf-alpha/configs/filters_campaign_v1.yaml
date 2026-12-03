@@ -1,0 +1,26 @@
+# Campaign (phase 2) filter configuration, version campaign-v1. Supersedes configs/filters.yaml (0.1-pilot) for the formal design campaign.
+# Provenance labels: official | project_choice | data_descriptive (computed on public experimental data, n small, NOT a calibration).
+# Thresholds are project choices; they were not tuned on the final candidates (fixed in reports/selection_rules_v1.md before the final checks).
+filter_version: "campaign-v1"
+created_utc: "2026-10-08T05:30:00Z"
+evidence_table: "scripts/campaign/evidence_table.py (tables/unified_candidates.tsv); thresholds in this file are implemented in scripts/campaign/final_select.py"
+
+screen_for_validation:      # which generated designs went on to full-trimer Boltz-2 / AF2 (scripts/campaign/select_for_boltz.py, autopilot)
+  boltzgen_pass_filters_or_composition_waiver: {value: true, provenance: project_choice}
+  boltz2_human_or_mouse_support_for_af2: {ipsae_min: 0.30, interface_pae_max_A: 10.0, provenance: project_choice}
+
+gates:                      # selection_rules_v1
+  G1_sequence: {alphabet: ACDEFGHIKLMNPQRSTVWY, length: [70, 100], no_cys: true, unique: true, not_target: true, provenance: "official alphabet/uniqueness; length and no-Cys project_choice"}
+  G2_af2_human: {models: 2, min_model_ipsae: 0.65, mean_interface_pae_max_A: 7.0, provenance: "project_choice; data_descriptive: AF2 max-ipSAE AUC 0.93 on 12 vs 16 public sequences (worst-model 0.78)"}
+  G3_boltz_human_seeds: {min_runs: 2, min_ipsae_all_runs: 0.30, median_ipsae_min: 0.50, provenance: project_choice}
+  G4_pose_human: {max_pairwise_binder_ca_rmsd_A: 2.0, pairs: "AF2 m1 / AF2 m2 / Boltz-2, C3-aware", provenance: project_choice}
+  G5_af2_seed_replicate: {seed1_min_ipsae: 0.50, provenance: project_choice}
+  G6_structure_quality: {min_cross_chain_heavy_dist_A: 1.5, or: "relaxed pose stable (binder displacement small, >=80% contacts kept)", provenance: project_choice}
+  G7_developability: {his_tag_mimic: ">=4 His in 8 residues or HHH -> fail", nglyc_sequon: "N-X-S/T, X != P -> fail", longest_low_complexity_run_max: 12, max_kd19_window: 1.6, provenance: project_choice}
+  G8_novelty: {best_sequence_identity_max: 0.30, scope: "local databases only (novelty/db/PROVENANCE.txt); no claim of official approval", provenance: "official blog standard (stricter reading), project implementation"}
+
+not_gates:                  # reported, never used as pass/fail
+  mouse_ipsae: "AF2 missed 3/3 and Boltz-2 flagged 8/9 mouse non-binders among the public sequences (AUC 0.39 / 0.52): structural compatibility only"
+  ph_scores: "PROPKA P / APBS A are uncalibrated diagnostics (controls: AUC A 0.57, B 0.43, P 0.67); pH state is 'unresolved' unless the multi-conformer check says otherwise"
+
+ranking: {weights: {ph_state: 0.40, mouse_structural_compatibility: 0.35, human_strength: 0.25}, diversity: {max_per_root_lineage: 3, two_root_cap: 8, identity_max: 0.85, structure_cluster_cap: 6}, rules_file: "reports/selection_rules_v1.md"}

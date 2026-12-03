@@ -1,0 +1,51 @@
+# GLP1R campaign master configuration (Anthropic x Adaptyv 2026, Challenge 03).
+# Campaign settings. A null resource limit leaves the scheduler limit in effect.
+# (never interpret null as zero). All fields are overridable per run through run configs.
+campaign:
+  name: glp1r_adaptyv_2026_challenge03
+  execution_mode: full_campaign
+  gpu_hour_limit: null            # no user-imposed limit; resource accounting is for reproducibility only
+  gpu_count_limit: null           # actual permitted scheduler access determines concurrency
+  generated_candidate_limit: null # batch sizes are adjustable, never campaign ceilings
+  require_approval_to_scale: false
+  automatic_external_submission: false
+  molecule_class: protein
+  participant_track: 2            # Track 2 team entry.
+  target_final_candidates: 15     # Project allocation within the shared 20-entry team limit.
+  final_candidates_allowed_range: [20, 40]
+  reserve_target: 10              # eligible reserve list size to maintain (best effort)
+  max_candidates_per_backbone_cluster: 2
+  generation_freeze_hours_before_deadline: 24   # adjustable internal scheduling assumption, record any change
+
+deadline:
+  aoe: "2026-10-25T23:59:00-12:00"
+  utc: "2026-10-26T11:59:00+00:00"
+  america_chicago: "2026-10-26T06:59:00-05:00"
+  america_new_york: "2026-10-26T07:59:00-04:00"
+  generation_freeze_utc: "2026-10-25T11:59:00+00:00"   # = deadline - 24 h (adjust with documented rationale only)
+
+target:
+  gene: GLP1R
+  species: human
+  uniprot: P43220
+  uniprot_isoform: P43220-1
+  reference_segment_uniprot: [24, 432]   # inclusive; 409 residues
+  reference_segment_length: 409
+  structure_reference: 6X18
+  structure_receptor_author_chain: R
+  structure_ligand_author_chain: P
+  assay_construct: 13944-H18H-DD
+  construct_caveat: >-
+    Supplier thermostabilising mutations are proprietary and unlisted; the displayed segment is wild type
+    and is NOT claimed to be the exact assay construct. N-terminal FLAG and C-terminal polyhistidine tags.
+
+sequence_rules:
+  alphabet: canonical20
+  min_length: 10
+  max_length: 250
+  linear_single_chain: true
+  csv_columns: [name, sequence, molecule_class]
+
+paths_policy:
+  # large caches/weights/envs live under the project or scratch; see envs/gpu_env.sh
+  toolchain_readonly_reuse: /gpfs/gibbs/pi/gerstein/yj329/EGFR

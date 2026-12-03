@@ -1,0 +1,10 @@
+human_chain	mouse_chain	n_CA	rmsd_CA	correspondence
+A	A	148	1.0969	sequence-based (BLOSUM62 global alignment)
+A	B	148	1.4802	sequence-based (BLOSUM62 global alignment)
+A	C	148	1.5856	sequence-based (BLOSUM62 global alignment)
+B	A	148	0.9462	sequence-based (BLOSUM62 global alignment)
+B	B	148	1.2959	sequence-based (BLOSUM62 global alignment)
+B	C	148	1.4684	sequence-based (BLOSUM62 global alignment)
+C	A	148	1.0954	sequence-based (BLOSUM62 global alignment)
+C	B	148	1.4346	sequence-based (BLOSUM62 global alignment)
+C	C	148	1.6741	sequence-based (BLOSUM62 global alignment)

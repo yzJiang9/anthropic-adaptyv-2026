@@ -1,0 +1,379 @@
+binder_A	class_A	binder_B	class_B	shared_footprint_residues	size_A	size_B	jaccard	frac_of_smaller_shared	placement	steric_atom_pairs_lt2p5A	frac_interface_atoms_of_moved_within_3A	steric_placement	shared_frameChain_positions
+3ALQ:TNFR2 (P20333) ECD	receptor_TNFR2	7KP7:TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	receptor_TNFR1	25	27	32	0.735	0.926	common groove (rho=0)	292	0.887	common groove (rho=0)	A73 A75 A77 A85 A86 A87 A88 A89 A90 A91 A92 A97 B20 B21 B31 B32 B33 B67 B113 B115 B143 B144 B145 B146 B149
+3ALQ:TNFR2 (P20333) ECD	receptor_TNFR2	7KPB:TNFR1 (P19438) ECD	receptor_TNFR1	23	27	30	0.676	0.852	common groove (rho=0)	290	0.873	common groove (rho=0)	A73 A75 A77 A85 A86 A87 A90 A91 A97 B20 B21 B23 B31 B32 B33 B67 B113 B115 B143 B144 B145 B146 B149
+3ALQ:TNFR2 (P20333) ECD	receptor_TNFR2	7KPB:Fab1974 (H,L)	antibody	14	27	31	0.318	0.519	common groove (rho=0)	112	0.398	common groove (rho=0)	A77 A88 A89 A90 A91 A92 A97 B67 B113 B115 B143 B145 B146 B149
+3ALQ:TNFR2 (P20333) ECD	receptor_TNFR2	7KPB:D84	small_molecule	0	27	27	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3ALQ:TNFR2 (P20333) ECD	receptor_TNFR2	8ZUI:TNFR1 (P19438) ECD (cryo-EM binary cluster)	receptor_TNFR1	24	27	31	0.706	0.889	common groove (rho=0)	285	0.881	common groove (rho=0)	A73 A75 A77 A85 A86 A87 A89 A90 A91 A92 A97 B20 B21 B23 B31 B32 B33 B67 B113 B115 B143 B144 B145 B146
+3ALQ:TNFR2 (P20333) ECD	receptor_TNFR2	4G3Y:infliximab Fab	antibody	5	27	24	0.109	0.208	common groove (rho=0)	61	0.212	common groove (rho=0)	A73 A75 A77 A97 B115
+3ALQ:TNFR2 (P20333) ECD	receptor_TNFR2	3WD5:adalimumab Fab	antibody	17	27	30	0.425	0.63	common groove (rho=0)	128	0.505	common groove (rho=0)	A73 A75 A77 A90 A91 A92 A97 B20 B21 B23 B67 B113 B115 B143 B144 B145 B146
+3ALQ:TNFR2 (P20333) ECD	receptor_TNFR2	5WUX:certolizumab Fab	antibody	9	27	24	0.214	0.375	common groove (rho=0)	82	0.269	common groove (rho=0)	A73 A77 A85 A86 A87 A88 A89 A90 B146
+3ALQ:TNFR2 (P20333) ECD	receptor_TNFR2	5YOY:golimumab Fv	antibody	3	27	23	0.064	0.13	single-protomer binder B moved by rho=1	23	0.108	single-protomer binder B moved by rho=1	B23 B67 B113
+3ALQ:TNFR2 (P20333) ECD	receptor_TNFR2	5M2I:VHH1	nanobody	14	27	28	0.341	0.519	common groove (rho=0)	89	0.329	common groove (rho=0)	A73 A75 A77 A88 A89 A90 A91 A92 A97 B32 B115 B145 B146 B149
+3ALQ:TNFR2 (P20333) ECD	receptor_TNFR2	5M2J:VHH2 (PDB entity 'Anti-(ED-B) scFV') (supplementary)	nanobody	11	27	17	0.333	0.647	common groove (rho=0)	79	0.292	common groove (rho=0)	A75 A77 A87 A88 A89 A90 A91 A92 A97 B145 B146
+3ALQ:TNFR2 (P20333) ECD	receptor_TNFR2	5M2M:VHH3	nanobody	4	27	20	0.093	0.2	single-protomer binder B moved by rho=1	17	0.101	single-protomer binder B moved by rho=1	B20 B21 B23 B67
+3ALQ:TNFR2 (P20333) ECD	receptor_TNFR2	8Z8M:TNF30 VHH (supplementary)	nanobody	12	27	18	0.364	0.667	common groove (rho=0)	74	0.244	common groove (rho=0)	A75 A77 A87 A88 A89 A90 A91 A92 A97 B31 B145 B146
+3ALQ:TNFR2 (P20333) ECD	receptor_TNFR2	9BN7:VNAR C4	nanobody	4	27	22	0.089	0.182	single-protomer binder B moved by rho=1	20	0.113	common groove (rho=0)	B23 B67 B143 B144
+3ALQ:TNFR2 (P20333) ECD	receptor_TNFR2	9DJW:VNAR D1	nanobody	6	27	20	0.146	0.3	common groove (rho=0)	112	0.72	common groove (rho=0)	A86 A87 A91 B31 B32 B33
+3ALQ:TNFR2 (P20333) ECD	receptor_TNFR2	3L9J:tetranectin-derived TNF antagonist	other_binder	3	27	23	0.064	0.13	single-protomer binder B moved by rho=1	1	0.023	single-protomer binder B moved by rho=1	B23 B67 B143
+3ALQ:TNFR2 (P20333) ECD	receptor_TNFR2	3IT8:Yaba-like disease virus 2L protein	other_binder	9	27	20	0.237	0.45	common groove (rho=0)	150	0.507	common groove (rho=0)	A86 A87 A91 B21 B23 B31 B32 B33 B145
+3ALQ:TNFR2 (P20333) ECD	receptor_TNFR2	4TWT:bicyclic peptide M21	other_binder	0	27	19	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3ALQ:TNFR2 (P20333) ECD	receptor_TNFR2	7TA3:alpha-peptide-3	other_binder	4	27	25	0.083	0.16	single-protomer binder B moved by rho=1	0	0.0	common groove (rho=0)	B33 B115 B146 B149
+3ALQ:TNFR2 (P20333) ECD	receptor_TNFR2	2AZ5:SPD304 (CCD 307)	small_molecule	0	27	16	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3ALQ:TNFR2 (P20333) ECD	receptor_TNFR2	5MU8:JNJ525 (CCD JNI) [site1]	small_molecule	0	27	15	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3ALQ:TNFR2 (P20333) ECD	receptor_TNFR2	5MU8:JNJ525 (CCD JNI) [site3]	small_molecule	0	27	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3ALQ:TNFR2 (P20333) ECD	receptor_TNFR2	5MU8:JNJ525 (CCD JNI) [site2]	small_molecule	0	27	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3ALQ:TNFR2 (P20333) ECD	receptor_TNFR2	6OOZ:UCB benzimidazole A6Y	small_molecule	0	27	20	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3ALQ:TNFR2 (P20333) ECD	receptor_TNFR2	6X82:isoquinoline cpd 4 (UTM)	small_molecule	0	27	26	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3ALQ:TNFR2 (P20333) ECD	receptor_TNFR2	7JRA:quinoline VGY	small_molecule	0	27	22	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3ALQ:TNFR2 (P20333) ECD	receptor_TNFR2	9OJO:compound 1 (A1CB1)	small_molecule	0	27	21	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KP7:TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	receptor_TNFR1	7KPB:TNFR1 (P19438) ECD	receptor_TNFR1	27	32	30	0.771	0.9	common groove (rho=0)	328	0.955	common groove (rho=0)	A73 A75 A77 A85 A86 A87 A90 A91 A97 A137 B20 B21 B31 B32 B33 B65 B66 B67 B110 B113 B115 B143 B144 B145 B146 B147 B149
+7KP7:TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	receptor_TNFR1	7KPB:Fab1974 (H,L)	antibody	16	32	31	0.34	0.516	common groove (rho=0)	112	0.398	common groove (rho=0)	A77 A88 A89 A90 A91 A92 A97 A137 B65 B67 B113 B115 B143 B145 B146 B149
+7KP7:TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	receptor_TNFR1	7KPB:D84	small_molecule	0	32	27	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KP7:TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	receptor_TNFR1	8ZUI:TNFR1 (P19438) ECD (cryo-EM binary cluster)	receptor_TNFR1	26	32	31	0.703	0.839	common groove (rho=0)	344	0.972	common groove (rho=0)	A73 A75 A77 A85 A86 A87 A89 A90 A91 A92 A97 A137 B20 B21 B31 B32 B33 B65 B67 B110 B113 B115 B143 B144 B145 B146
+7KP7:TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	receptor_TNFR1	4G3Y:infliximab Fab	antibody	7	32	24	0.143	0.292	common groove (rho=0)	82	0.264	common groove (rho=0)	A73 A74 A75 A77 A97 A137 B115
+7KP7:TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	receptor_TNFR1	3WD5:adalimumab Fab	antibody	21	32	30	0.512	0.7	common groove (rho=0)	141	0.536	common groove (rho=0)	A73 A75 A77 A90 A91 A92 A97 A137 B20 B21 B65 B66 B67 B110 B113 B115 B143 B144 B145 B146 B147
+7KP7:TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	receptor_TNFR1	5WUX:certolizumab Fab	antibody	10	32	24	0.217	0.417	common groove (rho=0)	77	0.247	common groove (rho=0)	A73 A77 A85 A86 A87 A88 A89 A90 A137 B146
+7KP7:TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	receptor_TNFR1	5YOY:golimumab Fv	antibody	5	32	23	0.1	0.217	single-protomer binder B moved by rho=1	24	0.112	single-protomer binder B moved by rho=1	B65 B66 B67 B110 B113
+7KP7:TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	receptor_TNFR1	5M2I:VHH1	nanobody	17	32	28	0.395	0.607	common groove (rho=0)	110	0.444	common groove (rho=0)	A73 A74 A75 A77 A88 A89 A90 A91 A92 A97 A137 B32 B115 B145 B146 B147 B149
+7KP7:TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	receptor_TNFR1	5M2J:VHH2 (PDB entity 'Anti-(ED-B) scFV') (supplementary)	nanobody	13	32	17	0.361	0.765	common groove (rho=0)	83	0.293	common groove (rho=0)	A75 A77 A87 A88 A89 A90 A91 A92 A97 A137 B145 B146 B147
+7KP7:TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	receptor_TNFR1	5M2M:VHH3	nanobody	5	32	20	0.106	0.25	single-protomer binder B moved by rho=1	14	0.092	single-protomer binder B moved by rho=1	B20 B21 B65 B66 B67
+7KP7:TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	receptor_TNFR1	8Z8M:TNF30 VHH (supplementary)	nanobody	14	32	18	0.389	0.778	common groove (rho=0)	78	0.27	common groove (rho=0)	A75 A77 A87 A88 A89 A90 A91 A92 A97 A137 B31 B145 B146 B147
+7KP7:TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	receptor_TNFR1	9BN7:VNAR C4	nanobody	5	32	22	0.102	0.227	single-protomer binder B moved by rho=1	4	0.017	common groove (rho=0)	B65 B66 B67 B143 B144
+7KP7:TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	receptor_TNFR1	9DJW:VNAR D1	nanobody	6	32	20	0.13	0.3	common groove (rho=0)	101	0.667	common groove (rho=0)	A86 A87 A91 B31 B32 B33
+7KP7:TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	receptor_TNFR1	3L9J:tetranectin-derived TNF antagonist	other_binder	5	32	23	0.1	0.217	single-protomer binder B moved by rho=1	4	0.032	single-protomer binder B moved by rho=1	B65 B66 B67 B110 B143
+7KP7:TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	receptor_TNFR1	3IT8:Yaba-like disease virus 2L protein	other_binder	9	32	20	0.209	0.45	common groove (rho=0)	143	0.469	common groove (rho=0)	A82 A86 A87 A91 B21 B31 B32 B33 B145
+7KP7:TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	receptor_TNFR1	4TWT:bicyclic peptide M21	other_binder	0	32	19	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KP7:TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	receptor_TNFR1	7TA3:alpha-peptide-3	other_binder	5	32	25	0.096	0.2	single-protomer binder B moved by rho=1	0	0.0	common groove (rho=0)	B33 B115 B146 B147 B149
+7KP7:TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	receptor_TNFR1	2AZ5:SPD304 (CCD 307)	small_molecule	0	32	16	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KP7:TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	receptor_TNFR1	5MU8:JNJ525 (CCD JNI) [site1]	small_molecule	0	32	15	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KP7:TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	receptor_TNFR1	5MU8:JNJ525 (CCD JNI) [site3]	small_molecule	0	32	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KP7:TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	receptor_TNFR1	5MU8:JNJ525 (CCD JNI) [site2]	small_molecule	0	32	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KP7:TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	receptor_TNFR1	6OOZ:UCB benzimidazole A6Y	small_molecule	0	32	20	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KP7:TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	receptor_TNFR1	6X82:isoquinoline cpd 4 (UTM)	small_molecule	0	32	26	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KP7:TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	receptor_TNFR1	7JRA:quinoline VGY	small_molecule	0	32	22	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KP7:TNFR1 (P19438) ECD (human receptor on MOUSE TNF)	receptor_TNFR1	9OJO:compound 1 (A1CB1)	small_molecule	0	32	21	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:TNFR1 (P19438) ECD	receptor_TNFR1	7KPB:Fab1974 (H,L)	antibody	14	30	31	0.298	0.467	common groove (rho=0)	111	0.392	common groove (rho=0)	A77 A90 A91 A97 A135 A137 B65 B67 B113 B115 B143 B145 B146 B149
+7KPB:TNFR1 (P19438) ECD	receptor_TNFR1	7KPB:D84	small_molecule	0	30	27	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:TNFR1 (P19438) ECD	receptor_TNFR1	8ZUI:TNFR1 (P19438) ECD (cryo-EM binary cluster)	receptor_TNFR1	27	30	31	0.794	0.9	common groove (rho=0)	333	0.944	common groove (rho=0)	A73 A75 A77 A85 A86 A87 A90 A91 A97 A135 A137 B20 B21 B23 B30 B31 B32 B33 B65 B67 B110 B113 B115 B143 B144 B145 B146
+7KPB:TNFR1 (P19438) ECD	receptor_TNFR1	4G3Y:infliximab Fab	antibody	6	30	24	0.125	0.25	common groove (rho=0)	65	0.214	common groove (rho=0)	A73 A75 A77 A97 A137 B115
+7KPB:TNFR1 (P19438) ECD	receptor_TNFR1	3WD5:adalimumab Fab	antibody	22	30	30	0.579	0.733	common groove (rho=0)	117	0.375	common groove (rho=0)	A73 A75 A77 A90 A91 A97 A135 A137 B20 B21 B23 B65 B66 B67 B110 B113 B115 B143 B144 B145 B146 B147
+7KPB:TNFR1 (P19438) ECD	receptor_TNFR1	5WUX:certolizumab Fab	antibody	9	30	24	0.2	0.375	common groove (rho=0)	80	0.266	common groove (rho=0)	A73 A77 A85 A86 A87 A90 A135 A137 B146
+7KPB:TNFR1 (P19438) ECD	receptor_TNFR1	5YOY:golimumab Fv	antibody	6	30	23	0.128	0.261	single-protomer binder B moved by rho=1	7	0.031	single-protomer binder B moved by rho=1	B23 B65 B66 B67 B110 B113
+7KPB:TNFR1 (P19438) ECD	receptor_TNFR1	5M2I:VHH1	nanobody	14	30	28	0.318	0.5	common groove (rho=0)	103	0.41	common groove (rho=0)	A73 A75 A77 A90 A91 A97 A135 A137 B32 B115 B145 B146 B147 B149
+7KPB:TNFR1 (P19438) ECD	receptor_TNFR1	5M2J:VHH2 (PDB entity 'Anti-(ED-B) scFV') (supplementary)	nanobody	11	30	17	0.306	0.647	common groove (rho=0)	81	0.287	common groove (rho=0)	A75 A77 A87 A90 A91 A97 A135 A137 B145 B146 B147
+7KPB:TNFR1 (P19438) ECD	receptor_TNFR1	5M2M:VHH3	nanobody	6	30	20	0.136	0.3	single-protomer binder B moved by rho=1	9	0.055	single-protomer binder B moved by rho=1	B20 B21 B23 B65 B66 B67
+7KPB:TNFR1 (P19438) ECD	receptor_TNFR1	8Z8M:TNF30 VHH (supplementary)	nanobody	12	30	18	0.333	0.667	common groove (rho=0)	66	0.417	common groove (rho=0)	A75 A77 A87 A90 A91 A97 A135 A137 B31 B145 B146 B147
+7KPB:TNFR1 (P19438) ECD	receptor_TNFR1	9BN7:VNAR C4	nanobody	6	30	22	0.13	0.273	single-protomer binder B moved by rho=1	3	0.014	common groove (rho=0)	B23 B65 B66 B67 B143 B144
+7KPB:TNFR1 (P19438) ECD	receptor_TNFR1	9DJW:VNAR D1	nanobody	7	30	20	0.163	0.35	common groove (rho=0)	113	0.768	common groove (rho=0)	A86 A87 A91 B30 B31 B32 B33
+7KPB:TNFR1 (P19438) ECD	receptor_TNFR1	3L9J:tetranectin-derived TNF antagonist	other_binder	6	30	23	0.128	0.261	single-protomer binder B moved by rho=1	0	0.0	common groove (rho=0)	B23 B65 B66 B67 B110 B143
+7KPB:TNFR1 (P19438) ECD	receptor_TNFR1	3IT8:Yaba-like disease virus 2L protein	other_binder	10	30	20	0.25	0.5	common groove (rho=0)	140	0.499	common groove (rho=0)	A86 A87 A91 B21 B23 B30 B31 B32 B33 B145
+7KPB:TNFR1 (P19438) ECD	receptor_TNFR1	4TWT:bicyclic peptide M21	other_binder	0	30	19	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:TNFR1 (P19438) ECD	receptor_TNFR1	7TA3:alpha-peptide-3	other_binder	5	30	25	0.1	0.2	single-protomer binder B moved by rho=1	0	0.0	common groove (rho=0)	B33 B115 B146 B147 B149
+7KPB:TNFR1 (P19438) ECD	receptor_TNFR1	2AZ5:SPD304 (CCD 307)	small_molecule	0	30	16	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:TNFR1 (P19438) ECD	receptor_TNFR1	5MU8:JNJ525 (CCD JNI) [site1]	small_molecule	0	30	15	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:TNFR1 (P19438) ECD	receptor_TNFR1	5MU8:JNJ525 (CCD JNI) [site3]	small_molecule	0	30	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:TNFR1 (P19438) ECD	receptor_TNFR1	5MU8:JNJ525 (CCD JNI) [site2]	small_molecule	0	30	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:TNFR1 (P19438) ECD	receptor_TNFR1	6OOZ:UCB benzimidazole A6Y	small_molecule	0	30	20	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:TNFR1 (P19438) ECD	receptor_TNFR1	6X82:isoquinoline cpd 4 (UTM)	small_molecule	0	30	26	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:TNFR1 (P19438) ECD	receptor_TNFR1	7JRA:quinoline VGY	small_molecule	0	30	22	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:TNFR1 (P19438) ECD	receptor_TNFR1	9OJO:compound 1 (A1CB1)	small_molecule	0	30	21	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:Fab1974 (H,L)	antibody	7KPB:D84	small_molecule	0	31	27	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:Fab1974 (H,L)	antibody	8ZUI:TNFR1 (P19438) ECD (cryo-EM binary cluster)	receptor_TNFR1	15	31	31	0.319	0.484	common groove (rho=0)	111	0.395	common groove (rho=0)	A77 A89 A90 A91 A92 A97 A135 A137 B65 B67 B113 B115 B143 B145 B146
+7KPB:Fab1974 (H,L)	antibody	4G3Y:infliximab Fab	antibody	5	31	24	0.1	0.208	common groove (rho=0)	147	0.496	common groove (rho=0)	A77 A97 A137 A138 B115
+7KPB:Fab1974 (H,L)	antibody	3WD5:adalimumab Fab	antibody	17	31	30	0.386	0.567	common groove (rho=0)	168	0.53	common groove (rho=0)	A77 A79 A90 A91 A92 A97 A135 A136 A137 A138 B65 B67 B113 B115 B143 B145 B146
+7KPB:Fab1974 (H,L)	antibody	5WUX:certolizumab Fab	antibody	13	31	24	0.31	0.542	common groove (rho=0)	170	0.582	common groove (rho=0)	A47 A77 A79 A83 A88 A89 A90 A131 A135 A136 A137 A138 B146
+7KPB:Fab1974 (H,L)	antibody	5YOY:golimumab Fv	antibody	3	31	23	0.059	0.13	single-protomer binder B moved by rho=1	35	0.133	common groove (rho=0)	B65 B67 B113
+7KPB:Fab1974 (H,L)	antibody	5M2I:VHH1	nanobody	18	31	28	0.439	0.643	common groove (rho=0)	196	0.736	common groove (rho=0)	A77 A79 A83 A88 A89 A90 A91 A92 A95 A97 A135 A136 A137 A138 B115 B145 B146 B149
+7KPB:Fab1974 (H,L)	antibody	5M2J:VHH2 (PDB entity 'Anti-(ED-B) scFV') (supplementary)	nanobody	13	31	17	0.371	0.765	common groove (rho=0)	104	0.363	common groove (rho=0)	A77 A79 A88 A89 A90 A91 A92 A97 A135 A136 A137 B145 B146
+7KPB:Fab1974 (H,L)	antibody	5M2M:VHH3	nanobody	2	31	20	0.041	0.1	common groove (rho=0)	53	0.17	common groove (rho=0)	A137 A138
+7KPB:Fab1974 (H,L)	antibody	8Z8M:TNF30 VHH (supplementary)	nanobody	13	31	18	0.361	0.722	common groove (rho=0)	108	0.343	common groove (rho=0)	A77 A79 A88 A89 A90 A91 A92 A97 A135 A136 A137 B145 B146
+7KPB:Fab1974 (H,L)	antibody	9BN7:VNAR C4	nanobody	3	31	22	0.06	0.136	single-protomer binder B moved by rho=1	15	0.131	common groove (rho=0)	B65 B67 B143
+7KPB:Fab1974 (H,L)	antibody	9DJW:VNAR D1	nanobody	1	31	20	0.02	0.05	common groove (rho=0)	0	0.0	common groove (rho=0)	A91
+7KPB:Fab1974 (H,L)	antibody	3L9J:tetranectin-derived TNF antagonist	other_binder	3	31	23	0.059	0.13	single-protomer binder B moved by rho=1	32	0.101	common groove (rho=0)	B65 B67 B143
+7KPB:Fab1974 (H,L)	antibody	3IT8:Yaba-like disease virus 2L protein	other_binder	2	31	20	0.041	0.1	common groove (rho=0)	9	0.026	common groove (rho=0)	A91 B145
+7KPB:Fab1974 (H,L)	antibody	4TWT:bicyclic peptide M21	other_binder	0	31	19	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:Fab1974 (H,L)	antibody	7TA3:alpha-peptide-3	other_binder	4	31	25	0.077	0.16	single-protomer binder B moved by rho=1	0	0.0	common groove (rho=0)	B63 B115 B146 B149
+7KPB:Fab1974 (H,L)	antibody	2AZ5:SPD304 (CCD 307)	small_molecule	0	31	16	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:Fab1974 (H,L)	antibody	5MU8:JNJ525 (CCD JNI) [site1]	small_molecule	0	31	15	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:Fab1974 (H,L)	antibody	5MU8:JNJ525 (CCD JNI) [site3]	small_molecule	0	31	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:Fab1974 (H,L)	antibody	5MU8:JNJ525 (CCD JNI) [site2]	small_molecule	0	31	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:Fab1974 (H,L)	antibody	6OOZ:UCB benzimidazole A6Y	small_molecule	0	31	20	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:Fab1974 (H,L)	antibody	6X82:isoquinoline cpd 4 (UTM)	small_molecule	0	31	26	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:Fab1974 (H,L)	antibody	7JRA:quinoline VGY	small_molecule	0	31	22	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:Fab1974 (H,L)	antibody	9OJO:compound 1 (A1CB1)	small_molecule	0	31	21	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:D84	small_molecule	8ZUI:TNFR1 (P19438) ECD (cryo-EM binary cluster)	receptor_TNFR1	0	27	31	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:D84	small_molecule	4G3Y:infliximab Fab	antibody	0	27	24	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:D84	small_molecule	3WD5:adalimumab Fab	antibody	0	27	30	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:D84	small_molecule	5WUX:certolizumab Fab	antibody	0	27	24	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:D84	small_molecule	5YOY:golimumab Fv	antibody	0	27	23	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:D84	small_molecule	5M2I:VHH1	nanobody	0	27	28	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:D84	small_molecule	5M2J:VHH2 (PDB entity 'Anti-(ED-B) scFV') (supplementary)	nanobody	0	27	17	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:D84	small_molecule	5M2M:VHH3	nanobody	0	27	20	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:D84	small_molecule	8Z8M:TNF30 VHH (supplementary)	nanobody	0	27	18	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:D84	small_molecule	9BN7:VNAR C4	nanobody	0	27	22	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:D84	small_molecule	9DJW:VNAR D1	nanobody	0	27	20	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:D84	small_molecule	3L9J:tetranectin-derived TNF antagonist	other_binder	0	27	23	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:D84	small_molecule	3IT8:Yaba-like disease virus 2L protein	other_binder	0	27	20	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+7KPB:D84	small_molecule	4TWT:bicyclic peptide M21	other_binder	12	27	19	0.353	0.632	common groove (rho=0)	14	0.415	common groove (rho=0)	A57 A59 A60 A119 A120 A121 A151 A155 B57 B119 B121 B155
+7KPB:D84	small_molecule	7TA3:alpha-peptide-3	other_binder	10	27	25	0.238	0.4	common groove (rho=0)	40	0.24	single-protomer binder B moved by rho=1	A11 A57 A59 A119 A121 A123 A151 A155 A156 A157
+7KPB:D84	small_molecule	2AZ5:SPD304 (CCD 307)	small_molecule	14	27	16	0.483	0.875	common groove (rho=0)	27	0.707	common groove (rho=0)	A57 A59 A60 A119 A120 A121 A151 B57 B59 B60 B119 B120 B121 B151
+7KPB:D84	small_molecule	5MU8:JNJ525 (CCD JNI) [site1]	small_molecule	12	27	15	0.4	0.8	common groove (rho=0)	18	0.512	common groove (rho=0)	A57 A59 A60 A119 A120 A121 A151 A155 B57 B59 B119 B121
+7KPB:D84	small_molecule	5MU8:JNJ525 (CCD JNI) [site3]	small_molecule	1	27	4	0.033	0.25	common groove (rho=0)	0	0.0	common groove (rho=0)	A151
+7KPB:D84	small_molecule	5MU8:JNJ525 (CCD JNI) [site2]	small_molecule	4	27	4	0.148	1.0	common groove (rho=0)	5	0.195	common groove (rho=0)	A119 B119 B120 B121
+7KPB:D84	small_molecule	6OOZ:UCB benzimidazole A6Y	small_molecule	20	27	20	0.741	1.0	common groove (rho=0)	32	0.805	common groove (rho=0)	A57 A59 A119 A121 A123 A155 A157 B57 B59 B60 B119 B120 B121 B151 C57 C59 C119 C121 C122 C155
+7KPB:D84	small_molecule	6X82:isoquinoline cpd 4 (UTM)	small_molecule	24	27	26	0.828	0.923	common groove (rho=0)	40	0.976	common groove (rho=0)	A11 A57 A59 A60 A119 A120 A121 A151 A155 A156 A157 B57 B59 B60 B119 B120 B121 B151 B155 C57 C59 C119 C121 C122
+7KPB:D84	small_molecule	7JRA:quinoline VGY	small_molecule	21	27	22	0.75	0.955	common groove (rho=0)	31	1.0	common groove (rho=0)	A11 A57 A59 A119 A123 A155 A156 A157 B57 B59 B60 B119 B120 B121 B151 B155 C57 C59 C119 C121 C122
+7KPB:D84	small_molecule	9OJO:compound 1 (A1CB1)	small_molecule	16	27	21	0.5	0.762	common groove (rho=0)	16	0.552	common groove (rho=0)	A57 A59 A60 A119 A120 A121 A151 A155 A157 B57 B59 B119 B121 C57 C119 C155
+8ZUI:TNFR1 (P19438) ECD (cryo-EM binary cluster)	receptor_TNFR1	4G3Y:infliximab Fab	antibody	6	31	24	0.122	0.25	common groove (rho=0)	81	0.258	common groove (rho=0)	A73 A75 A77 A97 A137 B115
+8ZUI:TNFR1 (P19438) ECD (cryo-EM binary cluster)	receptor_TNFR1	3WD5:adalimumab Fab	antibody	22	31	30	0.564	0.733	common groove (rho=0)	145	0.527	common groove (rho=0)	A72 A73 A75 A77 A90 A91 A92 A97 A135 A137 B20 B21 B23 B65 B67 B110 B113 B115 B143 B144 B145 B146
+8ZUI:TNFR1 (P19438) ECD (cryo-EM binary cluster)	receptor_TNFR1	5WUX:certolizumab Fab	antibody	11	31	24	0.25	0.458	common groove (rho=0)	75	0.255	common groove (rho=0)	A72 A73 A77 A85 A86 A87 A89 A90 A135 A137 B146
+8ZUI:TNFR1 (P19438) ECD (cryo-EM binary cluster)	receptor_TNFR1	5YOY:golimumab Fv	antibody	5	31	23	0.102	0.217	single-protomer binder B moved by rho=1	13	0.063	single-protomer binder B moved by rho=1	B23 B65 B67 B110 B113
+8ZUI:TNFR1 (P19438) ECD (cryo-EM binary cluster)	receptor_TNFR1	5M2I:VHH1	nanobody	15	31	28	0.341	0.536	common groove (rho=0)	110	0.434	common groove (rho=0)	A72 A73 A75 A77 A89 A90 A91 A92 A97 A135 A137 B32 B115 B145 B146
+8ZUI:TNFR1 (P19438) ECD (cryo-EM binary cluster)	receptor_TNFR1	5M2J:VHH2 (PDB entity 'Anti-(ED-B) scFV') (supplementary)	nanobody	12	31	17	0.333	0.706	common groove (rho=0)	81	0.308	common groove (rho=0)	A75 A77 A87 A89 A90 A91 A92 A97 A135 A137 B145 B146
+8ZUI:TNFR1 (P19438) ECD (cryo-EM binary cluster)	receptor_TNFR1	5M2M:VHH3	nanobody	5	31	20	0.109	0.25	single-protomer binder B moved by rho=1	15	0.097	single-protomer binder B moved by rho=1	B20 B21 B23 B65 B67
+8ZUI:TNFR1 (P19438) ECD (cryo-EM binary cluster)	receptor_TNFR1	8Z8M:TNF30 VHH (supplementary)	nanobody	13	31	18	0.361	0.722	common groove (rho=0)	74	0.431	common groove (rho=0)	A75 A77 A87 A89 A90 A91 A92 A97 A135 A137 B31 B145 B146
+8ZUI:TNFR1 (P19438) ECD (cryo-EM binary cluster)	receptor_TNFR1	9BN7:VNAR C4	nanobody	5	31	22	0.104	0.227	single-protomer binder B moved by rho=1	7	0.025	common groove (rho=0)	B23 B65 B67 B143 B144
+8ZUI:TNFR1 (P19438) ECD (cryo-EM binary cluster)	receptor_TNFR1	9DJW:VNAR D1	nanobody	8	31	20	0.186	0.4	common groove (rho=0)	113	0.389	common groove (rho=0)	A86 A87 A91 B30 B31 B32 B33 B34
+8ZUI:TNFR1 (P19438) ECD (cryo-EM binary cluster)	receptor_TNFR1	3L9J:tetranectin-derived TNF antagonist	other_binder	5	31	23	0.102	0.217	single-protomer binder B moved by rho=1	3	0.008	common groove (rho=0)	B23 B65 B67 B110 B143
+8ZUI:TNFR1 (P19438) ECD (cryo-EM binary cluster)	receptor_TNFR1	3IT8:Yaba-like disease virus 2L protein	other_binder	11	31	20	0.275	0.55	common groove (rho=0)	140	0.468	common groove (rho=0)	A86 A87 A91 B21 B23 B30 B31 B32 B33 B34 B145
+8ZUI:TNFR1 (P19438) ECD (cryo-EM binary cluster)	receptor_TNFR1	4TWT:bicyclic peptide M21	other_binder	0	31	19	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+8ZUI:TNFR1 (P19438) ECD (cryo-EM binary cluster)	receptor_TNFR1	7TA3:alpha-peptide-3	other_binder	4	31	25	0.077	0.16	single-protomer binder B moved by rho=1	0	0.0	common groove (rho=0)	B33 B34 B115 B146
+8ZUI:TNFR1 (P19438) ECD (cryo-EM binary cluster)	receptor_TNFR1	2AZ5:SPD304 (CCD 307)	small_molecule	0	31	16	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+8ZUI:TNFR1 (P19438) ECD (cryo-EM binary cluster)	receptor_TNFR1	5MU8:JNJ525 (CCD JNI) [site1]	small_molecule	0	31	15	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+8ZUI:TNFR1 (P19438) ECD (cryo-EM binary cluster)	receptor_TNFR1	5MU8:JNJ525 (CCD JNI) [site3]	small_molecule	0	31	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+8ZUI:TNFR1 (P19438) ECD (cryo-EM binary cluster)	receptor_TNFR1	5MU8:JNJ525 (CCD JNI) [site2]	small_molecule	0	31	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+8ZUI:TNFR1 (P19438) ECD (cryo-EM binary cluster)	receptor_TNFR1	6OOZ:UCB benzimidazole A6Y	small_molecule	0	31	20	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+8ZUI:TNFR1 (P19438) ECD (cryo-EM binary cluster)	receptor_TNFR1	6X82:isoquinoline cpd 4 (UTM)	small_molecule	0	31	26	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+8ZUI:TNFR1 (P19438) ECD (cryo-EM binary cluster)	receptor_TNFR1	7JRA:quinoline VGY	small_molecule	0	31	22	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+8ZUI:TNFR1 (P19438) ECD (cryo-EM binary cluster)	receptor_TNFR1	9OJO:compound 1 (A1CB1)	small_molecule	0	31	21	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+4G3Y:infliximab Fab	antibody	3WD5:adalimumab Fab	antibody	7	24	30	0.149	0.292	common groove (rho=0)	79	0.275	common groove (rho=0)	A73 A75 A77 A97 A137 A138 B115
+4G3Y:infliximab Fab	antibody	5WUX:certolizumab Fab	antibody	7	24	24	0.171	0.292	common groove (rho=0)	103	0.337	common groove (rho=0)	A24 A73 A77 A137 A138 A139 A140
+4G3Y:infliximab Fab	antibody	5YOY:golimumab Fv	antibody	16	24	23	0.516	0.696	common groove (rho=0)	150	0.522	common groove (rho=0)	A23 A24 A67 A68 A70 A71 A105 A107 A108 A109 A110 A111 A138 A139 A140 A141
+4G3Y:infliximab Fab	antibody	5M2I:VHH1	nanobody	11	24	28	0.268	0.458	common groove (rho=0)	111	0.367	common groove (rho=0)	A24 A73 A74 A75 A77 A97 A137 A138 A139 A140 B115
+4G3Y:infliximab Fab	antibody	5M2J:VHH2 (PDB entity 'Anti-(ED-B) scFV') (supplementary)	nanobody	4	24	17	0.108	0.235	common groove (rho=0)	22	0.078	common groove (rho=0)	A75 A77 A97 A137
+4G3Y:infliximab Fab	antibody	5M2M:VHH3	nanobody	13	24	20	0.419	0.65	common groove (rho=0)	157	0.552	common groove (rho=0)	A23 A24 A67 A68 A70 A105 A107 A111 A137 A138 A139 A140 A141
+4G3Y:infliximab Fab	antibody	8Z8M:TNF30 VHH (supplementary)	nanobody	4	24	18	0.105	0.222	common groove (rho=0)	22	0.075	common groove (rho=0)	A75 A77 A97 A137
+4G3Y:infliximab Fab	antibody	9BN7:VNAR C4	nanobody	13	24	22	0.394	0.591	common groove (rho=0)	122	0.653	common groove (rho=0)	A23 A24 A67 A68 A70 A71 A73 A105 A107 A138 A139 A140 A141
+4G3Y:infliximab Fab	antibody	9DJW:VNAR D1	nanobody	0	24	20	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+4G3Y:infliximab Fab	antibody	3L9J:tetranectin-derived TNF antagonist	other_binder	15	24	23	0.469	0.652	common groove (rho=0)	142	0.49	common groove (rho=0)	A23 A24 A67 A68 A70 A74 A105 A107 A108 A109 A110 A111 A138 A140 A141
+4G3Y:infliximab Fab	antibody	3IT8:Yaba-like disease virus 2L protein	other_binder	1	24	20	0.023	0.05	single-protomer binder A moved by rho=1	0	0.0	common groove (rho=0)	B23
+4G3Y:infliximab Fab	antibody	4TWT:bicyclic peptide M21	other_binder	0	24	19	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+4G3Y:infliximab Fab	antibody	7TA3:alpha-peptide-3	other_binder	1	24	25	0.021	0.042	single-protomer binder A moved by rho=2	0	0.0	common groove (rho=0)	A115
+4G3Y:infliximab Fab	antibody	2AZ5:SPD304 (CCD 307)	small_molecule	0	24	16	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+4G3Y:infliximab Fab	antibody	5MU8:JNJ525 (CCD JNI) [site1]	small_molecule	0	24	15	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+4G3Y:infliximab Fab	antibody	5MU8:JNJ525 (CCD JNI) [site3]	small_molecule	0	24	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+4G3Y:infliximab Fab	antibody	5MU8:JNJ525 (CCD JNI) [site2]	small_molecule	0	24	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+4G3Y:infliximab Fab	antibody	6OOZ:UCB benzimidazole A6Y	small_molecule	0	24	20	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+4G3Y:infliximab Fab	antibody	6X82:isoquinoline cpd 4 (UTM)	small_molecule	0	24	26	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+4G3Y:infliximab Fab	antibody	7JRA:quinoline VGY	small_molecule	0	24	22	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+4G3Y:infliximab Fab	antibody	9OJO:compound 1 (A1CB1)	small_molecule	0	24	21	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3WD5:adalimumab Fab	antibody	5WUX:certolizumab Fab	antibody	10	30	24	0.227	0.417	common groove (rho=0)	111	0.353	common groove (rho=0)	A72 A73 A77 A79 A90 A135 A136 A137 A138 B146
+3WD5:adalimumab Fab	antibody	5YOY:golimumab Fv	antibody	9	30	23	0.205	0.391	single-protomer binder B moved by rho=1	106	0.441	single-protomer binder B moved by rho=1	B23 B65 B66 B67 B110 B111 B113 B140 B141
+3WD5:adalimumab Fab	antibody	5M2I:VHH1	nanobody	17	30	28	0.415	0.607	common groove (rho=0)	138	0.529	common groove (rho=0)	A72 A73 A75 A77 A79 A90 A91 A92 A97 A135 A136 A137 A138 B115 B145 B146 B147
+3WD5:adalimumab Fab	antibody	5M2J:VHH2 (PDB entity 'Anti-(ED-B) scFV') (supplementary)	nanobody	13	30	17	0.382	0.765	common groove (rho=0)	93	0.538	common groove (rho=0)	A75 A77 A79 A90 A91 A92 A97 A135 A136 A137 B145 B146 B147
+3WD5:adalimumab Fab	antibody	5M2M:VHH3	nanobody	9	30	20	0.22	0.45	single-protomer binder B moved by rho=1	89	0.458	single-protomer binder B moved by rho=1	B20 B21 B23 B65 B66 B67 B111 B140 B141
+3WD5:adalimumab Fab	antibody	8Z8M:TNF30 VHH (supplementary)	nanobody	13	30	18	0.371	0.722	common groove (rho=0)	96	0.529	common groove (rho=0)	A75 A77 A79 A90 A91 A92 A97 A135 A136 A137 B145 B146 B147
+3WD5:adalimumab Fab	antibody	9BN7:VNAR C4	nanobody	8	30	22	0.182	0.364	single-protomer binder B moved by rho=1	24	0.14	single-protomer binder B moved by rho=1	B23 B65 B66 B67 B140 B141 B143 B144
+3WD5:adalimumab Fab	antibody	9DJW:VNAR D1	nanobody	1	30	20	0.02	0.05	common groove (rho=0)	0	0.0	common groove (rho=0)	A91
+3WD5:adalimumab Fab	antibody	3L9J:tetranectin-derived TNF antagonist	other_binder	9	30	23	0.205	0.391	single-protomer binder B moved by rho=1	74	0.429	single-protomer binder B moved by rho=1	B23 B65 B66 B67 B110 B111 B140 B141 B143
+3WD5:adalimumab Fab	antibody	3IT8:Yaba-like disease virus 2L protein	other_binder	4	30	20	0.087	0.2	common groove (rho=0)	21	0.098	common groove (rho=0)	A91 B21 B23 B145
+3WD5:adalimumab Fab	antibody	4TWT:bicyclic peptide M21	other_binder	0	30	19	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3WD5:adalimumab Fab	antibody	7TA3:alpha-peptide-3	other_binder	3	30	25	0.058	0.12	single-protomer binder B moved by rho=1	0	0.0	common groove (rho=0)	B115 B146 B147
+3WD5:adalimumab Fab	antibody	2AZ5:SPD304 (CCD 307)	small_molecule	0	30	16	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3WD5:adalimumab Fab	antibody	5MU8:JNJ525 (CCD JNI) [site1]	small_molecule	0	30	15	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3WD5:adalimumab Fab	antibody	5MU8:JNJ525 (CCD JNI) [site3]	small_molecule	0	30	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3WD5:adalimumab Fab	antibody	5MU8:JNJ525 (CCD JNI) [site2]	small_molecule	0	30	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3WD5:adalimumab Fab	antibody	6OOZ:UCB benzimidazole A6Y	small_molecule	0	30	20	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3WD5:adalimumab Fab	antibody	6X82:isoquinoline cpd 4 (UTM)	small_molecule	0	30	26	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3WD5:adalimumab Fab	antibody	7JRA:quinoline VGY	small_molecule	0	30	22	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3WD5:adalimumab Fab	antibody	9OJO:compound 1 (A1CB1)	small_molecule	0	30	21	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5WUX:certolizumab Fab	antibody	5YOY:golimumab Fv	antibody	4	24	23	0.093	0.174	common groove (rho=0)	18	0.066	common groove (rho=0)	A24 A138 A139 A140
+5WUX:certolizumab Fab	antibody	5M2I:VHH1	nanobody	17	24	28	0.486	0.708	common groove (rho=0)	217	0.693	common groove (rho=0)	A24 A25 A72 A73 A77 A79 A83 A88 A89 A90 A135 A136 A137 A138 A139 A140 B146
+5WUX:certolizumab Fab	antibody	5M2J:VHH2 (PDB entity 'Anti-(ED-B) scFV') (supplementary)	nanobody	10	24	17	0.323	0.588	common groove (rho=0)	138	0.419	common groove (rho=0)	A77 A79 A87 A88 A89 A90 A135 A136 A137 B146
+5WUX:certolizumab Fab	antibody	5M2M:VHH3	nanobody	6	24	20	0.158	0.3	common groove (rho=0)	30	0.112	common groove (rho=0)	A24 A25 A137 A138 A139 A140
+5WUX:certolizumab Fab	antibody	8Z8M:TNF30 VHH (supplementary)	nanobody	10	24	18	0.312	0.556	common groove (rho=0)	142	0.408	common groove (rho=0)	A77 A79 A87 A88 A89 A90 A135 A136 A137 B146
+5WUX:certolizumab Fab	antibody	9BN7:VNAR C4	nanobody	6	24	22	0.15	0.273	common groove (rho=0)	27	0.144	common groove (rho=0)	A24 A72 A73 A138 A139 A140
+5WUX:certolizumab Fab	antibody	9DJW:VNAR D1	nanobody	2	24	20	0.048	0.1	common groove (rho=0)	2	0.011	common groove (rho=0)	A86 A87
+5WUX:certolizumab Fab	antibody	3L9J:tetranectin-derived TNF antagonist	other_binder	4	24	23	0.093	0.174	common groove (rho=0)	19	0.101	common groove (rho=0)	A24 A72 A138 A140
+5WUX:certolizumab Fab	antibody	3IT8:Yaba-like disease virus 2L protein	other_binder	2	24	20	0.048	0.1	common groove (rho=0)	16	0.06	common groove (rho=0)	A86 A87
+5WUX:certolizumab Fab	antibody	4TWT:bicyclic peptide M21	other_binder	0	24	19	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5WUX:certolizumab Fab	antibody	7TA3:alpha-peptide-3	other_binder	1	24	25	0.021	0.042	single-protomer binder A moved by rho=2	0	0.0	common groove (rho=0)	A146
+5WUX:certolizumab Fab	antibody	2AZ5:SPD304 (CCD 307)	small_molecule	0	24	16	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5WUX:certolizumab Fab	antibody	5MU8:JNJ525 (CCD JNI) [site1]	small_molecule	0	24	15	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5WUX:certolizumab Fab	antibody	5MU8:JNJ525 (CCD JNI) [site3]	small_molecule	0	24	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5WUX:certolizumab Fab	antibody	5MU8:JNJ525 (CCD JNI) [site2]	small_molecule	0	24	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5WUX:certolizumab Fab	antibody	6OOZ:UCB benzimidazole A6Y	small_molecule	0	24	20	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5WUX:certolizumab Fab	antibody	6X82:isoquinoline cpd 4 (UTM)	small_molecule	0	24	26	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5WUX:certolizumab Fab	antibody	7JRA:quinoline VGY	small_molecule	0	24	22	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5WUX:certolizumab Fab	antibody	9OJO:compound 1 (A1CB1)	small_molecule	0	24	21	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5YOY:golimumab Fv	antibody	5M2I:VHH1	nanobody	4	23	28	0.085	0.174	common groove (rho=0)	14	0.049	common groove (rho=0)	A24 A138 A139 A140
+5YOY:golimumab Fv	antibody	5M2J:VHH2 (PDB entity 'Anti-(ED-B) scFV') (supplementary)	nanobody	0	23	17	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5YOY:golimumab Fv	antibody	5M2M:VHH3	nanobody	15	23	20	0.536	0.75	common groove (rho=0)	178	0.692	common groove (rho=0)	A23 A24 A65 A66 A67 A68 A70 A105 A107 A111 A138 A139 A140 A141 A142
+5YOY:golimumab Fv	antibody	8Z8M:TNF30 VHH (supplementary)	nanobody	0	23	18	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5YOY:golimumab Fv	antibody	9BN7:VNAR C4	nanobody	17	23	22	0.607	0.773	common groove (rho=0)	106	0.536	common groove (rho=0)	A23 A24 A65 A66 A67 A68 A69 A70 A71 A104 A105 A107 A138 A139 A140 A141 A142
+5YOY:golimumab Fv	antibody	9DJW:VNAR D1	nanobody	0	23	20	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5YOY:golimumab Fv	antibody	3L9J:tetranectin-derived TNF antagonist	other_binder	19	23	23	0.704	0.826	common groove (rho=0)	180	0.912	common groove (rho=0)	A23 A24 A65 A66 A67 A68 A69 A70 A104 A105 A107 A108 A109 A110 A111 A138 A140 A141 A142
+5YOY:golimumab Fv	antibody	3IT8:Yaba-like disease virus 2L protein	other_binder	1	23	20	0.024	0.05	single-protomer binder A moved by rho=1	1	0.01	single-protomer binder A moved by rho=1	B23
+5YOY:golimumab Fv	antibody	4TWT:bicyclic peptide M21	other_binder	0	23	19	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5YOY:golimumab Fv	antibody	7TA3:alpha-peptide-3	other_binder	0	23	25	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5YOY:golimumab Fv	antibody	2AZ5:SPD304 (CCD 307)	small_molecule	0	23	16	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5YOY:golimumab Fv	antibody	5MU8:JNJ525 (CCD JNI) [site1]	small_molecule	0	23	15	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5YOY:golimumab Fv	antibody	5MU8:JNJ525 (CCD JNI) [site3]	small_molecule	0	23	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5YOY:golimumab Fv	antibody	5MU8:JNJ525 (CCD JNI) [site2]	small_molecule	0	23	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5YOY:golimumab Fv	antibody	6OOZ:UCB benzimidazole A6Y	small_molecule	0	23	20	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5YOY:golimumab Fv	antibody	6X82:isoquinoline cpd 4 (UTM)	small_molecule	0	23	26	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5YOY:golimumab Fv	antibody	7JRA:quinoline VGY	small_molecule	0	23	22	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5YOY:golimumab Fv	antibody	9OJO:compound 1 (A1CB1)	small_molecule	0	23	21	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2I:VHH1	nanobody	5M2J:VHH2 (PDB entity 'Anti-(ED-B) scFV') (supplementary)	nanobody	15	28	17	0.5	0.882	common groove (rho=0)	166	0.634	common groove (rho=0)	A75 A77 A79 A88 A89 A90 A91 A92 A97 A135 A136 A137 B145 B146 B147
+5M2I:VHH1	nanobody	5M2M:VHH3	nanobody	6	28	20	0.143	0.3	common groove (rho=0)	24	0.095	common groove (rho=0)	A24 A25 A137 A138 A139 A140
+5M2I:VHH1	nanobody	8Z8M:TNF30 VHH (supplementary)	nanobody	15	28	18	0.484	0.833	common groove (rho=0)	176	0.931	common groove (rho=0)	A75 A77 A79 A88 A89 A90 A91 A92 A97 A135 A136 A137 B145 B146 B147
+5M2I:VHH1	nanobody	9BN7:VNAR C4	nanobody	6	28	22	0.136	0.273	common groove (rho=0)	7	0.037	common groove (rho=0)	A24 A72 A73 A138 A139 A140
+5M2I:VHH1	nanobody	9DJW:VNAR D1	nanobody	2	28	20	0.043	0.1	common groove (rho=0)	4	0.065	common groove (rho=0)	A91 B32
+5M2I:VHH1	nanobody	3L9J:tetranectin-derived TNF antagonist	other_binder	5	28	23	0.109	0.217	common groove (rho=0)	9	0.037	common groove (rho=0)	A24 A72 A74 A138 A140
+5M2I:VHH1	nanobody	3IT8:Yaba-like disease virus 2L protein	other_binder	3	28	20	0.067	0.15	common groove (rho=0)	22	0.098	common groove (rho=0)	A91 B32 B145
+5M2I:VHH1	nanobody	4TWT:bicyclic peptide M21	other_binder	0	28	19	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2I:VHH1	nanobody	7TA3:alpha-peptide-3	other_binder	4	28	25	0.082	0.16	single-protomer binder B moved by rho=1	0	0.0	common groove (rho=0)	B115 B146 B147 B149
+5M2I:VHH1	nanobody	2AZ5:SPD304 (CCD 307)	small_molecule	0	28	16	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2I:VHH1	nanobody	5MU8:JNJ525 (CCD JNI) [site1]	small_molecule	0	28	15	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2I:VHH1	nanobody	5MU8:JNJ525 (CCD JNI) [site3]	small_molecule	0	28	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2I:VHH1	nanobody	5MU8:JNJ525 (CCD JNI) [site2]	small_molecule	0	28	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2I:VHH1	nanobody	6OOZ:UCB benzimidazole A6Y	small_molecule	0	28	20	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2I:VHH1	nanobody	6X82:isoquinoline cpd 4 (UTM)	small_molecule	0	28	26	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2I:VHH1	nanobody	7JRA:quinoline VGY	small_molecule	0	28	22	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2I:VHH1	nanobody	9OJO:compound 1 (A1CB1)	small_molecule	0	28	21	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2J:VHH2 (PDB entity 'Anti-(ED-B) scFV') (supplementary)	nanobody	5M2M:VHH3	nanobody	1	17	20	0.028	0.059	common groove (rho=0)	4	0.017	single-protomer binder B moved by rho=1	A137
+5M2J:VHH2 (PDB entity 'Anti-(ED-B) scFV') (supplementary)	nanobody	8Z8M:TNF30 VHH (supplementary)	nanobody	17	17	18	0.944	1.0	common groove (rho=0)	195	0.966	common groove (rho=0)	A75 A77 A79 A81 A87 A88 A89 A90 A91 A92 A97 A135 A136 A137 B145 B146 B147
+5M2J:VHH2 (PDB entity 'Anti-(ED-B) scFV') (supplementary)	nanobody	9BN7:VNAR C4	nanobody	0	17	22	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2J:VHH2 (PDB entity 'Anti-(ED-B) scFV') (supplementary)	nanobody	9DJW:VNAR D1	nanobody	2	17	20	0.057	0.118	common groove (rho=0)	17	0.131	common groove (rho=0)	A87 A91
+5M2J:VHH2 (PDB entity 'Anti-(ED-B) scFV') (supplementary)	nanobody	3L9J:tetranectin-derived TNF antagonist	other_binder	0	17	23	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2J:VHH2 (PDB entity 'Anti-(ED-B) scFV') (supplementary)	nanobody	3IT8:Yaba-like disease virus 2L protein	other_binder	3	17	20	0.088	0.176	common groove (rho=0)	34	0.172	common groove (rho=0)	A87 A91 B145
+5M2J:VHH2 (PDB entity 'Anti-(ED-B) scFV') (supplementary)	nanobody	4TWT:bicyclic peptide M21	other_binder	0	17	19	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2J:VHH2 (PDB entity 'Anti-(ED-B) scFV') (supplementary)	nanobody	7TA3:alpha-peptide-3	other_binder	2	17	25	0.05	0.118	single-protomer binder B moved by rho=1	0	0.0	common groove (rho=0)	B146 B147
+5M2J:VHH2 (PDB entity 'Anti-(ED-B) scFV') (supplementary)	nanobody	2AZ5:SPD304 (CCD 307)	small_molecule	0	17	16	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2J:VHH2 (PDB entity 'Anti-(ED-B) scFV') (supplementary)	nanobody	5MU8:JNJ525 (CCD JNI) [site1]	small_molecule	0	17	15	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2J:VHH2 (PDB entity 'Anti-(ED-B) scFV') (supplementary)	nanobody	5MU8:JNJ525 (CCD JNI) [site3]	small_molecule	0	17	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2J:VHH2 (PDB entity 'Anti-(ED-B) scFV') (supplementary)	nanobody	5MU8:JNJ525 (CCD JNI) [site2]	small_molecule	0	17	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2J:VHH2 (PDB entity 'Anti-(ED-B) scFV') (supplementary)	nanobody	6OOZ:UCB benzimidazole A6Y	small_molecule	0	17	20	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2J:VHH2 (PDB entity 'Anti-(ED-B) scFV') (supplementary)	nanobody	6X82:isoquinoline cpd 4 (UTM)	small_molecule	0	17	26	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2J:VHH2 (PDB entity 'Anti-(ED-B) scFV') (supplementary)	nanobody	7JRA:quinoline VGY	small_molecule	0	17	22	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2J:VHH2 (PDB entity 'Anti-(ED-B) scFV') (supplementary)	nanobody	9OJO:compound 1 (A1CB1)	small_molecule	0	17	21	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2M:VHH3	nanobody	8Z8M:TNF30 VHH (supplementary)	nanobody	1	20	18	0.027	0.056	common groove (rho=0)	3	0.013	single-protomer binder A moved by rho=1	A137
+5M2M:VHH3	nanobody	9BN7:VNAR C4	nanobody	15	20	22	0.556	0.75	common groove (rho=0)	102	0.475	common groove (rho=0)	A22 A23 A24 A65 A66 A67 A68 A70 A105 A107 A138 A139 A140 A141 A142
+5M2M:VHH3	nanobody	9DJW:VNAR D1	nanobody	0	20	20	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2M:VHH3	nanobody	3L9J:tetranectin-derived TNF antagonist	other_binder	14	20	23	0.483	0.7	common groove (rho=0)	158	0.806	common groove (rho=0)	A23 A24 A65 A66 A67 A68 A70 A105 A107 A111 A138 A140 A141 A142
+5M2M:VHH3	nanobody	3IT8:Yaba-like disease virus 2L protein	other_binder	2	20	20	0.053	0.1	single-protomer binder A moved by rho=1	9	0.042	single-protomer binder A moved by rho=1	B21 B23
+5M2M:VHH3	nanobody	4TWT:bicyclic peptide M21	other_binder	0	20	19	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2M:VHH3	nanobody	7TA3:alpha-peptide-3	other_binder	0	20	25	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2M:VHH3	nanobody	2AZ5:SPD304 (CCD 307)	small_molecule	0	20	16	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2M:VHH3	nanobody	5MU8:JNJ525 (CCD JNI) [site1]	small_molecule	0	20	15	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2M:VHH3	nanobody	5MU8:JNJ525 (CCD JNI) [site3]	small_molecule	0	20	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2M:VHH3	nanobody	5MU8:JNJ525 (CCD JNI) [site2]	small_molecule	0	20	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2M:VHH3	nanobody	6OOZ:UCB benzimidazole A6Y	small_molecule	0	20	20	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2M:VHH3	nanobody	6X82:isoquinoline cpd 4 (UTM)	small_molecule	0	20	26	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2M:VHH3	nanobody	7JRA:quinoline VGY	small_molecule	0	20	22	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5M2M:VHH3	nanobody	9OJO:compound 1 (A1CB1)	small_molecule	0	20	21	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+8Z8M:TNF30 VHH (supplementary)	nanobody	9BN7:VNAR C4	nanobody	0	18	22	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+8Z8M:TNF30 VHH (supplementary)	nanobody	9DJW:VNAR D1	nanobody	3	18	20	0.086	0.167	common groove (rho=0)	13	0.107	common groove (rho=0)	A87 A91 B31
+8Z8M:TNF30 VHH (supplementary)	nanobody	3L9J:tetranectin-derived TNF antagonist	other_binder	0	18	23	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+8Z8M:TNF30 VHH (supplementary)	nanobody	3IT8:Yaba-like disease virus 2L protein	other_binder	4	18	20	0.118	0.222	common groove (rho=0)	23	0.125	common groove (rho=0)	A87 A91 B31 B145
+8Z8M:TNF30 VHH (supplementary)	nanobody	4TWT:bicyclic peptide M21	other_binder	0	18	19	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+8Z8M:TNF30 VHH (supplementary)	nanobody	7TA3:alpha-peptide-3	other_binder	2	18	25	0.049	0.111	single-protomer binder B moved by rho=1	0	0.0	common groove (rho=0)	B146 B147
+8Z8M:TNF30 VHH (supplementary)	nanobody	2AZ5:SPD304 (CCD 307)	small_molecule	0	18	16	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+8Z8M:TNF30 VHH (supplementary)	nanobody	5MU8:JNJ525 (CCD JNI) [site1]	small_molecule	0	18	15	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+8Z8M:TNF30 VHH (supplementary)	nanobody	5MU8:JNJ525 (CCD JNI) [site3]	small_molecule	0	18	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+8Z8M:TNF30 VHH (supplementary)	nanobody	5MU8:JNJ525 (CCD JNI) [site2]	small_molecule	0	18	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+8Z8M:TNF30 VHH (supplementary)	nanobody	6OOZ:UCB benzimidazole A6Y	small_molecule	0	18	20	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+8Z8M:TNF30 VHH (supplementary)	nanobody	6X82:isoquinoline cpd 4 (UTM)	small_molecule	0	18	26	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+8Z8M:TNF30 VHH (supplementary)	nanobody	7JRA:quinoline VGY	small_molecule	0	18	22	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+8Z8M:TNF30 VHH (supplementary)	nanobody	9OJO:compound 1 (A1CB1)	small_molecule	0	18	21	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+9BN7:VNAR C4	nanobody	9DJW:VNAR D1	nanobody	0	22	20	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+9BN7:VNAR C4	nanobody	3L9J:tetranectin-derived TNF antagonist	other_binder	17	22	23	0.607	0.773	common groove (rho=0)	112	0.563	common groove (rho=0)	A23 A24 A65 A66 A67 A68 A69 A70 A72 A104 A105 A107 A138 A140 A141 A142 A143
+9BN7:VNAR C4	nanobody	3IT8:Yaba-like disease virus 2L protein	other_binder	1	22	20	0.024	0.05	single-protomer binder A moved by rho=1	0	0.0	common groove (rho=0)	B23
+9BN7:VNAR C4	nanobody	4TWT:bicyclic peptide M21	other_binder	0	22	19	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+9BN7:VNAR C4	nanobody	7TA3:alpha-peptide-3	other_binder	0	22	25	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+9BN7:VNAR C4	nanobody	2AZ5:SPD304 (CCD 307)	small_molecule	0	22	16	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+9BN7:VNAR C4	nanobody	5MU8:JNJ525 (CCD JNI) [site1]	small_molecule	0	22	15	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+9BN7:VNAR C4	nanobody	5MU8:JNJ525 (CCD JNI) [site3]	small_molecule	0	22	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+9BN7:VNAR C4	nanobody	5MU8:JNJ525 (CCD JNI) [site2]	small_molecule	0	22	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+9BN7:VNAR C4	nanobody	6OOZ:UCB benzimidazole A6Y	small_molecule	0	22	20	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+9BN7:VNAR C4	nanobody	6X82:isoquinoline cpd 4 (UTM)	small_molecule	0	22	26	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+9BN7:VNAR C4	nanobody	7JRA:quinoline VGY	small_molecule	0	22	22	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+9BN7:VNAR C4	nanobody	9OJO:compound 1 (A1CB1)	small_molecule	0	22	21	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+9DJW:VNAR D1	nanobody	3L9J:tetranectin-derived TNF antagonist	other_binder	0	20	23	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+9DJW:VNAR D1	nanobody	3IT8:Yaba-like disease virus 2L protein	other_binder	9	20	20	0.29	0.45	common groove (rho=0)	92	0.385	common groove (rho=0)	A86 A87 A91 A127 B30 B31 B32 B33 B34
+9DJW:VNAR D1	nanobody	4TWT:bicyclic peptide M21	other_binder	0	20	19	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+9DJW:VNAR D1	nanobody	7TA3:alpha-peptide-3	other_binder	6	20	25	0.154	0.3	single-protomer binder B moved by rho=1	5	0.029	single-protomer binder B moved by rho=1	B9 B13 B33 B34 B36 B38
+9DJW:VNAR D1	nanobody	2AZ5:SPD304 (CCD 307)	small_molecule	0	20	16	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+9DJW:VNAR D1	nanobody	5MU8:JNJ525 (CCD JNI) [site1]	small_molecule	0	20	15	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+9DJW:VNAR D1	nanobody	5MU8:JNJ525 (CCD JNI) [site3]	small_molecule	0	20	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+9DJW:VNAR D1	nanobody	5MU8:JNJ525 (CCD JNI) [site2]	small_molecule	0	20	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+9DJW:VNAR D1	nanobody	6OOZ:UCB benzimidazole A6Y	small_molecule	0	20	20	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+9DJW:VNAR D1	nanobody	6X82:isoquinoline cpd 4 (UTM)	small_molecule	0	20	26	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+9DJW:VNAR D1	nanobody	7JRA:quinoline VGY	small_molecule	0	20	22	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+9DJW:VNAR D1	nanobody	9OJO:compound 1 (A1CB1)	small_molecule	0	20	21	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3L9J:tetranectin-derived TNF antagonist	other_binder	3IT8:Yaba-like disease virus 2L protein	other_binder	1	23	20	0.024	0.05	single-protomer binder A moved by rho=1	5	0.023	single-protomer binder A moved by rho=1	B23
+3L9J:tetranectin-derived TNF antagonist	other_binder	4TWT:bicyclic peptide M21	other_binder	0	23	19	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3L9J:tetranectin-derived TNF antagonist	other_binder	7TA3:alpha-peptide-3	other_binder	0	23	25	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3L9J:tetranectin-derived TNF antagonist	other_binder	2AZ5:SPD304 (CCD 307)	small_molecule	0	23	16	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3L9J:tetranectin-derived TNF antagonist	other_binder	5MU8:JNJ525 (CCD JNI) [site1]	small_molecule	0	23	15	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3L9J:tetranectin-derived TNF antagonist	other_binder	5MU8:JNJ525 (CCD JNI) [site3]	small_molecule	0	23	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3L9J:tetranectin-derived TNF antagonist	other_binder	5MU8:JNJ525 (CCD JNI) [site2]	small_molecule	0	23	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3L9J:tetranectin-derived TNF antagonist	other_binder	6OOZ:UCB benzimidazole A6Y	small_molecule	0	23	20	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3L9J:tetranectin-derived TNF antagonist	other_binder	6X82:isoquinoline cpd 4 (UTM)	small_molecule	0	23	26	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3L9J:tetranectin-derived TNF antagonist	other_binder	7JRA:quinoline VGY	small_molecule	0	23	22	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3L9J:tetranectin-derived TNF antagonist	other_binder	9OJO:compound 1 (A1CB1)	small_molecule	0	23	21	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3IT8:Yaba-like disease virus 2L protein	other_binder	4TWT:bicyclic peptide M21	other_binder	0	20	19	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3IT8:Yaba-like disease virus 2L protein	other_binder	7TA3:alpha-peptide-3	other_binder	2	20	25	0.047	0.1	single-protomer binder B moved by rho=1	2	0.02	single-protomer binder B moved by rho=1	B33 B34
+3IT8:Yaba-like disease virus 2L protein	other_binder	2AZ5:SPD304 (CCD 307)	small_molecule	0	20	16	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3IT8:Yaba-like disease virus 2L protein	other_binder	5MU8:JNJ525 (CCD JNI) [site1]	small_molecule	0	20	15	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3IT8:Yaba-like disease virus 2L protein	other_binder	5MU8:JNJ525 (CCD JNI) [site3]	small_molecule	0	20	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3IT8:Yaba-like disease virus 2L protein	other_binder	5MU8:JNJ525 (CCD JNI) [site2]	small_molecule	0	20	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3IT8:Yaba-like disease virus 2L protein	other_binder	6OOZ:UCB benzimidazole A6Y	small_molecule	0	20	20	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3IT8:Yaba-like disease virus 2L protein	other_binder	6X82:isoquinoline cpd 4 (UTM)	small_molecule	0	20	26	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3IT8:Yaba-like disease virus 2L protein	other_binder	7JRA:quinoline VGY	small_molecule	0	20	22	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+3IT8:Yaba-like disease virus 2L protein	other_binder	9OJO:compound 1 (A1CB1)	small_molecule	0	20	21	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+4TWT:bicyclic peptide M21	other_binder	7TA3:alpha-peptide-3	other_binder	10	19	25	0.294	0.526	common groove (rho=0)	95	0.529	common groove (rho=0)	A15 A57 A59 A119 A121 A147 A148 A149 A151 A155
+4TWT:bicyclic peptide M21	other_binder	2AZ5:SPD304 (CCD 307)	small_molecule	10	19	16	0.4	0.625	common groove (rho=0)	24	0.775	common groove (rho=0)	A57 A59 A60 A119 A120 A121 A151 B57 B119 B121
+4TWT:bicyclic peptide M21	other_binder	5MU8:JNJ525 (CCD JNI) [site1]	small_molecule	11	19	15	0.478	0.733	common groove (rho=0)	29	0.795	common groove (rho=0)	A57 A59 A60 A119 A120 A121 A151 A155 B57 B119 B121
+4TWT:bicyclic peptide M21	other_binder	5MU8:JNJ525 (CCD JNI) [site3]	small_molecule	3	19	4	0.15	0.75	common groove (rho=0)	32	0.426	common groove (rho=0)	A15 A151 B157
+4TWT:bicyclic peptide M21	other_binder	5MU8:JNJ525 (CCD JNI) [site2]	small_molecule	3	19	4	0.15	0.75	common groove (rho=0)	18	0.223	common groove (rho=0)	A119 B119 B121
+4TWT:bicyclic peptide M21	other_binder	6OOZ:UCB benzimidazole A6Y	small_molecule	8	19	20	0.258	0.421	common groove (rho=0)	14	0.17	common groove (rho=0)	A57 A59 A119 A121 A155 B57 B119 B121
+4TWT:bicyclic peptide M21	other_binder	6X82:isoquinoline cpd 4 (UTM)	small_molecule	13	19	26	0.406	0.684	common groove (rho=0)	21	0.595	common groove (rho=0)	A57 A59 A60 A119 A120 A121 A151 A155 B57 B119 B121 B155 B157
+4TWT:bicyclic peptide M21	other_binder	7JRA:quinoline VGY	small_molecule	8	19	22	0.242	0.421	common groove (rho=0)	19	0.213	common groove (rho=0)	A57 A59 A119 A155 B57 B119 B121 B155
+4TWT:bicyclic peptide M21	other_binder	9OJO:compound 1 (A1CB1)	small_molecule	12	19	21	0.429	0.632	common groove (rho=0)	31	0.372	common groove (rho=0)	A57 A59 A60 A119 A120 A121 A151 A155 B57 B119 B121 B157
+7TA3:alpha-peptide-3	other_binder	2AZ5:SPD304 (CCD 307)	small_molecule	7	25	16	0.206	0.438	common groove (rho=0)	26	0.725	common groove (rho=0)	A57 A59 A61 A119 A121 A122 A151
+7TA3:alpha-peptide-3	other_binder	5MU8:JNJ525 (CCD JNI) [site1]	small_molecule	8	25	15	0.25	0.533	common groove (rho=0)	35	0.206	common groove (rho=0)	A57 A59 A61 A119 A121 A122 A151 A155
+7TA3:alpha-peptide-3	other_binder	5MU8:JNJ525 (CCD JNI) [site3]	small_molecule	3	25	4	0.115	0.75	common groove (rho=0)	41	0.26	common groove (rho=0)	A15 A36 A151
+7TA3:alpha-peptide-3	other_binder	5MU8:JNJ525 (CCD JNI) [site2]	small_molecule	2	25	4	0.074	0.5	single-protomer binder A moved by rho=1	22	0.137	common groove (rho=0)	B119 B121
+7TA3:alpha-peptide-3	other_binder	6OOZ:UCB benzimidazole A6Y	small_molecule	7	25	20	0.184	0.35	common groove (rho=0)	22	0.142	single-protomer binder A moved by rho=1	A57 A59 A119 A121 A123 A155 A157
+7TA3:alpha-peptide-3	other_binder	6X82:isoquinoline cpd 4 (UTM)	small_molecule	9	25	26	0.214	0.36	common groove (rho=0)	37	0.225	single-protomer binder A moved by rho=1	A11 A57 A59 A119 A121 A151 A155 A156 A157
+7TA3:alpha-peptide-3	other_binder	7JRA:quinoline VGY	small_molecule	8	25	22	0.205	0.364	common groove (rho=0)	29	0.191	single-protomer binder A moved by rho=1	A11 A57 A59 A119 A123 A155 A156 A157
+7TA3:alpha-peptide-3	other_binder	9OJO:compound 1 (A1CB1)	small_molecule	7	25	21	0.179	0.333	common groove (rho=0)	23	0.931	common groove (rho=0)	A57 A59 A119 A121 A151 A155 A157
+2AZ5:SPD304 (CCD 307)	small_molecule	5MU8:JNJ525 (CCD JNI) [site1]	small_molecule	13	16	15	0.722	0.867	common groove (rho=0)	32	0.875	common groove (rho=0)	A57 A59 A60 A61 A119 A120 A121 A122 A151 B57 B59 B119 B121
+2AZ5:SPD304 (CCD 307)	small_molecule	5MU8:JNJ525 (CCD JNI) [site3]	small_molecule	1	16	4	0.053	0.25	common groove (rho=0)	0	0.0	common groove (rho=0)	A151
+2AZ5:SPD304 (CCD 307)	small_molecule	5MU8:JNJ525 (CCD JNI) [site2]	small_molecule	4	16	4	0.25	1.0	common groove (rho=0)	26	0.7	common groove (rho=0)	A119 B119 B120 B121
+2AZ5:SPD304 (CCD 307)	small_molecule	6OOZ:UCB benzimidazole A6Y	small_molecule	11	16	20	0.44	0.688	common groove (rho=0)	25	1.0	common groove (rho=0)	A57 A59 A119 A121 B57 B59 B60 B119 B120 B121 B151
+2AZ5:SPD304 (CCD 307)	small_molecule	6X82:isoquinoline cpd 4 (UTM)	small_molecule	14	16	26	0.5	0.875	common groove (rho=0)	27	0.714	common groove (rho=0)	A57 A59 A60 A119 A120 A121 A151 B57 B59 B60 B119 B120 B121 B151
+2AZ5:SPD304 (CCD 307)	small_molecule	7JRA:quinoline VGY	small_molecule	10	16	22	0.357	0.625	common groove (rho=0)	23	0.675	common groove (rho=0)	A57 A59 A119 B57 B59 B60 B119 B120 B121 B151
+2AZ5:SPD304 (CCD 307)	small_molecule	9OJO:compound 1 (A1CB1)	small_molecule	11	16	21	0.423	0.688	common groove (rho=0)	15	0.5	common groove (rho=0)	A57 A59 A60 A119 A120 A121 A151 B57 B59 B119 B121
+5MU8:JNJ525 (CCD JNI) [site1]	small_molecule	5MU8:JNJ525 (CCD JNI) [site3]	small_molecule	1	15	4	0.056	0.25	common groove (rho=0)	0	0.0	common groove (rho=0)	A151
+5MU8:JNJ525 (CCD JNI) [site1]	small_molecule	5MU8:JNJ525 (CCD JNI) [site2]	small_molecule	3	15	4	0.188	0.75	common groove (rho=0)	16	0.538	common groove (rho=0)	A119 B119 B121
+5MU8:JNJ525 (CCD JNI) [site1]	small_molecule	6OOZ:UCB benzimidazole A6Y	small_molecule	9	15	20	0.346	0.6	common groove (rho=0)	18	0.538	common groove (rho=0)	A57 A59 A119 A121 A155 B57 B59 B119 B121
+5MU8:JNJ525 (CCD JNI) [site1]	small_molecule	6X82:isoquinoline cpd 4 (UTM)	small_molecule	12	15	26	0.414	0.8	common groove (rho=0)	22	0.615	common groove (rho=0)	A57 A59 A60 A119 A120 A121 A151 A155 B57 B59 B119 B121
+5MU8:JNJ525 (CCD JNI) [site1]	small_molecule	7JRA:quinoline VGY	small_molecule	8	15	22	0.276	0.533	common groove (rho=0)	20	0.59	common groove (rho=0)	A57 A59 A119 A155 B57 B59 B119 B121
+5MU8:JNJ525 (CCD JNI) [site1]	small_molecule	9OJO:compound 1 (A1CB1)	small_molecule	13	15	21	0.565	0.867	common groove (rho=0)	25	0.897	common groove (rho=0)	A57 A59 A60 A119 A120 A121 A151 A155 B57 B59 B119 B121 B122
+5MU8:JNJ525 (CCD JNI) [site3]	small_molecule	5MU8:JNJ525 (CCD JNI) [site2]	small_molecule	0	4	4	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5MU8:JNJ525 (CCD JNI) [site3]	small_molecule	6OOZ:UCB benzimidazole A6Y	small_molecule	0	4	20	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5MU8:JNJ525 (CCD JNI) [site3]	small_molecule	6X82:isoquinoline cpd 4 (UTM)	small_molecule	2	4	26	0.071	0.5	common groove (rho=0)	1	0.079	common groove (rho=0)	A151 B157
+5MU8:JNJ525 (CCD JNI) [site3]	small_molecule	7JRA:quinoline VGY	small_molecule	0	4	22	0.0	0.0	common groove (rho=0)	0	0.0	common groove (rho=0)	
+5MU8:JNJ525 (CCD JNI) [site3]	small_molecule	9OJO:compound 1 (A1CB1)	small_molecule	2	4	21	0.087	0.5	common groove (rho=0)	5	0.211	common groove (rho=0)	A151 B157
+5MU8:JNJ525 (CCD JNI) [site2]	small_molecule	6OOZ:UCB benzimidazole A6Y	small_molecule	4	4	20	0.2	1.0	common groove (rho=0)	6	0.179	common groove (rho=0)	A119 B119 B120 B121
+5MU8:JNJ525 (CCD JNI) [site2]	small_molecule	6X82:isoquinoline cpd 4 (UTM)	small_molecule	4	4	26	0.154	1.0	common groove (rho=0)	4	0.167	common groove (rho=0)	A119 B119 B120 B121
+5MU8:JNJ525 (CCD JNI) [site2]	small_molecule	7JRA:quinoline VGY	small_molecule	4	4	22	0.182	1.0	common groove (rho=0)	5	0.128	common groove (rho=0)	A119 B119 B120 B121
+5MU8:JNJ525 (CCD JNI) [site2]	small_molecule	9OJO:compound 1 (A1CB1)	small_molecule	3	4	21	0.136	0.75	common groove (rho=0)	3	0.103	common groove (rho=0)	A119 B119 B121
+6OOZ:UCB benzimidazole A6Y	small_molecule	6X82:isoquinoline cpd 4 (UTM)	small_molecule	18	20	26	0.643	0.9	common groove (rho=0)	30	0.786	common groove (rho=0)	A57 A59 A119 A121 A155 A157 B57 B59 B60 B119 B120 B121 B151 C57 C59 C119 C121 C122
+6OOZ:UCB benzimidazole A6Y	small_molecule	7JRA:quinoline VGY	small_molecule	18	20	22	0.75	0.9	common groove (rho=0)	24	0.774	common groove (rho=0)	A57 A59 A119 A123 A155 A157 B57 B59 B60 B119 B120 B121 B151 C57 C59 C119 C121 C122
+6OOZ:UCB benzimidazole A6Y	small_molecule	9OJO:compound 1 (A1CB1)	small_molecule	13	20	21	0.464	0.65	common groove (rho=0)	16	0.552	common groove (rho=0)	A57 A59 A119 A121 A155 A157 B57 B59 B119 B121 C57 C119 C155
+6X82:isoquinoline cpd 4 (UTM)	small_molecule	7JRA:quinoline VGY	small_molecule	20	26	22	0.714	0.909	common groove (rho=0)	32	0.833	common groove (rho=0)	A11 A57 A59 A119 A155 A156 A157 B57 B59 B60 B119 B120 B121 B151 B155 C57 C59 C119 C121 C122
+6X82:isoquinoline cpd 4 (UTM)	small_molecule	9OJO:compound 1 (A1CB1)	small_molecule	16	26	21	0.516	0.762	common groove (rho=0)	19	0.571	common groove (rho=0)	A57 A59 A60 A119 A120 A121 A151 A155 A157 B57 B59 B119 B121 B157 C57 C119
+7JRA:quinoline VGY	small_molecule	9OJO:compound 1 (A1CB1)	small_molecule	12	22	21	0.387	0.571	common groove (rho=0)	17	0.655	common groove (rho=0)	A57 A59 A119 A155 A157 B57 B59 B119 B121 C57 C119 C157

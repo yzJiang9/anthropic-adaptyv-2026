@@ -1,0 +1,12 @@
+{
+  "design_path": "/gpfs/gibbs/pi/gerstein/yj329/EGFR/bindcraft/results/P2_mini_r1/",
+  "binder_name": "egfr_P2_mini_r1",
+  "starting_pdb": "/gpfs/gibbs/pi/gerstein/yj329/EGFR/data/target_P2.pdb",
+  "chains": "A",
+  "target_hotspot_residues": "411,412,417",
+  "lengths": [
+    65,
+    100
+  ],
+  "number_of_final_designs": 30
+}

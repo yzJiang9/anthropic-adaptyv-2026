@@ -1,0 +1,6 @@
+# Plan addendum 3 (mouse track). Written after the first AF2/Boltz predictions of the factor pipeline started but BEFORE any factor result was analysed.
+# Adds two DESCRIPTIVE splits of the negatives that follow from a fixed property of the data (family membership, tables/mouse_diag_set.tsv: family_of_positives); they never decide a protocol.
+descriptive_splits:
+  in_family_negatives: "the 5 NEG9 sequences of the positives' own family (cluster c30_2ac2cad99ba4, same backbone family): AUC / FP of POS vs these 5 asks whether a score ranks strong vs weak binders WITHIN a family (an affinity-like question)"
+  out_of_family_negatives: "the 4 NEG9 sequences of other families (c30_b267ad8cee65 x2, c30_d44c1487e218, c30_e942a6e6da64): FP among these 4 and their mean ipSAE ask whether a score recognises species specificity ACROSS backbones"
+note: "n = 3 positives from ONE family: every statement is anecdotal; with a single positive lineage no protocol can be validated at lineage level"

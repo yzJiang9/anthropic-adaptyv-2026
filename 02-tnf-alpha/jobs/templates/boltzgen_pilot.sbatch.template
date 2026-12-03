@@ -1,0 +1,241 @@
+#!/bin/bash
+# =====================================================================================================================
+# boltzgen_pilot.sbatch.template   --   TNF-alpha campaign, BoltzGen 0.3.2 pilot / smoke-test job (1 GPU, lab partition)
+# Written 2026-10-06 by agent "tools". NOT submitted by the author of this file. Validate with:
+#     bash -n jobs/templates/boltzgen_pilot.sbatch.template
+#     sbatch --test-only <same options you will use> jobs/templates/boltzgen_pilot.sbatch.template      (estimates start time only)
+#
+# This file is a valid sbatch script as it stands; all run-specific inputs come from environment variables passed with
+# --export (Slurm cannot expand variables inside #SBATCH lines, so resources are overridden on the sbatch command line).
+#
+# Example (smoke test, 2 designs, A100):
+#   mkdir -p /gpfs/gibbs/pi/gerstein/yj329/TNF-alpha/designs_raw
+#   sbatch -J tnf_bg_smoke -t 00:25:00 \
+#     --export=ALL,SPEC=configs/specs/E1_trimer.yaml,TAG=smoke_E1,NDES=2,BUDGET=2,DBS=2 \
+#     jobs/templates/boltzgen_pilot.sbatch.template
+# Example (RTX 3090 instead of A100; 24 GB, memory for ~560 tokens UNVERIFIED, so also lower the guard):
+#   sbatch --gres=gpu:rtx3090:1 --export=ALL,SPEC=...,TAG=...,MIN_GPU_MIB=20000 jobs/templates/boltzgen_pilot.sbatch.template
+# Re-submission with the SAME TAG/SPEC continues where the previous job stopped (BoltzGen --reuse; verified in EGFR logs).
+#
+# Inputs (environment variables)
+#   SPEC            required  space-separated YAML design spec(s); relative paths are relative to the project root
+#   TAG             required  output directory name: $OUTROOT/$TAG
+#   NDES            default 4       --num_designs
+#   BUDGET          default $NDES  --budget (size of the final diversity-optimised set)
+#   DBS             default 2      --diffusion_batch_size (all designs of one batch share one binder length)
+#   ALPHA           default 0.2    --alpha (0 = quality only, 1 = diversity only)
+#   PROTOCOL        default protein-anything
+#   AVOID           default C      --inverse_fold_avoid (residues the inverse-folding step may not use)
+#   NUM_WORKERS     default 2      --num_workers (DataLoader workers)
+#   ANALYSIS_PROCS  default 4      --config analysis num_processes=...  (BoltzGen default is 32 spawn-workers, which
+#                                   OOM-killed the EGFR production jobs at 32 GB; capped here)
+#   EXTRA           default ""     extra arguments appended to 'boltzgen run' (e.g. "--config design sampling_steps=250")
+#   OUTROOT         default $TNF/designs_raw
+#   MIN_GPU_MIB     default 40000  abort (before any model work) when the GPU has less memory than this
+#   GPU_HOURS_LIMIT default 2.0    pilot ceiling checked against scripts/ledger.py (sacct based) before starting
+#   DRY_RUN=1       print what would run and exit 0 before touching the GPU (CPU-only test of the script logic)
+#   HEALTH_ONLY=1   run only the pre-flight (GPU visible?, torch CUDA, weights on disk, spec parses) and exit 0: ~1 min of
+#                   GPU time; cheap insurance per GPU type (an EGFR A100 test job, 11720725 on 2026-10-01, could not open its
+#                   GPU; a later job, 12012966 on 2026-10-05, ran fine on an A100 of the same node)
+# Exit codes: 0 ok | 3 budget guard | 4 GPU too small | 5 no CUDA | 6 spec check failed | 7 empty files from a previous
+#             partial run | 8 bad input | 124 stopped by the time-limit signal | other = boltzgen return code
+# =====================================================================================================================
+#SBATCH -J tnf_bg_pilot
+#SBATCH -A gerstein
+#SBATCH -p pi_gerstein_gpu
+#SBATCH --gres=gpu:a100:1
+#SBATCH -N 1
+#SBATCH -c 8
+#SBATCH --mem=64G
+#SBATCH -t 00:40:00
+#SBATCH --no-requeue
+#SBATCH --open-mode=append
+#SBATCH --signal=B:USR1@180
+#SBATCH -o /gpfs/gibbs/pi/gerstein/yj329/TNF-alpha/logs/%x_%j.out
+#SBATCH -e /gpfs/gibbs/pi/gerstein/yj329/TNF-alpha/logs/%x_%j.err
+
+set -uo pipefail
+
+TNF=/gpfs/gibbs/pi/gerstein/yj329/TNF-alpha
+JOB=${SLURM_JOB_ID:-nojob}
+T0=$(date +%s)
+utc() { date -u +%FT%TZ; }
+
+# ----------------------------------------------------------------------------------------------------------- 0. inputs
+: "${SPEC:?set SPEC=<yaml path(s)>}"
+: "${TAG:?set TAG=<output dir name>}"
+NDES=${NDES:-4}; BUDGET=${BUDGET:-$NDES}; DBS=${DBS:-2}; ALPHA=${ALPHA:-0.2}
+PROTOCOL=${PROTOCOL:-protein-anything}; AVOID=${AVOID:-C}
+NUM_WORKERS=${NUM_WORKERS:-2}; ANALYSIS_PROCS=${ANALYSIS_PROCS:-4}; EXTRA=${EXTRA:-}
+OUTROOT=${OUTROOT:-$TNF/designs_raw}; MIN_GPU_MIB=${MIN_GPU_MIB:-40000}; GPU_HOURS_LIMIT=${GPU_HOURS_LIMIT:-2.0}
+DRY_RUN=${DRY_RUN:-0}
+OUT=$OUTROOT/$TAG
+case "$TAG" in */*|"") echo "BAD_INPUT TAG must be a plain name"; exit 8;; esac
+
+SPEC_ARGS=()
+for s in $SPEC; do
+  case "$s" in /*) p="$s";; *) p="$TNF/$s";; esac
+  [ -f "$p" ] || { echo "BAD_INPUT spec not found: $p"; exit 8; }
+  SPEC_ARGS+=("$p")
+done
+
+# ---------------------------------------------------------------------------------- 1. budget guard (sacct based ledger)
+if [ "$DRY_RUN" != "1" ]; then
+  LEDGER=$TNF/scripts/ledger.py
+  if [ ! -f "$LEDGER" ]; then echo "BUDGET_GUARD ledger script missing ($LEDGER); refusing to run"; exit 3; fi
+  if ! "$TNF/environment/venv_analysis/bin/python" "$LEDGER" check --limit "$GPU_HOURS_LIMIT"; then
+    echo "BUDGET_GUARD cumulative recorded GPU-hours >= $GPU_HOURS_LIMIT; refusing to run"; exit 3
+  fi
+fi
+
+# ----------------------------------------------------------------------- 2. offline environment (EGFR toolchain, read-only)
+# shellcheck disable=SC1091
+source "$TNF/environment/gpu_env.sh"          # caches under $TNF/environment/cache, HF_HUB_OFFLINE=1, BOLTZGEN_* paths
+# shellcheck disable=SC1091
+source "$BOLTZGEN_VENV/bin/activate"
+export PYTHONDONTWRITEBYTECODE=1
+
+echo "JOB_START utc=$(utc) host=$(hostname -s) job=$JOB tag=$TAG spec=\"$SPEC\" ndes=$NDES budget=$BUDGET dbs=$DBS alpha=$ALPHA protocol=$PROTOCOL avoid=$AVOID analysis_procs=$ANALYSIS_PROCS extra=\"$EXTRA\""
+echo "SLURM account=${SLURM_JOB_ACCOUNT:-?} partition=${SLURM_JOB_PARTITION:-?} cpus=${SLURM_CPUS_ON_NODE:-?} mem_per_node_MB=${SLURM_MEM_PER_NODE:-?} gpus=${SLURM_GPUS_ON_NODE:-${SLURM_JOB_GPUS:-?}} time_limit_end=${SLURM_JOB_END_TIME:-?}"
+
+BG_CMD=(boltzgen run "${SPEC_ARGS[@]}" --output "$OUT" --protocol "$PROTOCOL"
+        --num_designs "$NDES" --budget "$BUDGET" --alpha "$ALPHA" --diffusion_batch_size "$DBS"
+        --inverse_fold_avoid "$AVOID" --cache "$BOLTZGEN_MODELS" --devices 1 --num_workers "$NUM_WORKERS"
+        --config analysis "num_processes=$ANALYSIS_PROCS" --reuse)
+# shellcheck disable=SC2206
+[ -n "$EXTRA" ] && BG_CMD+=($EXTRA)
+
+if [ "$DRY_RUN" = "1" ]; then
+  echo "DRY_RUN would create $OUT and run:"; printf ' %q' "${BG_CMD[@]}"; echo
+  echo "DRY_RUN ok (no GPU touched)"; exit 0
+fi
+
+mkdir -p "$OUT" || { echo "BAD_INPUT cannot create $OUT"; exit 8; }
+LOG=$OUT/boltzgen_${JOB}.log
+SMI=$OUT/gpu_samples_${JOB}.csv
+
+# ------------------------------------------------------- 3. GPU / torch / version logging and fail-fast guards (cheap)
+nvidia-smi --query-gpu=index,name,memory.total,driver_version,compute_cap --format=csv,noheader 2>&1 | sed 's/^/GPU_INFO /'
+GPU_MIB=$(nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits 2>/dev/null | head -1 | tr -d ' ')
+GPU_NAME=$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1)
+python - <<'PY'
+import sys, torch
+ok = torch.cuda.is_available()
+print("TORCH torch=%s cuda_runtime=%s cuda_available=%s device=%s capability=%s total_mem_GiB=%s" % (
+    torch.__version__, torch.version.cuda, ok,
+    torch.cuda.get_device_name(0) if ok else None,
+    ".".join(map(str, torch.cuda.get_device_capability(0))) if ok else None,
+    round(torch.cuda.get_device_properties(0).total_memory / 2**30, 1) if ok else None))
+sys.exit(0 if ok else 5)
+PY
+rc=$?; [ $rc -ne 0 ] && { echo "NO_CUDA torch cannot see a GPU; exit 5"; exit 5; }
+if [ -z "$GPU_MIB" ] || [ "$GPU_MIB" -lt "$MIN_GPU_MIB" ]; then
+  echo "GPU_TOO_SMALL gpu=\"$GPU_NAME\" memory_MiB=${GPU_MIB:-unknown} < MIN_GPU_MIB=$MIN_GPU_MIB; exit 4"; exit 4
+fi
+echo "VERSIONS boltzgen=$(boltzgen --version 2>&1 | tail -1) venv=$BOLTZGEN_VENV models=$BOLTZGEN_MODELS"
+
+# provenance: copy the specs, hash the specs and every structure file they reference
+mkdir -p "$OUT/specs_used"
+for p in "${SPEC_ARGS[@]}"; do
+  cp -n "$p" "$OUT/specs_used/" 2>/dev/null
+  echo "SPEC_SHA256 $(sha256sum "$p" | cut -d' ' -f1) $p"
+  d=$(dirname "$p")
+  grep -E '^[[:space:]]*(-[[:space:]]*)?path:' "$p" | sed -E 's/^[^:]*:[[:space:]]*//; s/[[:space:]]+#.*$//' | while read -r f; do
+    case "$f" in /*) q="$f";; *) q="$d/$f";; esac
+    [ -f "$q" ] && echo "TARGET_SHA256 $(sha256sum "$q" | cut -d' ' -f1) $q"
+  done
+done
+
+# offline weights must already be on disk (compute nodes have no internet); fail fast instead of after the design step
+SNAP=$(ls -d "$BOLTZGEN_MODELS"/models--boltzgen--boltzgen-1/snapshots/*/ 2>/dev/null | head -1)
+for f in boltzgen1_diverse.ckpt boltzgen1_adherence.ckpt boltzgen1_ifold.ckpt boltz2_conf_final.ckpt; do
+  [ -e "${SNAP}${f}" ] || { echo "BAD_INPUT missing offline weight ${SNAP}${f}"; exit 8; }
+done
+ls "$BOLTZGEN_MODELS"/datasets--boltzgen--inference-data/snapshots/*/mols.zip >/dev/null 2>&1 || { echo "BAD_INPUT mols.zip missing"; exit 8; }
+echo "WEIGHTS_OK snapshot=${SNAP}"
+
+# CPU-only spec validation first (input_error is not a biological result); ~15 s, no GPU needed
+for p in "${SPEC_ARGS[@]}"; do
+  if ! boltzgen check "$p" --output "$OUT/spec_check" --cache "$BOLTZGEN_MODELS" > "$OUT/spec_check_${JOB}.txt" 2>&1; then
+    echo "FAIL_CLASS=input_error boltzgen check failed for $p (see $OUT/spec_check_${JOB}.txt)"; exit 6
+  fi
+  # a PDB homo-oligomer target silently loses chains B/C in BoltzGen 0.3.2 (see environment/checks/boltzgen_parse_check.py)
+  if ! python "$TNF/environment/checks/boltzgen_parse_check.py" "$p" > "$OUT/parse_check_${JOB}.txt" 2>&1; then
+    echo "FAIL_CLASS=input_error target chain(s) not resolved for $p (see $OUT/parse_check_${JOB}.txt)"; cat "$OUT/parse_check_${JOB}.txt" | tail -8; exit 6
+  fi
+done
+if [ "${HEALTH_ONLY:-0}" = "1" ]; then
+  echo "HEALTH_ONLY ok: GPU visible ($GPU_NAME, ${GPU_MIB} MiB), torch CUDA ok, weights present, spec parses. No model was run."
+  echo "JOB_END utc=$(utc) job=$JOB rc=0 (health only)"; exit 0
+fi
+# empty files left by a killed earlier run make the analysis step crash AFTER the GPU work ('There are no blocks in the file')
+NEMPTY=$(find "$OUT" -type f -size 0 \( -name '*.cif' -o -name '*.npz' -o -name '*.pdb' \) 2>/dev/null | wc -l)
+if [ "$NEMPTY" -gt 0 ] && [ "${ALLOW_EMPTY_FILES:-0}" != "1" ]; then
+  echo "EMPTY_FILES n=$NEMPTY under $OUT (listing first 5); remove them (or set ALLOW_EMPTY_FILES=1) and resubmit; exit 7"
+  find "$OUT" -type f -size 0 \( -name '*.cif' -o -name '*.npz' -o -name '*.pdb' \) | head -5; exit 7
+fi
+
+# ------------------------------------------------------------------ 4. nvidia-smi sampler (1 s) + signal handling
+nvidia-smi --query-gpu=timestamp,index,memory.used,memory.total,utilization.gpu,power.draw --format=csv -l 1 > "$SMI" 2>&1 &
+SMI_PID=$!
+BG_PID=""; TIMELIMIT_HIT=0
+on_usr1() {
+  echo "SIGNAL_USR1 utc=$(utc) time limit in ~180 s: stopping boltzgen so logs are flushed; resubmit with the same TAG to resume"
+  TIMELIMIT_HIT=1
+  if [ -n "$BG_PID" ]; then kill -TERM -- "-$BG_PID" 2>/dev/null || pkill -TERM -P "$BG_PID" 2>/dev/null; fi
+}
+cleanup() { [ -n "${SMI_PID:-}" ] && kill "$SMI_PID" 2>/dev/null; }
+trap on_usr1 USR1
+trap cleanup EXIT
+
+# ---------------------------------------------------------------------------------------------------- 5. run BoltzGen
+echo "CMD ${BG_CMD[*]}"
+T_RUN0=$(date +%s)
+setsid "${BG_CMD[@]}" > >(tee -a "$LOG") 2>&1 &
+BG_PID=$!
+wait "$BG_PID"; RC=$?
+if [ "$TIMELIMIT_HIT" = "1" ]; then wait "$BG_PID" 2>/dev/null; RC=124; fi
+T_RUN1=$(date +%s)
+
+# ------------------------------------------------------------------------------------------------ 6. timing + summary
+kill "$SMI_PID" 2>/dev/null; wait "$SMI_PID" 2>/dev/null; SMI_PID=""
+sleep 2   # let tee flush
+echo "STEP_TIMING_BEGIN"
+grep -a -E 'Step [a-z_]+ completed successfully in [0-9.]+s' "$LOG" 2>/dev/null \
+  | sed -E 's/.*Step ([a-z_]+) completed successfully in ([0-9.]+)s.*/STEP_TIMING step=\1 seconds=\2/' \
+  | tee -a "$OUT/step_timing_${JOB}.txt"
+echo "STEP_TIMING_END"
+PEAK=$(awk -F', ' 'NR>1 {v=$3; gsub(/ MiB/,"",v); if (v+0>m) m=v+0} END{print m+0}' "$SMI")
+NSMP=$(awk 'END{print NR-1}' "$SMI")
+UTIL=$(awk -F', ' 'NR>1 {v=$5; gsub(/ %/,"",v); s+=v; n++} END{if(n) printf "%.1f", s/n; else print "NA"}' "$SMI")
+FAIL_CLASS=none
+if [ "$RC" -ne 0 ]; then
+  ERRF=$(scontrol show job "$JOB" 2>/dev/null | sed -n 's/^ *StdErr=//p' | head -1)
+  if grep -a -q -i -E 'out of memory|OutOfMemoryError|oom_kill|oom-kill' "$LOG" ${ERRF:+"$ERRF"} 2>/dev/null; then FAIL_CLASS=oom; else FAIL_CLASS=runtime_error; fi
+  [ "$RC" -eq 124 ] && FAIL_CLASS=time_limit_stop
+fi
+T1=$(date +%s)
+ELAPSED=$((T1-T0))
+GPU_H=$(awk -v s="$ELAPSED" 'BEGIN{printf "%.4f", s/3600}')
+echo "GPU_PEAK_MEM_MiB=$PEAK gpu_samples=$NSMP mean_util_percent=$UTIL gpu=\"$GPU_NAME\" gpu_total_MiB=$GPU_MIB"
+echo "TIMING boltzgen_run_seconds=$((T_RUN1-T_RUN0)) job_elapsed_seconds=$ELAPSED gpu_hours_this_job_estimate=$GPU_H (1 GPU; sacct/ledger.py is authoritative)"
+echo "RESULT rc=$RC fail_class=$FAIL_CLASS out=$OUT"
+export M_TAG="$TAG" M_OUT="$OUT" M_RC="$RC" M_FAIL="$FAIL_CLASS" M_GPU="$GPU_NAME" M_GPU_MIB="$GPU_MIB" M_PEAK="$PEAK" M_UTIL="$UTIL" \
+       M_T0="$T0" M_T1="$T1" M_RUN_S="$((T_RUN1-T_RUN0))" M_SPEC="$SPEC" M_NDES="$NDES" M_BUDGET="$BUDGET" M_DBS="$DBS" M_ALPHA="$ALPHA" \
+       M_PROTOCOL="$PROTOCOL" M_AVOID="$AVOID" M_AP="$ANALYSIS_PROCS" M_EXTRA="$EXTRA" M_CMD="${BG_CMD[*]}" M_JOB="$JOB" M_HOST="$(hostname -s)"
+python - <<'PY'
+import json, os, datetime
+e = os.environ
+iso = lambda t: datetime.datetime.fromtimestamp(int(t), datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+d = dict(job=e["M_JOB"], tag=e["M_TAG"], out=e["M_OUT"], rc=int(e["M_RC"]), fail_class=e["M_FAIL"], host=e["M_HOST"],
+         gpu=e["M_GPU"], gpu_total_MiB=e["M_GPU_MIB"], gpu_peak_mem_MiB=float(e["M_PEAK"]), mean_gpu_util_percent=e["M_UTIL"],
+         utc_start=iso(e["M_T0"]), utc_end=iso(e["M_T1"]), boltzgen_run_seconds=int(e["M_RUN_S"]),
+         job_elapsed_seconds=int(e["M_T1"]) - int(e["M_T0"]), spec=e["M_SPEC"], ndes=int(e["M_NDES"]), budget=int(e["M_BUDGET"]),
+         diffusion_batch_size=int(e["M_DBS"]), alpha=float(e["M_ALPHA"]), protocol=e["M_PROTOCOL"], inverse_fold_avoid=e["M_AVOID"],
+         analysis_num_processes=int(e["M_AP"]), extra=e["M_EXTRA"], command=e["M_CMD"])
+json.dump(d, open(os.path.join(e["M_OUT"], "run_manifest_%s.json" % e["M_JOB"]), "w"), indent=1)
+print("MANIFEST written:", os.path.join(e["M_OUT"], "run_manifest_%s.json" % e["M_JOB"]))
+PY
+echo "LEDGER_HINT after the job has finished run:  $TNF/environment/venv_analysis/bin/python $TNF/scripts/ledger.py add $JOB '<purpose>'"
+echo "JOB_END utc=$(utc) job=$JOB rc=$RC"
+exit $RC

@@ -1,0 +1,9 @@
+model	chain	component	n_residues	n_atoms	auth_seq_ids	action
+human_trimer	A,B,C	altloc atoms	0	0		removed by altloc rule (none present in 1TNF/2TNF)
+human_trimer_1TNF_asdeposited	A,B,C	altloc atoms	0	0		removed by altloc rule (none present in 1TNF/2TNF)
+mouse_trimer	A	HOH	75	75	1197-1271 (75 waters)	removed
+mouse_trimer	A	TRS	1	8	1196	removed
+mouse_trimer	B	HOH	83	83	1196-1278 (83 waters)	removed
+mouse_trimer	B	IPA	1	4	1195	removed
+mouse_trimer	C	HOH	82	82	158-239 (82 waters)	removed
+mouse_trimer	A,B,C	altloc atoms	0	0		removed by altloc rule (none present in 1TNF/2TNF)

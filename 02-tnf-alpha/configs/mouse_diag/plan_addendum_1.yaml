@@ -1,0 +1,10 @@
+# Plan addendum 1 (mouse track). Written 2026-10-08T05:24Z (time typo corrected afterwards), BEFORE any B1 result existed (worker job 12355571 was still on task B0_s1).
+# Does not change any rule of plan.yaml (sha256 in work/mouse_diag/plan.sha256); it adds one factor level.
+added_factors:
+  B1b: >
+    Boltz-2 target-side MSA from UniRef90 instead of Swiss-Prot + PDB seqres: DIAMOND 2.1.24 --sensitive -e 1e-3 -k 5000 against the local read-only EGFR/db/uniref90.dmnd,
+    converted by scripts/mouse_diag/diamond_to_a3m.py (query coverage >= 0.50, identity >= 20 %, redundancy 95 %, <= 3000 rows); species-specific query; binder msa: empty;
+    template unchanged (baseline). Same endpoints, same decision rules, same confirmation rule as every other factor.
+reason: >
+  the B1 MSAs built from Swiss-Prot + PDB are shallow (93 rows for mouse, 99 for human). If B1 shows nothing, depth would be an obvious objection; B1b answers it with the
+  deepest sequence collection available offline. Nothing else is added.

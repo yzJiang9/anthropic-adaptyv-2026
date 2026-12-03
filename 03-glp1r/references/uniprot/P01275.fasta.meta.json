@@ -1,0 +1,19 @@
+{
+  "content_type": "text/plain;format=fasta",
+  "fetched_by": "glp1r_design.fetch_structures",
+  "final_url": "https://rest.uniprot.org/uniprotkb/P01275.fasta",
+  "http_status": 200,
+  "note": "UniProtKB precursor FASTA for peptide-ligand identification by alignment (reference data only)",
+  "response_headers": {
+    "Content-Length": "229",
+    "Content-Type": "text/plain;format=fasta",
+    "Date": "Tue, 13 Oct 2026 03:05:12 GMT",
+    "X-UniProt-Release": "2026_03",
+    "X-UniProt-Release-Date": "02-September-2026"
+  },
+  "retrieved_utc": "2026-10-13T03:05:12Z",
+  "saved_untouched": true,
+  "sha256": "978e55115782c95eeff753eb411ea1502c6ae9bc1f79aa3ecb13b9103293b09b",
+  "size_bytes": 259,
+  "source_url": "https://rest.uniprot.org/uniprotkb/P01275.fasta"
+}

@@ -1,0 +1,202 @@
+{
+  "generated_utc": "2026-10-06T03:36:21Z",
+  "inputs": {
+    "human": "targets/prepared/human_trimer.cif (1TNF-derived, Asp143 grafted; CA atoms only are used)",
+    "mouse": "targets/prepared/mouse_trimer.cif (2TNF-derived)"
+  },
+  "n_modelled_CA_per_protomer": {
+    "human": 152,
+    "mouse": 148
+  },
+  "n_sequence_aligned_pairs_both_modelled_per_protomer": 148,
+  "selected_chain_mapping_human_to_mouse": {
+    "A": "C",
+    "B": "A",
+    "C": "B"
+  },
+  "sequence_based": {
+    "protomer_rmsd_CA": {
+      "A-A": 1.0969374179840088,
+      "A-B": 1.4802429676055908,
+      "A-C": 1.5856201648712158,
+      "B-A": 0.9462138414382935,
+      "B-B": 1.2959448099136353,
+      "B-C": 1.4683783054351807,
+      "C-A": 1.0953699350357056,
+      "C-B": 1.4345545768737793,
+      "C-C": 1.6740580797195435
+    },
+    "protomer_rmsd_selected_mapping": {
+      "A->C": {
+        "n_CA": 148,
+        "rmsd_CA": 1.5856201648712158
+      },
+      "B->A": {
+        "n_CA": 148,
+        "rmsd_CA": 0.9462138414382935
+      },
+      "C->B": {
+        "n_CA": 148,
+        "rmsd_CA": 1.4345545768737793
+      }
+    },
+    "trimer_rmsd_CA": 1.4554661512374878,
+    "trimer_n_CA": 444,
+    "trimer_all_permutations": {
+      "human->mouse A->A,B->B,C->C": 1.4791346788406372,
+      "human->mouse A->A,B->C,C->B": 21.88072967529297,
+      "human->mouse A->B,B->A,C->C": 21.888561248779297,
+      "human->mouse A->B,B->C,C->A": 1.4608631134033203,
+      "human->mouse A->C,B->A,C->B": 1.4554661512374878,
+      "human->mouse A->C,B->B,C->A": 21.930601119995117
+    }
+  },
+  "structure_based_own_DP": {
+    "implementation": "own TM-align-like DP (not the TM-align program); d0=4.530 A for L=148; gap open -0.6, no extension; free end gaps; re-fit on pairs < 4.0 A; 2 iterations",
+    "n_pairs_DP": 148,
+    "n_pairs_within_cutoff": 141,
+    "protomer_rmsd_over_pairs_within_cutoff": {
+      "A->C": {
+        "n_CA": 141,
+        "rmsd_CA": 1.0587931871414185
+      },
+      "B->A": {
+        "n_CA": 141,
+        "rmsd_CA": 0.8705540299415588
+      },
+      "C->B": {
+        "n_CA": 141,
+        "rmsd_CA": 1.2316174507141113
+      }
+    },
+    "trimer_rmsd_CA_pairs_within_cutoff": 1.1781585216522217,
+    "trimer_n_CA_within_cutoff": 423,
+    "trimer_rmsd_CA_all_DP_pairs": 1.4554661512374878,
+    "trimer_n_CA_all_DP_pairs": 444,
+    "tm_score_like": 0.9276254317444301
+  },
+  "gap_placement_alternatives": {
+    "69": {
+      "aa": "C",
+      "blosum62": 645.0,
+      "trimer_rmsd": 1.5397021770477295,
+      "window_mean_dCA": 1.5999839409555856,
+      "window_kernel_sum": 10.385912274977699
+    },
+    "70": {
+      "aa": "P",
+      "blosum62": 657.0,
+      "trimer_rmsd": 1.5124510526657104,
+      "window_mean_dCA": 1.34425987587671,
+      "window_kernel_sum": 10.752399579710135
+    },
+    "71": {
+      "aa": "S",
+      "blosum62": 665.0,
+      "trimer_rmsd": 1.4800934791564941,
+      "window_mean_dCA": 1.111225433692577,
+      "window_kernel_sum": 11.119979848304414
+    },
+    "72": {
+      "aa": "T",
+      "blosum62": 666.0,
+      "trimer_rmsd": 1.4554661512374878,
+      "window_mean_dCA": 0.9754411435327368,
+      "window_kernel_sum": 11.335706597778692
+    },
+    "73": {
+      "aa": "H",
+      "blosum62": 662.0,
+      "trimer_rmsd": 1.4747616052627563,
+      "window_mean_dCA": 1.1076198584310806,
+      "window_kernel_sum": 11.114303647109478
+    },
+    "74": {
+      "aa": "V",
+      "blosum62": 655.0,
+      "trimer_rmsd": 1.5032027959823608,
+      "window_mean_dCA": 1.3541623628290795,
+      "window_kernel_sum": 10.74734455335219
+    },
+    "75": {
+      "aa": "L",
+      "blosum62": 652.0,
+      "trimer_rmsd": 1.5407480001449585,
+      "window_mean_dCA": 1.6396057094994285,
+      "window_kernel_sum": 10.318057295126149
+    }
+  },
+  "gap_placement_best_by_window_kernel": 72,
+  "comparison": {
+    "n_pairs_agree": 147,
+    "n_disagree": 1,
+    "disagreeing_human_residues": "104",
+    "sequence_pairs_further_than_3A_after_trimer_fit": "9,23,88,103-104,106-107,109-110",
+    "n_sequence_pairs_further_than_3A": 9,
+    "gap_region_68_76": {
+      "68": {
+        "seq": 68,
+        "struct": 68,
+        "d_seq": 0.9445917659685051,
+        "d_struct": 0.9451871938074481,
+        "category": "agree"
+      },
+      "69": {
+        "seq": 69,
+        "struct": 69,
+        "d_seq": 0.48491171360782515,
+        "d_struct": 0.5537740211843826,
+        "category": "agree"
+      },
+      "70": {
+        "seq": 70,
+        "struct": 70,
+        "d_seq": 1.2985982872775281,
+        "d_struct": 1.3262748121500598,
+        "category": "agree"
+      },
+      "71": {
+        "seq": 71,
+        "struct": 71,
+        "d_seq": 2.597560649479203,
+        "d_struct": 2.5792511931048736,
+        "category": "agree"
+      },
+      "72": {
+        "seq": null,
+        "struct": null,
+        "d_seq": null,
+        "d_struct": null,
+        "category": "sequence gap (no mouse partner)"
+      },
+      "73": {
+        "seq": 72,
+        "struct": 72,
+        "d_seq": 1.8326691616197766,
+        "d_struct": 1.8033677962903223,
+        "category": "agree"
+      },
+      "74": {
+        "seq": 73,
+        "struct": 73,
+        "d_seq": 0.7416107970074176,
+        "d_struct": 0.7631094847895971,
+        "category": "agree"
+      },
+      "75": {
+        "seq": 74,
+        "struct": 74,
+        "d_seq": 0.6885631291817101,
+        "d_struct": 0.7037615362275621,
+        "category": "agree"
+      },
+      "76": {
+        "seq": 75,
+        "struct": 75,
+        "d_seq": 0.6726746688577266,
+        "d_struct": 0.6942424485605928,
+        "category": "agree"
+      }
+    }
+  }
+}

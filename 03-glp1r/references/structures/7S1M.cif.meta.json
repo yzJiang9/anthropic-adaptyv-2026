@@ -1,0 +1,19 @@
+{
+  "content_type": "chemical/x-cif",
+  "fetched_by": "glp1r_design.fetch_structures",
+  "final_url": "https://files.rcsb.org/download/7S1M.cif",
+  "http_status": 200,
+  "note": "RCSB mmCIF for 7S1M, saved untouched (never edited)",
+  "response_headers": {
+    "Content-Length": "228648",
+    "Content-Type": "chemical/x-cif",
+    "Date": "Mon, 12 Oct 2026 08:15:03 GMT",
+    "ETag": "\"3b94d614dea92f122b2664590f66c7b6-enc\"",
+    "Last-Modified": "Mon, 22 Sep 2025 00:33:47 GMT"
+  },
+  "retrieved_utc": "2026-10-13T03:11:27Z",
+  "saved_untouched": true,
+  "sha256": "09a3e5582a07378233bf8294b624f3b4e7d463956a72114f4a23ea3bc1f6ee56",
+  "size_bytes": 987221,
+  "source_url": "https://files.rcsb.org/download/7S1M.cif"
+}

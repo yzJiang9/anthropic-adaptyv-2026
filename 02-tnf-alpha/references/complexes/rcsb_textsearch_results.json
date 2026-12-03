@@ -1,0 +1,5613 @@
+{
+ "queried_utc": "2026-10-06T02:34:05.844928+00:00",
+ "queries": {
+  "struct.title contains_phrase 'tumor necrosis factor'": [
+   "1A8M",
+   "1C28",
+   "1EXT",
+   "1FT4",
+   "1G2E",
+   "1ICH",
+   "1NCF",
+   "1TNF",
+   "2EQE",
+   "2EQF",
+   "2EQG",
+   "2EQP",
+   "2TNF",
+   "2TUN",
+   "5M2I",
+   "5YOY",
+   "7ASY",
+   "7AT7",
+   "7ATB",
+   "7DOV",
+   "7TA3",
+   "7TA6",
+   "8HZ2",
+   "9IB6",
+   "9IB7",
+   "9IB8",
+   "9IB9",
+   "9LQI",
+   "9S3I",
+   "9S3J"
+  ],
+  "struct.title contains_phrase 'tumour necrosis factor'": [
+   "2N2O",
+   "2N2P"
+  ],
+  "struct.title contains_words 'TNF'": [
+   "1BKC",
+   "1CA4",
+   "1CA9",
+   "1CZZ",
+   "1D00",
+   "1D01",
+   "1D0A",
+   "1D0J",
+   "1JH5",
+   "1RJ8",
+   "1TNR",
+   "1ZXC",
+   "21TV",
+   "21TW",
+   "2AZ5",
+   "2E7A",
+   "2ECI",
+   "2ECY",
+   "2EOD",
+   "2OI0",
+   "2UWI",
+   "2YUC",
+   "2ZJC",
+   "2ZPX",
+   "3ALQ",
+   "3GIO",
+   "3IT8",
+   "3LKJ",
+   "4G3Y",
+   "4QI2",
+   "4TSV",
+   "4Y6O",
+   "5M2I",
+   "5M2J",
+   "5M2M",
+   "5MU8",
+   "5TSW",
+   "6I50",
+   "6RMJ",
+   "6ZT0",
+   "7JRA",
+   "7KPB",
+   "7TA3",
+   "7TA6",
+   "8KB6",
+   "8Z8M",
+   "8ZUI",
+   "9JEC",
+   "9L5W",
+   "9OJO",
+   "9OJS",
+   "9OJY",
+   "9OK6",
+   "9U6E",
+   "9U7A"
+  ],
+  "struct.title contains_words 'TNFa'": [
+   "4TWT",
+   "5UUI",
+   "5VH3",
+   "5VH4",
+   "5VH5",
+   "6UGU",
+   "6UGV",
+   "6UGY",
+   "8QT8",
+   "9BN7",
+   "9DJW",
+   "9R18"
+  ],
+  "rcsb_polymer_entity.pdbx_description contains_phrase 'tumor necrosis factor'": [
+   "12ER",
+   "12ES",
+   "13HA",
+   "1A8M",
+   "1BKC",
+   "1CZY",
+   "1CZZ",
+   "1D00",
+   "1D01",
+   "1D0A",
+   "1D0J",
+   "1EXT",
+   "1F2H",
+   "1F3V",
+   "1FT4",
+   "1ICH",
+   "1JH5",
+   "1JTZ",
+   "1KD7",
+   "1NCF",
+   "1O7B",
+   "1O7C",
+   "1OQD",
+   "1OQE",
+   "1OSG",
+   "1OSX",
+   "1S55",
+   "1SG1",
+   "1TNF",
+   "1TNR",
+   "1U5X",
+   "1U5Y",
+   "1U5Z",
+   "1XU1",
+   "1XU2",
+   "1XUT",
+   "1ZA3",
+   "21TV",
+   "21TW",
+   "2AW2",
+   "2AZ5",
+   "2DBH",
+   "2E7A",
+   "2EQE",
+   "2EQF",
+   "2EQG",
+   "2EQP",
+   "2GKW",
+   "2H9G",
+   "2HEV",
+   "2HEW",
+   "2HEY",
+   "2HFG",
+   "2KMZ",
+   "2KN1",
+   "2MIC",
+   "2MJO",
+   "2N40",
+   "2N80",
+   "2N83",
+   "2N97",
+   "2NA6",
+   "2NA7",
+   "2PF5",
+   "2Q1M",
+   "2R30",
+   "2R32",
+   "2RPJ",
+   "2TNF",
+   "2TUN",
+   "2VFJ",
+   "2WNO",
+   "2X29",
+   "2ZJC",
+   "2ZPX",
+   "3ALQ",
+   "3B93",
+   "3B94",
+   "3BUK",
+   "3DKB",
+   "3EWT",
+   "3EWV",
+   "3EZQ",
+   "3F4M",
+   "3IT8",
+   "3K48",
+   "3K51",
+   "3L9J",
+   "3ME2",
+   "3ME4",
+   "3MHD",
+   "3MI8",
+   "3OJ3",
+   "3OJ4",
+   "3OQ9",
+   "3QBQ",
+   "3QD6",
+   "3QO4",
+   "3THM",
+   "3TJE",
+   "3U3P",
+   "3U3Q",
+   "3U3S",
+   "3U3T",
+   "3U3V",
+   "3URF",
+   "3V56",
+   "3VUW",
+   "3VUX",
+   "3VUY",
+   "3WD5",
+   "3X3F",
+   "3ZJG",
+   "4DB5",
+   "4E4D",
+   "4E4S",
+   "4EN0",
+   "4F3J",
+   "4F42",
+   "4F44",
+   "4FHQ",
+   "4G3Y",
+   "4G4F",
+   "4GIQ",
+   "4HT1",
+   "4I9X",
+   "4J6G",
+   "4KG8",
+   "4KGG",
+   "4KGQ",
+   "4MSV",
+   "4MXW",
+   "4N90",
+   "4NN0",
+   "4OD2",
+   "4Q9V",
+   "4RSU",
+   "4TSV",
+   "4TWT",
+   "4V46",
+   "4YN0",
+   "4ZCH",
+   "4ZFO",
+   "5B86",
+   "5BNQ",
+   "5CIR",
+   "5DMI",
+   "5DMJ",
+   "5DQ6",
+   "5IHL",
+   "5JXD",
+   "5L19",
+   "5L36",
+   "5LRX",
+   "5M2I",
+   "5M2J",
+   "5M2M",
+   "5MU8",
+   "5T2Q",
+   "5T2R",
+   "5TSW",
+   "5UUI",
+   "5V3B",
+   "5V3P",
+   "5WI8",
+   "5WIW",
+   "5WJF",
+   "5WUX",
+   "5XME",
+   "5Y9J",
+   "5YOY",
+   "5ZGG",
+   "5ZNY",
+   "5ZNZ",
+   "6A3V",
+   "6A3W",
+   "6AC0",
+   "6BWV",
+   "6CPR",
+   "6CU0",
+   "6D3N",
+   "6FAX",
+   "6FIB",
+   "6FXN",
+   "6J7W",
+   "6MGE",
+   "6MGP",
+   "6MHR",
+   "6MI2",
+   "6MKB",
+   "6MKZ",
+   "6NG3",
+   "6NHW",
+   "6NHY",
+   "6OGX",
+   "6OKM",
+   "6OKN",
+   "6OOY",
+   "6OOZ",
+   "6OP0",
+   "6PE8",
+   "6PE9",
+   "6RMJ",
+   "6T3J",
+   "6X81",
+   "6X82",
+   "6X83",
+   "6X85",
+   "6X86",
+   "6Y8K",
+   "7ASY",
+   "7AT7",
+   "7ATB",
+   "7CSQ",
+   "7D4B",
+   "7E57",
+   "7JRA",
+   "7K7A",
+   "7KHD",
+   "7KHX",
+   "7KP7",
+   "7KP8",
+   "7KP9",
+   "7KPA",
+   "7KPB",
+   "7LAW",
+   "7MSG",
+   "7MSJ",
+   "7P3I",
+   "7QLF",
+   "7RFP",
+   "7TA3",
+   "7TA6",
+   "7X9G",
+   "7YK4",
+   "7YXU",
+   "8AG1",
+   "8DPX",
+   "8GYE",
+   "8GYN",
+   "8HLB",
+   "8HXQ",
+   "8HXR",
+   "8KB6",
+   "8OZ3",
+   "8P6Q",
+   "8QY9",
+   "8QYA",
+   "8QYB",
+   "8SLR",
+   "8X8T",
+   "8YX1",
+   "8YX9",
+   "8Z8M",
+   "8ZUI",
+   "8ZUJ",
+   "8ZUK",
+   "9BN7",
+   "9CU8",
+   "9DJW",
+   "9F7Z",
+   "9JEC",
+   "9LFL",
+   "9LQI",
+   "9MQO",
+   "9NCQ",
+   "9OJO",
+   "9OJS",
+   "9OJY",
+   "9OK6",
+   "9P8X",
+   "9S3I",
+   "9S3J",
+   "9V9C",
+   "9VGD",
+   "9VIN"
+  ],
+  "rcsb_polymer_entity.pdbx_description contains_words 'TNF'": [
+   "1CA4",
+   "1CA9",
+   "1D2Q",
+   "1D4V",
+   "1DG6",
+   "1DU3",
+   "1FLK",
+   "1FLL",
+   "1KZZ",
+   "1L0A",
+   "1LB4",
+   "1LB5",
+   "1LB6",
+   "1QSC",
+   "1RF3",
+   "1ZMS",
+   "21TW",
+   "2AZ5",
+   "2ECI",
+   "2ECY",
+   "2EOD",
+   "2EQO",
+   "2GKW",
+   "2JMD",
+   "2O0O",
+   "2OI0",
+   "2QE3",
+   "2RE9",
+   "2RJK",
+   "2RJL",
+   "2WCQ",
+   "2WCR",
+   "2YUC",
+   "3HCS",
+   "3HCT",
+   "3HCU",
+   "3KMC",
+   "3KME",
+   "3KNV",
+   "3M06",
+   "3M0A",
+   "3M0D",
+   "3ZJB",
+   "4GHU",
+   "4GJH",
+   "4IPE",
+   "4IVG",
+   "4IYN",
+   "4J0B",
+   "4K8U",
+   "4M4E",
+   "4Z8M",
+   "5E1T",
+   "5H10",
+   "5TTH",
+   "5TVU",
+   "5TVW",
+   "5TVX",
+   "5VNZ",
+   "5VO0",
+   "5YC1",
+   "5ZUJ",
+   "6A33",
+   "6D14",
+   "6MYD",
+   "7EXP",
+   "7L3L",
+   "7YPC",
+   "8HZ2",
+   "8T5P",
+   "8T5Q",
+   "8ZUK",
+   "9OGV",
+   "9OLB"
+  ],
+  "rcsb_polymer_entity.pdbx_description contains_words 'TNFa'": [
+   "8QT8",
+   "9S23",
+   "9S24",
+   "9S25",
+   "9S26",
+   "9S27"
+  ]
+ },
+ "union_of_text_hits": [
+  "12ER",
+  "12ES",
+  "13HA",
+  "1A8M",
+  "1BKC",
+  "1C28",
+  "1CA4",
+  "1CA9",
+  "1CZY",
+  "1CZZ",
+  "1D00",
+  "1D01",
+  "1D0A",
+  "1D0J",
+  "1D2Q",
+  "1D4V",
+  "1DG6",
+  "1DU3",
+  "1EXT",
+  "1F2H",
+  "1F3V",
+  "1FLK",
+  "1FLL",
+  "1FT4",
+  "1G2E",
+  "1ICH",
+  "1JH5",
+  "1JTZ",
+  "1KD7",
+  "1KZZ",
+  "1L0A",
+  "1LB4",
+  "1LB5",
+  "1LB6",
+  "1NCF",
+  "1O7B",
+  "1O7C",
+  "1OQD",
+  "1OQE",
+  "1OSG",
+  "1OSX",
+  "1QSC",
+  "1RF3",
+  "1RJ8",
+  "1S55",
+  "1SG1",
+  "1TNF",
+  "1TNR",
+  "1U5X",
+  "1U5Y",
+  "1U5Z",
+  "1XU1",
+  "1XU2",
+  "1XUT",
+  "1ZA3",
+  "1ZMS",
+  "1ZXC",
+  "21TV",
+  "21TW",
+  "2AW2",
+  "2AZ5",
+  "2DBH",
+  "2E7A",
+  "2ECI",
+  "2ECY",
+  "2EOD",
+  "2EQE",
+  "2EQF",
+  "2EQG",
+  "2EQO",
+  "2EQP",
+  "2GKW",
+  "2H9G",
+  "2HEV",
+  "2HEW",
+  "2HEY",
+  "2HFG",
+  "2JMD",
+  "2KMZ",
+  "2KN1",
+  "2MIC",
+  "2MJO",
+  "2N2O",
+  "2N2P",
+  "2N40",
+  "2N80",
+  "2N83",
+  "2N97",
+  "2NA6",
+  "2NA7",
+  "2O0O",
+  "2OI0",
+  "2PF5",
+  "2Q1M",
+  "2QE3",
+  "2R30",
+  "2R32",
+  "2RE9",
+  "2RJK",
+  "2RJL",
+  "2RPJ",
+  "2TNF",
+  "2TUN",
+  "2UWI",
+  "2VFJ",
+  "2WCQ",
+  "2WCR",
+  "2WNO",
+  "2X29",
+  "2YUC",
+  "2ZJC",
+  "2ZPX",
+  "3ALQ",
+  "3B93",
+  "3B94",
+  "3BUK",
+  "3DKB",
+  "3EWT",
+  "3EWV",
+  "3EZQ",
+  "3F4M",
+  "3GIO",
+  "3HCS",
+  "3HCT",
+  "3HCU",
+  "3IT8",
+  "3K48",
+  "3K51",
+  "3KMC",
+  "3KME",
+  "3KNV",
+  "3L9J",
+  "3LKJ",
+  "3M06",
+  "3M0A",
+  "3M0D",
+  "3ME2",
+  "3ME4",
+  "3MHD",
+  "3MI8",
+  "3OJ3",
+  "3OJ4",
+  "3OQ9",
+  "3QBQ",
+  "3QD6",
+  "3QO4",
+  "3THM",
+  "3TJE",
+  "3U3P",
+  "3U3Q",
+  "3U3S",
+  "3U3T",
+  "3U3V",
+  "3URF",
+  "3V56",
+  "3VUW",
+  "3VUX",
+  "3VUY",
+  "3WD5",
+  "3X3F",
+  "3ZJB",
+  "3ZJG",
+  "4DB5",
+  "4E4D",
+  "4E4S",
+  "4EN0",
+  "4F3J",
+  "4F42",
+  "4F44",
+  "4FHQ",
+  "4G3Y",
+  "4G4F",
+  "4GHU",
+  "4GIQ",
+  "4GJH",
+  "4HT1",
+  "4I9X",
+  "4IPE",
+  "4IVG",
+  "4IYN",
+  "4J0B",
+  "4J6G",
+  "4K8U",
+  "4KG8",
+  "4KGG",
+  "4KGQ",
+  "4M4E",
+  "4MSV",
+  "4MXW",
+  "4N90",
+  "4NN0",
+  "4OD2",
+  "4Q9V",
+  "4QI2",
+  "4RSU",
+  "4TSV",
+  "4TWT",
+  "4V46",
+  "4Y6O",
+  "4YN0",
+  "4Z8M",
+  "4ZCH",
+  "4ZFO",
+  "5B86",
+  "5BNQ",
+  "5CIR",
+  "5DMI",
+  "5DMJ",
+  "5DQ6",
+  "5E1T",
+  "5H10",
+  "5IHL",
+  "5JXD",
+  "5L19",
+  "5L36",
+  "5LRX",
+  "5M2I",
+  "5M2J",
+  "5M2M",
+  "5MU8",
+  "5T2Q",
+  "5T2R",
+  "5TSW",
+  "5TTH",
+  "5TVU",
+  "5TVW",
+  "5TVX",
+  "5UUI",
+  "5V3B",
+  "5V3P",
+  "5VH3",
+  "5VH4",
+  "5VH5",
+  "5VNZ",
+  "5VO0",
+  "5WI8",
+  "5WIW",
+  "5WJF",
+  "5WUX",
+  "5XME",
+  "5Y9J",
+  "5YC1",
+  "5YOY",
+  "5ZGG",
+  "5ZNY",
+  "5ZNZ",
+  "5ZUJ",
+  "6A33",
+  "6A3V",
+  "6A3W",
+  "6AC0",
+  "6BWV",
+  "6CPR",
+  "6CU0",
+  "6D14",
+  "6D3N",
+  "6FAX",
+  "6FIB",
+  "6FXN",
+  "6I50",
+  "6J7W",
+  "6MGE",
+  "6MGP",
+  "6MHR",
+  "6MI2",
+  "6MKB",
+  "6MKZ",
+  "6MYD",
+  "6NG3",
+  "6NHW",
+  "6NHY",
+  "6OGX",
+  "6OKM",
+  "6OKN",
+  "6OOY",
+  "6OOZ",
+  "6OP0",
+  "6PE8",
+  "6PE9",
+  "6RMJ",
+  "6T3J",
+  "6UGU",
+  "6UGV",
+  "6UGY",
+  "6X81",
+  "6X82",
+  "6X83",
+  "6X85",
+  "6X86",
+  "6Y8K",
+  "6ZT0",
+  "7ASY",
+  "7AT7",
+  "7ATB",
+  "7CSQ",
+  "7D4B",
+  "7DOV",
+  "7E57",
+  "7EXP",
+  "7JRA",
+  "7K7A",
+  "7KHD",
+  "7KHX",
+  "7KP7",
+  "7KP8",
+  "7KP9",
+  "7KPA",
+  "7KPB",
+  "7L3L",
+  "7LAW",
+  "7MSG",
+  "7MSJ",
+  "7P3I",
+  "7QLF",
+  "7RFP",
+  "7TA3",
+  "7TA6",
+  "7X9G",
+  "7YK4",
+  "7YPC",
+  "7YXU",
+  "8AG1",
+  "8DPX",
+  "8GYE",
+  "8GYN",
+  "8HLB",
+  "8HXQ",
+  "8HXR",
+  "8HZ2",
+  "8KB6",
+  "8OZ3",
+  "8P6Q",
+  "8QT8",
+  "8QY9",
+  "8QYA",
+  "8QYB",
+  "8SLR",
+  "8T5P",
+  "8T5Q",
+  "8X8T",
+  "8YX1",
+  "8YX9",
+  "8Z8M",
+  "8ZUI",
+  "8ZUJ",
+  "8ZUK",
+  "9BN7",
+  "9CU8",
+  "9DJW",
+  "9F7Z",
+  "9IB6",
+  "9IB7",
+  "9IB8",
+  "9IB9",
+  "9JEC",
+  "9L5W",
+  "9LFL",
+  "9LQI",
+  "9MQO",
+  "9NCQ",
+  "9OGV",
+  "9OJO",
+  "9OJS",
+  "9OJY",
+  "9OK6",
+  "9OLB",
+  "9P8X",
+  "9R18",
+  "9S23",
+  "9S24",
+  "9S25",
+  "9S26",
+  "9S27",
+  "9S3I",
+  "9S3J",
+  "9U6E",
+  "9U7A",
+  "9V9C",
+  "9VGD",
+  "9VIN"
+ ],
+ "new_vs_known": [
+  "12ER",
+  "12ES",
+  "13HA",
+  "1BKC",
+  "1C28",
+  "1CA4",
+  "1CZY",
+  "1CZZ",
+  "1D00",
+  "1D01",
+  "1D0A",
+  "1D0J",
+  "1D2Q",
+  "1D4V",
+  "1DG6",
+  "1DU3",
+  "1F2H",
+  "1F3V",
+  "1FLK",
+  "1FLL",
+  "1G2E",
+  "1JH5",
+  "1JTZ",
+  "1KD7",
+  "1KZZ",
+  "1L0A",
+  "1LB4",
+  "1LB5",
+  "1LB6",
+  "1O7B",
+  "1O7C",
+  "1OQD",
+  "1OQE",
+  "1OSG",
+  "1OSX",
+  "1QSC",
+  "1RF3",
+  "1RJ8",
+  "1S55",
+  "1SG1",
+  "1U5X",
+  "1U5Y",
+  "1U5Z",
+  "1XU1",
+  "1XU2",
+  "1XUT",
+  "1ZA3",
+  "1ZMS",
+  "1ZXC",
+  "2AW2",
+  "2DBH",
+  "2ECI",
+  "2ECY",
+  "2EOD",
+  "2EQE",
+  "2EQF",
+  "2EQG",
+  "2EQO",
+  "2EQP",
+  "2GKW",
+  "2H9G",
+  "2HEV",
+  "2HEW",
+  "2HEY",
+  "2HFG",
+  "2JMD",
+  "2KMZ",
+  "2KN1",
+  "2MIC",
+  "2MJO",
+  "2N2O",
+  "2N2P",
+  "2N40",
+  "2N80",
+  "2N83",
+  "2N97",
+  "2NA6",
+  "2NA7",
+  "2O0O",
+  "2OI0",
+  "2PF5",
+  "2Q1M",
+  "2QE3",
+  "2R30",
+  "2R32",
+  "2RE9",
+  "2RJK",
+  "2RJL",
+  "2RPJ",
+  "2UWI",
+  "2VFJ",
+  "2WCQ",
+  "2WCR",
+  "2WNO",
+  "2X29",
+  "2YUC",
+  "3B93",
+  "3B94",
+  "3BUK",
+  "3DKB",
+  "3EWT",
+  "3EWV",
+  "3EZQ",
+  "3F4M",
+  "3GIO",
+  "3HCS",
+  "3HCT",
+  "3HCU",
+  "3K48",
+  "3K51",
+  "3KMC",
+  "3KME",
+  "3KNV",
+  "3LKJ",
+  "3M06",
+  "3M0A",
+  "3M0D",
+  "3ME2",
+  "3ME4",
+  "3MHD",
+  "3MI8",
+  "3OJ3",
+  "3OJ4",
+  "3OQ9",
+  "3QBQ",
+  "3QD6",
+  "3QO4",
+  "3THM",
+  "3TJE",
+  "3U3P",
+  "3U3Q",
+  "3U3S",
+  "3U3T",
+  "3U3V",
+  "3URF",
+  "3V56",
+  "3VUW",
+  "3VUX",
+  "3VUY",
+  "3X3F",
+  "3ZJB",
+  "3ZJG",
+  "4DB5",
+  "4E4D",
+  "4E4S",
+  "4EN0",
+  "4F3J",
+  "4F42",
+  "4F44",
+  "4FHQ",
+  "4G4F",
+  "4GHU",
+  "4GIQ",
+  "4GJH",
+  "4HT1",
+  "4I9X",
+  "4IPE",
+  "4IVG",
+  "4IYN",
+  "4J0B",
+  "4J6G",
+  "4K8U",
+  "4KG8",
+  "4KGG",
+  "4KGQ",
+  "4M4E",
+  "4MSV",
+  "4N90",
+  "4NN0",
+  "4OD2",
+  "4Q9V",
+  "4QI2",
+  "4RSU",
+  "4V46",
+  "4YN0",
+  "4Z8M",
+  "4ZCH",
+  "4ZFO",
+  "5B86",
+  "5BNQ",
+  "5CIR",
+  "5DMI",
+  "5DMJ",
+  "5DQ6",
+  "5E1T",
+  "5H10",
+  "5IHL",
+  "5JXD",
+  "5L19",
+  "5L36",
+  "5LRX",
+  "5T2Q",
+  "5T2R",
+  "5TTH",
+  "5TVU",
+  "5TVW",
+  "5TVX",
+  "5V3B",
+  "5V3P",
+  "5VH3",
+  "5VH4",
+  "5VH5",
+  "5VNZ",
+  "5VO0",
+  "5WI8",
+  "5WIW",
+  "5WJF",
+  "5XME",
+  "5Y9J",
+  "5YC1",
+  "5ZGG",
+  "5ZNY",
+  "5ZNZ",
+  "5ZUJ",
+  "6A33",
+  "6A3V",
+  "6A3W",
+  "6AC0",
+  "6BWV",
+  "6CPR",
+  "6CU0",
+  "6D14",
+  "6D3N",
+  "6FAX",
+  "6FIB",
+  "6FXN",
+  "6I50",
+  "6J7W",
+  "6MGE",
+  "6MGP",
+  "6MHR",
+  "6MI2",
+  "6MKB",
+  "6MKZ",
+  "6MYD",
+  "6NG3",
+  "6NHW",
+  "6NHY",
+  "6OGX",
+  "6OKM",
+  "6OKN",
+  "6PE8",
+  "6PE9",
+  "6T3J",
+  "6UGU",
+  "6UGV",
+  "6UGY",
+  "6Y8K",
+  "6ZT0",
+  "7CSQ",
+  "7D4B",
+  "7DOV",
+  "7E57",
+  "7EXP",
+  "7KHD",
+  "7KHX",
+  "7L3L",
+  "7LAW",
+  "7MSG",
+  "7MSJ",
+  "7P3I",
+  "7RFP",
+  "7X9G",
+  "7YK4",
+  "7YPC",
+  "7YXU",
+  "8AG1",
+  "8DPX",
+  "8GYE",
+  "8GYN",
+  "8HXQ",
+  "8HXR",
+  "8HZ2",
+  "8OZ3",
+  "8QT8",
+  "8QY9",
+  "8QYA",
+  "8QYB",
+  "8SLR",
+  "8T5P",
+  "8T5Q",
+  "8X8T",
+  "8YX1",
+  "8YX9",
+  "8ZUJ",
+  "8ZUK",
+  "9F7Z",
+  "9IB6",
+  "9IB7",
+  "9IB8",
+  "9IB9",
+  "9L5W",
+  "9MQO",
+  "9NCQ",
+  "9OGV",
+  "9OLB",
+  "9P8X",
+  "9R18",
+  "9S23",
+  "9S24",
+  "9S25",
+  "9S26",
+  "9S27",
+  "9U6E",
+  "9U7A",
+  "9VGD"
+ ],
+ "new_entry_info": {
+  "12ES": {
+   "title": "Cryo-EM structure of BCMA in complex with the BCMA-targeted Fab arm of linvoseltamab and the Fab fragment of an anti-kappa light chain antibody REGN654",
+   "entities": [
+    [
+     "Light chain of the BCMA-targeted Fab arm of linvoseltamab",
+     []
+    ],
+    [
+     "Heavy chain of the BCMA-targeted Fab arm of linvoseltamab",
+     []
+    ],
+    [
+     "Tumor necrosis factor receptor superfamily member 17",
+     [
+      "Q02223"
+     ]
+    ],
+    [
+     "Light chain of the Fab fragment of an anti-kappa light chain antibody REGN654",
+     []
+    ],
+    [
+     "Heavy chain of the Fab fragment of an anti-kappa light chain antibody REGN654",
+     []
+    ]
+   ]
+  },
+  "13HA": {
+   "title": "The structure of Fab_C1 in complex with CD30",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 8",
+     [
+      "P28908"
+     ]
+    ],
+    [
+     "FabS1CE2_C1 light chain (Trastuzumab Fab Light Chain)",
+     []
+    ],
+    [
+     "FabS1CE2_C1 heavy chain",
+     []
+    ]
+   ]
+  },
+  "1BKC": {
+   "title": "CATALYTIC DOMAIN OF TNF-ALPHA CONVERTING ENZYME (TACE)",
+   "entities": [
+    [
+     "TUMOR NECROSIS FACTOR-ALPHA-CONVERTING ENZYME",
+     [
+      "P78536"
+     ]
+    ],
+    [
+     "TUMOR NECROSIS FACTOR-ALPHA-CONVERTING ENZYME",
+     [
+      "P78536"
+     ]
+    ],
+    [
+     "TUMOR NECROSIS FACTOR-ALPHA-CONVERTING ENZYME",
+     [
+      "P78536"
+     ]
+    ]
+   ]
+  },
+  "1C28": {
+   "title": "THE CRYSTAL STRUCTURE OF A COMPLMENT-1Q FAMILY PROTEIN SUGGESTS AN EVOLUTIONARY LINK TO TUMOR NECROSIS FACTOR",
+   "entities": [
+    [
+     "PROTEIN (30 KD ADIPOCYTE COMPLEMENT-RELATED PROTEIN PRECURSOR (ACRP30))",
+     [
+      "Q60994"
+     ]
+    ]
+   ]
+  },
+  "1CA4": {
+   "title": "STRUCTURE OF TNF RECEPTOR ASSOCIATED FACTOR 2 (TRAF2)",
+   "entities": [
+    [
+     "PROTEIN (TNF RECEPTOR ASSOCIATED FACTOR 2)",
+     [
+      "Q12933"
+     ]
+    ]
+   ]
+  },
+  "1CZZ": {
+   "title": "STRUCTURE OF TNF RECEPTOR ASSOCIATED FACTOR 2 IN COMPLEX WITH A 17-RESIDUE CD40 PEPTIDE",
+   "entities": [
+    [
+     "CD 40 PEPTIDE",
+     [
+      "P25942"
+     ]
+    ],
+    [
+     "TUMOR NECROSIS FACTOR RECEPTOR ASSOCIATED PROTEIN 2",
+     [
+      "Q12933"
+     ]
+    ]
+   ]
+  },
+  "1D01": {
+   "title": "STRUCTURE OF TNF RECEPTOR ASSOCIATED FACTOR 2 IN COMPLEX WITH A HUMAN CD30 PEPTIDE",
+   "entities": [
+    [
+     "CD30 PEPTIDE",
+     [
+      "P28908"
+     ]
+    ],
+    [
+     "TUMOR NECROSIS FACTOR RECEPTOR ASSOCIATED FACTOR 2",
+     [
+      "Q12933"
+     ]
+    ]
+   ]
+  },
+  "1D0J": {
+   "title": "STRUCTURE OF TNF RECEPTOR ASSOCIATED FACTOR 2 IN COMPLEX WITH A M4-1BB PEPTIDE",
+   "entities": [
+    [
+     "4-1BB LIGAND RECEPTOR",
+     [
+      "P20334"
+     ]
+    ],
+    [
+     "TUMOR NECROSIS FACTOR RECEPTOR ASSOCIATED PROTEIN 2",
+     [
+      "Q12933"
+     ]
+    ]
+   ]
+  },
+  "1D2Q": {
+   "title": "CRYSTAL STRUCTURE OF HUMAN TRAIL",
+   "entities": [
+    [
+     "TNF-RELATED APOPTOSIS INDUCING LIGAND",
+     [
+      "P50591"
+     ]
+    ]
+   ]
+  },
+  "1D4V": {
+   "title": "Crystal structure of trail-DR5 complex",
+   "entities": [
+    [
+     "DEATH RECEPTOR 5",
+     [
+      "O14763"
+     ]
+    ],
+    [
+     "TNF-RELATED APOPTOSIS INDUCING LIGAND",
+     [
+      "P50591"
+     ]
+    ]
+   ]
+  },
+  "1DU3": {
+   "title": "Crystal structure of TRAIL-SDR5",
+   "entities": [
+    [
+     "TNF-RELATED APOPTOSIS INDUCING LIGAND",
+     [
+      "P50591"
+     ]
+    ],
+    [
+     "DEATH RECEPTOR 5",
+     [
+      "O14763"
+     ]
+    ]
+   ]
+  },
+  "1F2H": {
+   "title": "SOLUTION STRUCTURE OF THE N-TERMINAL DOMAIN OF THE TNFR1 ASSOCIATED PROTEIN, TRADD.",
+   "entities": [
+    [
+     "TUMOR NECROSIS FACTOR RECEPTOR TYPE 1 ASSOCIATED DEATH DOMAIN PROTEIN",
+     [
+      "Q15628"
+     ]
+    ]
+   ]
+  },
+  "1F3V": {
+   "title": "Crystal structure of the complex between the N-terminal domain of TRADD and the TRAF domain of TRAF2",
+   "entities": [
+    [
+     "TUMOR NECROSIS FACTOR RECEPTOR-ASSOCIATED PROTEIN",
+     [
+      "Q12933"
+     ]
+    ],
+    [
+     "TUMOR NECROSIS FACTOR RECEPTOR TYPE 1 ASSOCIATED DEATH DOMAIN PROTEIN",
+     [
+      "Q15628"
+     ]
+    ]
+   ]
+  },
+  "1FLK": {
+   "title": "MOLECULAR BASIS FOR CD40 SIGNALING MEDIATED BY TRAF3",
+   "entities": [
+    [
+     "TNF RECEPTOR ASSOCIATED FACTOR 3",
+     [
+      "Q13114"
+     ]
+    ]
+   ]
+  },
+  "1FLL": {
+   "title": "MOLECULAR BASIS FOR CD40 SIGNALING MEDIATED BY TRAF3",
+   "entities": [
+    [
+     "B-CELL SURFACE ANTIGEN CD40",
+     [
+      "P25942"
+     ]
+    ],
+    [
+     "TNF RECEPTOR ASSOCIATED FACTOR 3",
+     [
+      "Q13114"
+     ]
+    ]
+   ]
+  },
+  "1JH5": {
+   "title": "Crystal Structure of sTALL-1 of TNF family ligand",
+   "entities": [
+    [
+     "TUMOR NECROSIS FACTOR LIGAND SUPERFAMILY MEMBER 13B",
+     [
+      "Q9Y275"
+     ]
+    ]
+   ]
+  },
+  "1JTZ": {
+   "title": "CRYSTAL STRUCTURE OF TRANCE/RANKL CYTOKINE.",
+   "entities": [
+    [
+     "TUMOR NECROSIS FACTOR LIGAND SUPERFAMILY MEMBER 11",
+     [
+      "O35235"
+     ]
+    ]
+   ]
+  },
+  "1KD7": {
+   "title": "Crystal structure of an extracellular domain fragment of human BAFF",
+   "entities": [
+    [
+     "TUMOR NECROSIS FACTOR LIGAND SUPERFAMILY MEMBER 13B",
+     [
+      "Q9Y275"
+     ]
+    ]
+   ]
+  },
+  "1KZZ": {
+   "title": "DOWNSTREAM REGULATOR TANK BINDS TO THE CD40 RECOGNITION SITE ON TRAF3",
+   "entities": [
+    [
+     "TNF receptor associated factor 3",
+     [
+      "Q13114"
+     ]
+    ],
+    [
+     "TRAF family member-associated NF-kappa-b activator",
+     [
+      "Q92844"
+     ]
+    ]
+   ]
+  },
+  "1L0A": {
+   "title": "DOWNSTREAM REGULATOR TANK BINDS TO THE CD40 RECOGNITION SITE ON TRAF3",
+   "entities": [
+    [
+     "TNF receptor associated factor 3",
+     [
+      "Q13114"
+     ]
+    ],
+    [
+     "TRAF family member-associated NF-kappa-b activator",
+     [
+      "Q92844"
+     ]
+    ]
+   ]
+  },
+  "1LB4": {
+   "title": "TRAF6 apo structure",
+   "entities": [
+    [
+     "TNF receptor-associated factor 6",
+     [
+      "Q9Y4K3"
+     ]
+    ]
+   ]
+  },
+  "1LB5": {
+   "title": "TRAF6-RANK Complex",
+   "entities": [
+    [
+     "TNF receptor-associated factor 6",
+     [
+      "Q9Y4K3"
+     ]
+    ],
+    [
+     "receptor activator of nuclear factor-kappa B",
+     [
+      "Q9Y6Q6"
+     ]
+    ]
+   ]
+  },
+  "1LB6": {
+   "title": "TRAF6-CD40 Complex",
+   "entities": [
+    [
+     "TNF receptor-associated factor 6",
+     [
+      "Q9Y4K3"
+     ]
+    ],
+    [
+     "CD40 antigen",
+     [
+      "P25942"
+     ]
+    ]
+   ]
+  },
+  "1O7B": {
+   "title": "Refined solution structure of the human TSG-6 Link module",
+   "entities": [
+    [
+     "TUMOR NECROSIS FACTOR-INDUCIBLE PROTEIN TSG-6",
+     [
+      "P98066"
+     ]
+    ]
+   ]
+  },
+  "1O7C": {
+   "title": "Solution structure of the human TSG-6 Link module in the presence of a hyaluronan octasaccharide",
+   "entities": [
+    [
+     "TUMOR NECROSIS FACTOR-INDUCIBLE PROTEIN TSG-6",
+     [
+      "P98066"
+     ]
+    ]
+   ]
+  },
+  "1OQD": {
+   "title": "Crystal structure of sTALL-1 and BCMA",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 17",
+     [
+      "Q02223"
+     ]
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 13B, soluble form",
+     [
+      "Q9Y275"
+     ]
+    ]
+   ]
+  },
+  "1OQE": {
+   "title": "Crystal structure of sTALL-1 with BAFF-R",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 13C",
+     [
+      "Q96RJ3"
+     ]
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 13B, soluble form",
+     [
+      "Q9Y275"
+     ]
+    ]
+   ]
+  },
+  "1OSG": {
+   "title": "Complex between BAFF and a BR3 derived peptide presented in a beta-hairpin scaffold",
+   "entities": [
+    [
+     "Tumor necrosis factor ligand superfamily member 13B",
+     [
+      "Q9Y275"
+     ]
+    ],
+    [
+     "BR3 derived PEPTIDE",
+     []
+    ]
+   ]
+  },
+  "1QSC": {
+   "title": "CRYSTAL STRUCTURE OF THE TRAF DOMAIN OF TRAF2 IN A COMPLEX WITH A PEPTIDE FROM THE CD40 RECEPTOR",
+   "entities": [
+    [
+     "CD40 RECEPTOR",
+     []
+    ],
+    [
+     "TNF RECEPTOR ASSOCIATED FACTOR 2",
+     [
+      "Q12933"
+     ]
+    ]
+   ]
+  },
+  "1RF3": {
+   "title": "Structurally Distinct Recognition Motifs in Lymphotoxin-B Receptor and CD40 for TRAF-mediated Signaling",
+   "entities": [
+    [
+     "24-residue peptide from Lymphotoxin-B Receptor",
+     [
+      "P36941"
+     ]
+    ],
+    [
+     "TNF receptor associated factor 3",
+     [
+      "Q13114"
+     ]
+    ]
+   ]
+  },
+  "1SG1": {
+   "title": "Crystal Structure of the Receptor-Ligand Complex between Nerve Growth Factor and the Common Neurotrophin Receptor p75",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 16",
+     [
+      "P07174"
+     ]
+    ],
+    [
+     "Beta-nerve growth factor",
+     [
+      "P01138"
+     ]
+    ]
+   ]
+  },
+  "1U5X": {
+   "title": "Crystal structure of murine APRIL at pH 5.0",
+   "entities": [
+    [
+     "Tumor necrosis factor ligand superfamily member 13",
+     [
+      "Q9D777"
+     ]
+    ]
+   ]
+  },
+  "1U5Y": {
+   "title": "Crystal structure of murine APRIL, pH 8.0",
+   "entities": [
+    [
+     "Tumor necrosis factor ligand superfamily member 13",
+     [
+      "Q9D777"
+     ]
+    ]
+   ]
+  },
+  "1U5Z": {
+   "title": "The Crystal structure of murine APRIL, pH 8.5",
+   "entities": [
+    [
+     "Tumor necrosis factor ligand superfamily member 13",
+     [
+      "Q9D777"
+     ]
+    ]
+   ]
+  },
+  "1XU1": {
+   "title": "The crystal structure of APRIL bound to TACI",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 13B",
+     [
+      "O14836"
+     ]
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 13",
+     [
+      "Q9D777"
+     ]
+    ]
+   ]
+  },
+  "1XU2": {
+   "title": "The crystal structure of APRIL bound to BCMA",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 17",
+     [
+      "Q02223"
+     ]
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 13",
+     [
+      "Q9D777"
+     ]
+    ]
+   ]
+  },
+  "1XUT": {
+   "title": "Solution structure of TACI-CRD2",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 13B",
+     [
+      "O14836"
+     ]
+    ]
+   ]
+  },
+  "1ZA3": {
+   "title": "The crystal structure of the YSd1 Fab bound to DR5",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 10B",
+     [
+      "O14763"
+     ]
+    ],
+    [
+     "Fab-YSd1 heavy chain",
+     []
+    ],
+    [
+     "Fab-YSd1 light chain",
+     []
+    ]
+   ]
+  },
+  "2AW2": {
+   "title": "Crystal structure of the human BTLA-HVEM complex",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 14",
+     [
+      "Q92956"
+     ]
+    ],
+    [
+     "B and T lymphocyte attenuator",
+     [
+      "Q7Z6A9"
+     ]
+    ]
+   ]
+  },
+  "2ECI": {
+   "title": "Solution structure of the RING domain of the human TNF receptor-associated factor 6 protein",
+   "entities": [
+    [
+     "TNF receptor-associated factor 6",
+     [
+      "Q9Y4K3"
+     ]
+    ]
+   ]
+  },
+  "2EQE": {
+   "title": "Solution structure of the fourth A20-type zinc finger domain from human tumor necrosis factor, alpha-induced protein3",
+   "entities": [
+    [
+     "Tumor necrosis factor, alpha-induced protein 3",
+     [
+      "P21580"
+     ]
+    ]
+   ]
+  },
+  "2GKW": {
+   "title": "Key contacts promote recongnito of BAFF-R by TRAF3",
+   "entities": [
+    [
+     "TNF receptor-associated factor 3",
+     [
+      "Q13114"
+     ]
+    ],
+    [
+     "Tumor necrosis factor receptor superfamily member 13C",
+     []
+    ]
+   ]
+  },
+  "2H9G": {
+   "title": "Crystal structure of phage derived Fab BdF1 with human Death Receptor 5 (DR5)",
+   "entities": [
+    [
+     "Fab BdF1, light chain",
+     []
+    ],
+    [
+     "Fab BdF1, heavy chain",
+     []
+    ],
+    [
+     "Tumor necrosis factor receptor superfamily member 10B precursor",
+     [
+      "O14763"
+     ]
+    ]
+   ]
+  },
+  "2HEV": {
+   "title": "Crystal structure of the complex between OX40L and OX40",
+   "entities": [
+    [
+     "Tumor necrosis factor ligand superfamily member 4",
+     [
+      "P23510"
+     ]
+    ],
+    [
+     "Tumor necrosis factor receptor superfamily member 4",
+     [
+      "P43489"
+     ]
+    ]
+   ]
+  },
+  "2HEW": {
+   "title": "The X-ray crystal structure of murine OX40L",
+   "entities": [
+    [
+     "Tumor necrosis factor ligand superfamily member 4",
+     [
+      "P43488"
+     ]
+    ]
+   ]
+  },
+  "2HEY": {
+   "title": "Crystal structure of murine OX40L bound to human OX40",
+   "entities": [
+    [
+     "Tumor necrosis factor ligand superfamily member 4",
+     [
+      "P43488"
+     ]
+    ],
+    [
+     "Tumor necrosis factor receptor superfamily member 4",
+     [
+      "P43489"
+     ]
+    ]
+   ]
+  },
+  "2HFG": {
+   "title": "Crystal structure of hBR3 bound to CB3s-Fab",
+   "entities": [
+    [
+     "CB3s Fab light chain (kappa)",
+     [
+      "Q6PIH7"
+     ]
+    ],
+    [
+     "CB3s Fab heavy chain",
+     [
+      "Q6N093"
+     ]
+    ],
+    [
+     "Tumor necrosis factor receptor superfamily member 13C",
+     [
+      "Q96RJ3"
+     ]
+    ]
+   ]
+  },
+  "2JMD": {
+   "title": "Solution Structure of the Ring Domain of Human TRAF6",
+   "entities": [
+    [
+     "TNF receptor-associated factor 6",
+     [
+      "Q9Y4K3"
+     ]
+    ]
+   ]
+  },
+  "2KMZ": {
+   "title": "NMR Structure of hFn14",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 12A",
+     [
+      "Q9NP84"
+     ]
+    ]
+   ]
+  },
+  "2KN1": {
+   "title": "Solution NMR Structure of BCMA",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 17",
+     [
+      "Q02223"
+     ]
+    ]
+   ]
+  },
+  "2MIC": {
+   "title": "NMR structure of p75 transmembrane domain in DPC micelles",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 16",
+     [
+      "P07174"
+     ]
+    ]
+   ]
+  },
+  "2MJO": {
+   "title": "NMR structure of p75 transmembrane domain C257A mutant in DPC micelles",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 16",
+     [
+      "P07174"
+     ]
+    ]
+   ]
+  },
+  "2N2O": {
+   "title": "Structure of murine tumour necrosis factor alpha CDE RNA",
+   "entities": [
+    [
+     "RNA (5'-R(P*GP*CP*AP*UP*GP*UP*UP*UP*UP*CP*UP*GP*UP*GP*AP*AP*AP*AP*CP*GP*GP*UP*U)-3')",
+     []
+    ]
+   ]
+  },
+  "2N2P": {
+   "title": "Solution structure of a double base-pair inversion mutant of murine tumour necrosis factor alpha CDE-23 RNA",
+   "entities": [
+    [
+     "RNA (5'-R(P*GP*CP*AP*UP*GP*UP*UP*UP*AP*GP*UP*GP*UP*CP*UP*AP*AP*AP*CP*GP*GP*UP*U)-3')",
+     []
+    ]
+   ]
+  },
+  "2N40": {
+   "title": "Solution structure of the link module of human tsg-6 in presence of a chondroitin 4-sulfate hexasaccharide",
+   "entities": [
+    [
+     "Tumor necrosis factor-inducible gene 6 protein",
+     [
+      "P98066"
+     ]
+    ]
+   ]
+  },
+  "2N80": {
+   "title": "p75NTR DD:RhoGDI",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 16",
+     [
+      "P08138"
+     ]
+    ],
+    [
+     "Rho GDP-dissociation inhibitor 1",
+     [
+      "P52565"
+     ]
+    ]
+   ]
+  },
+  "2N83": {
+   "title": "p75NTR DD:RIP2 CARD",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 16",
+     [
+      "P08138"
+     ]
+    ],
+    [
+     "Receptor-interacting serine/threonine-protein kinase 2",
+     [
+      "O43353"
+     ]
+    ]
+   ]
+  },
+  "2N97": {
+   "title": "DD homodimer",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 16",
+     [
+      "P08138"
+     ]
+    ]
+   ]
+  },
+  "2NA6": {
+   "title": "Transmembrane domain of mouse Fas/CD95 death receptor",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 6",
+     [
+      "P25446"
+     ]
+    ]
+   ]
+  },
+  "2NA7": {
+   "title": "Transmembrane domain of human Fas/CD95 death receptor",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 6",
+     [
+      "P25445"
+     ]
+    ]
+   ]
+  },
+  "2O0O": {
+   "title": "Crystal structure of TL1A",
+   "entities": [
+    [
+     "TNF superfamily ligand TL1A",
+     [
+      "O95150"
+     ]
+    ]
+   ]
+  },
+  "2OI0": {
+   "title": "Crystal structure analysis 0f the TNF-a Coverting Enzyme (TACE) in complexed with Aryl-sulfonamide",
+   "entities": [
+    [
+     "TNF- a Converting Enzyme (TACE)",
+     [
+      "P78536"
+     ]
+    ]
+   ]
+  },
+  "2PF5": {
+   "title": "Crystal Structure of the Human TSG-6 Link Module",
+   "entities": [
+    [
+     "Tumor necrosis factor-inducible protein TSG-6",
+     [
+      "P98066"
+     ]
+    ]
+   ]
+  },
+  "2Q1M": {
+   "title": "Crystal Structure of human GITRL",
+   "entities": [
+    [
+     "Tumor necrosis factor ligand superfamily member 18",
+     [
+      "Q9UNG2"
+     ]
+    ]
+   ]
+  },
+  "2QE3": {
+   "title": "Crystal structure of human tl1a extracellular domain",
+   "entities": [
+    [
+     "TNF superfamily ligand TL1A",
+     [
+      "O95150"
+     ]
+    ]
+   ]
+  },
+  "2R30": {
+   "title": "Crystal Structure of human GITRL mutant",
+   "entities": [
+    [
+     "Tumor necrosis factor ligand superfamily member 18",
+     [
+      "Q9UNG2"
+     ]
+    ]
+   ]
+  },
+  "2R32": {
+   "title": "Crystal Structure of human GITRL variant",
+   "entities": [
+    [
+     "GCN4-pII/Tumor necrosis factor ligand superfamily member 18 fusion protein",
+     [
+      "Q9UNG2"
+     ]
+    ]
+   ]
+  },
+  "2RE9": {
+   "title": "Crystal structure of TL1A at 2.1 A",
+   "entities": [
+    [
+     "TNF superfamily ligand TL1A",
+     [
+      "O95150"
+     ]
+    ]
+   ]
+  },
+  "2RJK": {
+   "title": "Crystal Structure of Human TL1A Extracellular Domain C95S Mutant",
+   "entities": [
+    [
+     "TNF superfamily ligand TL1A",
+     [
+      "O95150"
+     ]
+    ]
+   ]
+  },
+  "2RJL": {
+   "title": "Crystal structure of human TL1A extracellular domain C95S/C135S mutant",
+   "entities": [
+    [
+     "TNF superfamily ligand TL1A",
+     [
+      "O95150"
+     ]
+    ]
+   ]
+  },
+  "2RPJ": {
+   "title": "Solution structure of Fn14 CRD domain",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 12A",
+     [
+      "Q9NP84"
+     ]
+    ]
+   ]
+  },
+  "2UWI": {
+   "title": "Structure of CrmE, a poxvirus TNF receptor",
+   "entities": [
+    [
+     "CRME PROTEIN",
+     [
+      "Q8UYL3"
+     ]
+    ]
+   ]
+  },
+  "2VFJ": {
+   "title": "Structure of the A20 Ovarian Tumour (OTU) domain",
+   "entities": [
+    [
+     "TUMOR NECROSIS FACTOR",
+     [
+      "P21580"
+     ]
+    ]
+   ]
+  },
+  "2WCQ": {
+   "title": "Crystal Structure of Tip-Alpha N34 (HP0596) from Helicobacter pylori at pH4",
+   "entities": [
+    [
+     "TNF-ALPHA INDUCER PROTEIN",
+     [
+      "O25318"
+     ]
+    ]
+   ]
+  },
+  "2WCR": {
+   "title": "Crystal Structure of Tip-Alpha N34 (HP0596) from Helicobacter pylori at pH8",
+   "entities": [
+    [
+     "TNF-ALPHA INDUCER PROTEIN",
+     [
+      "O25318"
+     ]
+    ]
+   ]
+  },
+  "2WNO": {
+   "title": "X-ray Structure of CUB_C domain from TSG-6",
+   "entities": [
+    [
+     "TUMOR NECROSIS FACTOR-INDUCIBLE GENE 6 PROTEIN",
+     [
+      "P98066"
+     ]
+    ]
+   ]
+  },
+  "2X29": {
+   "title": "Crystal structure of human4-1BB ligand ectodomain",
+   "entities": [
+    [
+     "TUMOR NECROSIS FACTOR LIGAND SUPERFAMILY MEMBER 9",
+     [
+      "P41273"
+     ]
+    ]
+   ]
+  },
+  "3DKB": {
+   "title": "Crystal Structure of A20, 2.5 angstrom",
+   "entities": [
+    [
+     "Tumor necrosis factor, alpha-induced protein 3",
+     [
+      "P21580"
+     ]
+    ]
+   ]
+  },
+  "3BUK": {
+   "title": "Crystal Structure of the Neurotrophin-3 and p75NTR Symmetrical Complex",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 16",
+     [
+      "P07174"
+     ]
+    ],
+    [
+     "Neurotrophin-3",
+     [
+      "P20783"
+     ]
+    ]
+   ]
+  },
+  "3B94": {
+   "title": "Crystal structure of human GITRL",
+   "entities": [
+    [
+     "Tumor necrosis factor ligand superfamily member 18",
+     [
+      "Q9UNG2"
+     ]
+    ]
+   ]
+  },
+  "3B93": {
+   "title": "crystal structure of human GITRL",
+   "entities": [
+    [
+     "Tumor necrosis factor ligand superfamily member 18",
+     [
+      "Q9UNG2"
+     ]
+    ]
+   ]
+  },
+  "2YUC": {
+   "title": "Solution structure of the TRAF-type zinc finger domains (102-164) from human TNF receptor associated factor 4",
+   "entities": [
+    [
+     "TNF receptor-associated factor 4",
+     [
+      "Q9BUZ4"
+     ]
+    ]
+   ]
+  },
+  "2EQP": {
+   "title": "Solution structure of the stn_TNFRSF12A_TNFR domain of Tumor necrosis factor receptor superfamily member 12A precursor",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 12A",
+     [
+      "Q9NP84"
+     ]
+    ]
+   ]
+  },
+  "2EQO": {
+   "title": "Solution structure of the stn_TRAF3IP1_nd domain of interleukin 13 receptor alpha 1-binding protein-1 [Homo sapiens]",
+   "entities": [
+    [
+     "TNF receptor-associated factor 3-interacting protein 1",
+     [
+      "Q8TDR0"
+     ]
+    ]
+   ]
+  },
+  "2EQG": {
+   "title": "Solution structure of the first A20-type zinc finger domain from human tumor necrosis factor, alpha-induced protein3",
+   "entities": [
+    [
+     "Tumor necrosis factor, alpha-induced protein 3",
+     [
+      "P21580"
+     ]
+    ]
+   ]
+  },
+  "2EQF": {
+   "title": "Solution structure of the 7th A20-type zinc finger domain from human tumor necrosis factor, alpha-induced protein3",
+   "entities": [
+    [
+     "Tumor necrosis factor, alpha-induced protein 3",
+     [
+      "P21580"
+     ]
+    ]
+   ]
+  },
+  "2EOD": {
+   "title": "Solution structure of TRAF-type zinc finger domains (190- 248) from human TNF receptor-associated factor 4",
+   "entities": [
+    [
+     "TNF receptor-associated factor 4",
+     [
+      "Q9BUZ4"
+     ]
+    ]
+   ]
+  },
+  "2ECY": {
+   "title": "Solution structure of the Zinc finger, C3HC4 type (RING finger)\" domain of TNF receptor-associated factor 3",
+   "entities": [
+    [
+     "TNF receptor-associated factor 3",
+     [
+      "Q13114"
+     ]
+    ]
+   ]
+  },
+  "2DBH": {
+   "title": "Solution structure of the carboxyl-terminal CARD-like domain in human TNFR-related death receptor-6",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 21",
+     [
+      "O75509"
+     ]
+    ]
+   ]
+  },
+  "1ZXC": {
+   "title": "Crystal structure of catalytic domain of TNF-alpha converting enzyme (TACE) with inhibitor",
+   "entities": [
+    [
+     "ADAM 17",
+     [
+      "P78536"
+     ]
+    ]
+   ]
+  },
+  "1ZMS": {
+   "title": "LMP1 Protein binds to TRAF3 as a structural CD40",
+   "entities": [
+    [
+     "Latent membrane protein 1",
+     [
+      "P13198"
+     ]
+    ],
+    [
+     "TNF receptor associated factor 3",
+     [
+      "Q13114"
+     ]
+    ]
+   ]
+  },
+  "1S55": {
+   "title": "Mouse RANKL Structure at 1.9A Resolution",
+   "entities": [
+    [
+     "Tumor necrosis factor ligand superfamily member 11",
+     [
+      "O35235"
+     ]
+    ]
+   ]
+  },
+  "1RJ8": {
+   "title": "The crystal structure of TNF family member EDA-A2",
+   "entities": [
+    [
+     "ectodysplasin-A isoform EDA-A2",
+     [
+      "Q92838"
+     ]
+    ]
+   ]
+  },
+  "1OSX": {
+   "title": "Solution Structure of the Extracellular Domain of BLyS Receptor 3 (BR3)",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 13C",
+     [
+      "Q96RJ3"
+     ]
+    ]
+   ]
+  },
+  "1G2E": {
+   "title": "CRYSTAL STRUCTURE OF HUD AND AU-RICH ELEMENT OF THE TUMOR NECROSIS FACTOR ALPHA RNA",
+   "entities": [
+    [
+     "PARANEOPLASTIC ENCEPHALOMYELITIS ANTIGEN HUD",
+     [
+      "P26378"
+     ]
+    ],
+    [
+     "5'-R(P*UP*AP*UP*UP*UP*AP*UP*UP*UP*A)-3'",
+     []
+    ]
+   ]
+  },
+  "1DG6": {
+   "title": "CRYSTAL STRUCTURE OF APO2L/TRAIL",
+   "entities": [
+    [
+     "APO2L/TNF-RELATED APOPOTIS INDUCING LIGAND (TRAIL)",
+     [
+      "P50591"
+     ]
+    ]
+   ]
+  },
+  "1D0A": {
+   "title": "STRUCTURE OF TNF RECEPTOR ASSOCIATED FACTOR 2 (TRAF2) IN COMPLEX WITH A HUMAN OX40 PEPTIDE",
+   "entities": [
+    [
+     "OX40L RECEPTOR PEPTIDE",
+     [
+      "P43489"
+     ]
+    ],
+    [
+     "TUMOR NECROSIS FACTOR RECEPTOR ASSOCIATED PROTEIN 2",
+     [
+      "Q12933"
+     ]
+    ]
+   ]
+  },
+  "1D00": {
+   "title": "STRUCTURE OF TNF RECEPTOR ASSOCIATED FACTOR 2 IN COMPLEX WITH A 5-RESIDUE CD40 PEPTIDE",
+   "entities": [
+    [
+     "B-CELL SURFACE ANTIGEN CD40",
+     [
+      "P25942"
+     ]
+    ],
+    [
+     "TUMOR NECROSIS FACTOR RECEPTOR ASSOCIATED PROTEIN 2",
+     [
+      "Q12933"
+     ]
+    ]
+   ]
+  },
+  "1CZY": {
+   "title": "CRYSTAL STRUCTURE OF THE COMPLEX BETWEEN THE TRAF DOMAIN OF HUMAN TRAF2 AND AN LMP1 BINDING PEPTIDE",
+   "entities": [
+    [
+     "LATENT MEMBRANE PROTEIN 1",
+     [
+      "P03230"
+     ]
+    ],
+    [
+     "TUMOR NECROSIS FACTOR RECEPTOR ASSOCIATED PROTEIN 2",
+     [
+      "Q12933"
+     ]
+    ]
+   ]
+  },
+  "12ER": {
+   "title": "Cryo-EM structure of BCMA in complex with the BCMA-targeted Fab arm of teclistamab and the Fab fragment of an anti-lambda light chain antibody REGN15499",
+   "entities": [
+    [
+     "Light chain of the BCMA-targeted Fab arm of teclistamab",
+     []
+    ],
+    [
+     "Heavy chain of the BCMA-targeted Fab arm of teclistamab",
+     []
+    ],
+    [
+     "Tumor necrosis factor receptor superfamily member 17",
+     [
+      "Q02223"
+     ]
+    ],
+    [
+     "Light chain of the Fab fragment of an anti-lambda light chain antibody REGN15499",
+     []
+    ],
+    [
+     "Heavy chain of the Fab fragment of an anti-lambda light chain antibody REGN15499",
+     []
+    ]
+   ]
+  },
+  "3F4M": {
+   "title": "Crystal structure of TIPE2",
+   "entities": [
+    [
+     "Tumor necrosis factor, alpha-induced protein 8-like protein 2",
+     [
+      "Q6P589"
+     ]
+    ]
+   ]
+  },
+  "3X3F": {
+   "title": "TRAIL-R2 Extracellular Region Complexed to a Fab fragment from Human Agonist Antibody KMTR2",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 10B",
+     [
+      "O14763"
+     ]
+    ],
+    [
+     "Light chain of KMTR2",
+     [
+      "V9HW34"
+     ]
+    ],
+    [
+     "Heavy chain of KMTR2",
+     [
+      "P01861"
+     ]
+    ]
+   ]
+  },
+  "5IHL": {
+   "title": "STRUCTURE OF THE EXTRACELLULAR DOMAIN OF THE CD40 IN COMPLEX WITH 3H56-5 DAB",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 5",
+     [
+      "P25942"
+     ]
+    ],
+    [
+     "3H56-5 domain antibody (dAb)",
+     []
+    ]
+   ]
+  },
+  "5JXD": {
+   "title": "Crystal structure of murine Tnfaip8 C165S mutant",
+   "entities": [
+    [
+     "Tumor necrosis factor alpha-induced protein 8",
+     [
+      "Q921Z5"
+     ]
+    ]
+   ]
+  },
+  "5L19": {
+   "title": "Crystal Structure of a human FasL mutant",
+   "entities": [
+    [
+     "Tumor necrosis factor ligand superfamily member 6",
+     [
+      "P48023"
+     ]
+    ]
+   ]
+  },
+  "5L36": {
+   "title": "Crystal Structure of a human FasL mutant in complex with human DcR3",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 6B",
+     [
+      "O95407"
+     ]
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 6",
+     [
+      "P48023"
+     ]
+    ]
+   ]
+  },
+  "5LRX": {
+   "title": "Structure of A20 OTU domain bound to ubiquitin",
+   "entities": [
+    [
+     "Tumor necrosis factor alpha-induced protein 3",
+     [
+      "P21580"
+     ]
+    ],
+    [
+     "Polyubiquitin-B",
+     [
+      "P0CG47"
+     ]
+    ],
+    [
+     "Tumor necrosis factor alpha-induced protein 3",
+     [
+      "P21580"
+     ]
+    ]
+   ]
+  },
+  "5VH3": {
+   "title": "Crystal structure of Fab fragment of the anti-TNFa antibody infliximab in a C-centered orthorhombic crystal form",
+   "entities": [
+    [
+     "Infliximab Fab Light Chain",
+     []
+    ],
+    [
+     "Infliximab Fab Heavy Chain",
+     []
+    ]
+   ]
+  },
+  "5V3P": {
+   "title": "Human A20 OTU domain (I325N) with acetamidylated C103",
+   "entities": [
+    [
+     "Tumor necrosis factor alpha-induced protein 3",
+     [
+      "P21580"
+     ]
+    ]
+   ]
+  },
+  "5V3B": {
+   "title": "Human A20 OTU domain (WT) with acetamidylated C103",
+   "entities": [
+    [
+     "Tumor necrosis factor alpha-induced protein 3",
+     [
+      "P21580"
+     ]
+    ]
+   ]
+  },
+  "5TVX": {
+   "title": "Crystal structure of mitochondrial Hsp90 (TRAP1) with ATP in absence of Mg, fully hydrolyzed",
+   "entities": [
+    [
+     "TNF receptor-associated protein 1",
+     [
+      "A8WFV1"
+     ]
+    ]
+   ]
+  },
+  "5TVW": {
+   "title": "Crystal structure of mitochondrial Hsp90 (TRAP1) with ATP in absence of Mg, hemi-hydrolyzed",
+   "entities": [
+    [
+     "TNF receptor-associated protein 1",
+     [
+      "F1Q9X9"
+     ]
+    ]
+   ]
+  },
+  "5TVU": {
+   "title": "Crystal structure of mitochondrial Hsp90 (TRAP1) with ATP in absence of Mg",
+   "entities": [
+    [
+     "TNF receptor-associated protein 1",
+     [
+      "F1Q9X9"
+     ]
+    ]
+   ]
+  },
+  "5TTH": {
+   "title": "Heterodimeric SpyCatcher/SpyTag-fused zebrafish TRAP1 in ATP/ADP-hybrid state",
+   "entities": [
+    [
+     "C-terminal Spytag fusion of R417A zebrafish TNF receptor-associated protein 1",
+     [
+      "A8WFV1",
+      "Q8G9G1"
+     ]
+    ],
+    [
+     "C-terminal SpyCatcher fusion of wildtype zebrafish TNF receptor-associated protein 1",
+     [
+      "A8WFV1",
+      "Q8G9G1"
+     ]
+    ]
+   ]
+  },
+  "5T2R": {
+   "title": "Unliganded Human HVEM at 2.1A in P 21 21 21",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 14",
+     [
+      "Q92956"
+     ]
+    ]
+   ]
+  },
+  "5T2Q": {
+   "title": "Unliganded Human HVEM at 1.9A in P 1 21 1",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 14",
+     [
+      "Q92956"
+     ]
+    ]
+   ]
+  },
+  "5H10": {
+   "title": "TRAF1-TANk complex",
+   "entities": [
+    [
+     "TRAF family member-associated NF-kappaB activator",
+     [
+      "Q92844"
+     ]
+    ],
+    [
+     "TNF receptor-associated factor 1",
+     [
+      "Q13077"
+     ]
+    ]
+   ]
+  },
+  "5E1T": {
+   "title": "Crystal structure of TRAF1 TRAF domain",
+   "entities": [
+    [
+     "TNF receptor-associated factor 1",
+     [
+      "Q13077"
+     ]
+    ]
+   ]
+  },
+  "5DQ6": {
+   "title": "Mus musculus A20 OTU domain",
+   "entities": [
+    [
+     "Tumor necrosis factor alpha-induced protein 3",
+     [
+      "Q60769"
+     ]
+    ]
+   ]
+  },
+  "5DMJ": {
+   "title": "Structure of the extracellular domain of the CD40 in complex with 3H56-5 DAB",
+   "entities": [
+    [
+     "3H65-5 domain antibody (dAb)",
+     []
+    ],
+    [
+     "Tumor necrosis factor receptor superfamily member 5",
+     [
+      "P25942"
+     ]
+    ]
+   ]
+  },
+  "5DMI": {
+   "title": "Structure of the extracellular domain of the CD40 in complex with CHI220 FAB",
+   "entities": [
+    [
+     "Chi220 Fab light chain",
+     []
+    ],
+    [
+     "Chi220 Fab heavy chain",
+     []
+    ],
+    [
+     "Tumor necrosis factor receptor superfamily member 5",
+     [
+      "P25942"
+     ]
+    ]
+   ]
+  },
+  "5CIR": {
+   "title": "Crystal structure of death receptor 4 (DR4; TNFFRSF10A) bound to TRAIL (TNFSF10)",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 10A",
+     [
+      "O00220"
+     ]
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 10",
+     [
+      "P50591"
+     ]
+    ]
+   ]
+  },
+  "5BNQ": {
+   "title": "Crystal structure of hRANKL-mRANK complex",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 11A",
+     [
+      "O35305"
+     ]
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 11",
+     [
+      "O14788"
+     ]
+    ]
+   ]
+  },
+  "5B86": {
+   "title": "Crystal structure of M-Sec",
+   "entities": [
+    [
+     "Tumor necrosis factor alpha-induced protein 2",
+     [
+      "Q61333"
+     ]
+    ]
+   ]
+  },
+  "4ZFO": {
+   "title": "J22.9-xi: chimeric mouse/human antibody against human BCMA (CD269)",
+   "entities": [
+    [
+     "J22.9-xi Fab, Light Chain",
+     []
+    ],
+    [
+     "J22.9-xi Fab, Heavy Chain",
+     []
+    ],
+    [
+     "J22.9-xi Fab, Light Chain",
+     []
+    ],
+    [
+     "Tumor necrosis factor receptor superfamily member 17",
+     [
+      "Q02223"
+     ]
+    ]
+   ]
+  },
+  "4ZCH": {
+   "title": "Single-chain human APRIL-BAFF-BAFF Heterotrimer",
+   "entities": [
+    [
+     "Tumor necrosis factor ligand superfamily member 13,Tumor necrosis factor ligand superfamily member 13B,Tumor necrosis factor ligand superfamily member 13B",
+     [
+      "O75888",
+      "Q9Y275"
+     ]
+    ]
+   ]
+  },
+  "4Z8M": {
+   "title": "Crystal structure of the MAVS-TRAF6 complex",
+   "entities": [
+    [
+     "Peptide from Mitochondrial antiviral-signaling protein",
+     [
+      "Q7Z434"
+     ]
+    ],
+    [
+     "TNF receptor-associated factor 6",
+     [
+      "Q9Y4K3"
+     ]
+    ]
+   ]
+  },
+  "4YN0": {
+   "title": "Crystal structure of APP E2 domain in complex with DR6 CRD domain",
+   "entities": [
+    [
+     "Amyloid beta A4 protein",
+     [
+      "P12023"
+     ]
+    ],
+    [
+     "Tumor necrosis factor receptor superfamily member 21",
+     [
+      "Q9EPU5"
+     ]
+    ]
+   ]
+  },
+  "4V46": {
+   "title": "Crystal structure of the BAFF-BAFF-R complex",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 13C",
+     [
+      "Q96RJ3"
+     ]
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 13B",
+     [
+      "Q9Y275"
+     ]
+    ]
+   ]
+  },
+  "4RSU": {
+   "title": "Crystal structure of the light and hvem complex",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 14",
+     [
+      "Q92956"
+     ]
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 14, soluble form",
+     [
+      "O43557"
+     ]
+    ]
+   ]
+  },
+  "4QI2": {
+   "title": "X-ray structure of the ROQ domain from murine Roquin-1 in complex with a 23-mer Tnf-CDE RNA",
+   "entities": [
+    [
+     "RNA (5'-R(*AP*CP*AP*UP*GP*UP*UP*UP*UP*CP*UP*GP*UP*GP*AP*AP*AP*AP*CP*GP*GP*AP*G)-3')",
+     []
+    ],
+    [
+     "Roquin-1",
+     [
+      "Q4VGL6"
+     ]
+    ]
+   ]
+  },
+  "4Q9V": {
+   "title": "Crystal structure of TIPE3",
+   "entities": [
+    [
+     "Tumor necrosis factor alpha-induced protein 8-like protein 3",
+     [
+      "Q5GJ75"
+     ]
+    ]
+   ]
+  },
+  "4OD2": {
+   "title": "Crystal structure of the Fab fragment of an anti-DR5 antibody bound to DR5",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 10B",
+     [
+      "O14763"
+     ]
+    ],
+    [
+     "Fab fragment of drozitumab, heavy chain",
+     []
+    ],
+    [
+     "Fab fragment of drozitumab, light chain",
+     []
+    ]
+   ]
+  },
+  "4NN0": {
+   "title": "Crystal structure of the C1QTNF5 globular domain in space group P63",
+   "entities": [
+    [
+     "Complement C1q tumor necrosis factor-related protein 5",
+     [
+      "Q9BXJ0"
+     ]
+    ]
+   ]
+  },
+  "4N90": {
+   "title": "Crystal structure of ternary complex of TRAIL, DR5, and Fab fragment from a DR5 agonist antibody",
+   "entities": [
+    [
+     "Fab heavy chain",
+     []
+    ],
+    [
+     "Fab light chain",
+     []
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 10",
+     [
+      "P50591"
+     ]
+    ],
+    [
+     "Tumor necrosis factor receptor superfamily member 10B",
+     [
+      "O14763"
+     ]
+    ]
+   ]
+  },
+  "4MSV": {
+   "title": "Crystal structure of FASL and DcR3 complex",
+   "entities": [
+    [
+     "Tumor necrosis factor ligand superfamily member 6",
+     [
+      "P48023"
+     ]
+    ],
+    [
+     "Tumor necrosis factor receptor superfamily member 6B",
+     [
+      "O95407"
+     ]
+    ]
+   ]
+  },
+  "4M4E": {
+   "title": "TRAF domain of human TRAF4",
+   "entities": [
+    [
+     "TNF receptor-associated factor 4",
+     [
+      "Q9BUZ4"
+     ]
+    ]
+   ]
+  },
+  "4KGQ": {
+   "title": "Crystal structure of a human light loop mutant in complex with dcr3",
+   "entities": [
+    [
+     "Tumor necrosis factor ligand superfamily member 14",
+     [
+      "O43557"
+     ]
+    ],
+    [
+     "Tumor necrosis factor receptor superfamily member 6B",
+     [
+      "O95407"
+     ]
+    ]
+   ]
+  },
+  "4KGG": {
+   "title": "Crystal structure of light mutant2 and dcr3 complex",
+   "entities": [
+    [
+     "Tumor necrosis factor ligand superfamily member 14",
+     [
+      "O43557"
+     ]
+    ],
+    [
+     "Tumor necrosis factor receptor superfamily member 6B",
+     [
+      "O95407"
+     ]
+    ]
+   ]
+  },
+  "4KG8": {
+   "title": "Crystal structure of light mutant",
+   "entities": [
+    [
+     "Tumor necrosis factor ligand superfamily member 14",
+     [
+      "O43557"
+     ]
+    ]
+   ]
+  },
+  "4K8U": {
+   "title": "Crystal structure of TRAF4 TRAF domain",
+   "entities": [
+    [
+     "TNF receptor-associated factor 4",
+     [
+      "Q9BUZ4"
+     ]
+    ]
+   ]
+  },
+  "4J6G": {
+   "title": "CRYSTAL STRUCTURE OF LIGHT AND DcR3 COMPLEX",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 6B",
+     [
+      "O95407"
+     ]
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 14",
+     [
+      "O43557"
+     ]
+    ]
+   ]
+  },
+  "4J0B": {
+   "title": "Structure of mitochondrial Hsp90 (TRAP1) with ADP-BeF3",
+   "entities": [
+    [
+     "TNF receptor-associated protein 1",
+     [
+      "A8WFV1"
+     ]
+    ]
+   ]
+  },
+  "4IYN": {
+   "title": "Structure of mitochondrial Hsp90 (TRAP1) with ADP-ALF4-",
+   "entities": [
+    [
+     "TNF receptor-associated protein 1",
+     [
+      "A8WFV1"
+     ]
+    ]
+   ]
+  },
+  "4IVG": {
+   "title": "Crystal structure of mitochondrial Hsp90 (TRAP1) NTD-Middle domain dimer with AMPPNP",
+   "entities": [
+    [
+     "TNF receptor-associated protein 1",
+     [
+      "A8WFV1"
+     ]
+    ]
+   ]
+  },
+  "4IPE": {
+   "title": "Crystal structure of mitochondrial Hsp90 (TRAP1) with AMPPNP",
+   "entities": [
+    [
+     "TNF receptor-associated protein 1",
+     [
+      "A8WFV1"
+     ]
+    ]
+   ]
+  },
+  "4I9X": {
+   "title": "Crystal structure of human cytomegalovirus glycoprotein UL141 targeting the death receptor TRAIL-R2",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 10B",
+     [
+      "O14763"
+     ]
+    ],
+    [
+     "Protein UL141",
+     [
+      "Q6RJQ3"
+     ]
+    ]
+   ]
+  },
+  "4HT1": {
+   "title": "Human TWEAK in complex with the Fab fragment of a neutralizing antibody",
+   "entities": [
+    [
+     "chimeric antibody Fab",
+     []
+    ],
+    [
+     "chimeric antibody Fab",
+     []
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 12",
+     [
+      "O43508"
+     ]
+    ]
+   ]
+  },
+  "4GJH": {
+   "title": "Crystal Structure of the TRAF domain of TRAF5",
+   "entities": [
+    [
+     "TNF receptor-associated factor 5",
+     [
+      "P70191"
+     ]
+    ]
+   ]
+  },
+  "4GIQ": {
+   "title": "Crystal Structure of mouse RANK bound to RANKL",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 11A",
+     [
+      "O35305"
+     ]
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 11",
+     [
+      "O35235"
+     ]
+    ]
+   ]
+  },
+  "4GHU": {
+   "title": "Crystal structure of TRAF3/Cardif",
+   "entities": [
+    [
+     "Mitochondrial antiviral-signaling protein",
+     [
+      "Q8VCF0"
+     ]
+    ],
+    [
+     "TNF receptor-associated factor 3",
+     [
+      "Q60803"
+     ]
+    ]
+   ]
+  },
+  "4G4F": {
+   "title": "Crystal structure of GITRL from Bushbaby",
+   "entities": [
+    [
+     "Tumor necrosis factor ligand superfamily member 18",
+     [
+      "J3QW36"
+     ]
+    ]
+   ]
+  },
+  "4FHQ": {
+   "title": "Crystal Structure of HVEM",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 14",
+     [
+      "Q92956"
+     ]
+    ]
+   ]
+  },
+  "4F44": {
+   "title": "Neurotrophin p75NTR intracellular domain",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 16",
+     [
+      "P07174"
+     ]
+    ]
+   ]
+  },
+  "4F42": {
+   "title": "Neurotrophin p75NTR intracellular domain",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 16",
+     [
+      "P07174"
+     ]
+    ]
+   ]
+  },
+  "4F3J": {
+   "title": "Crystal Structure of Trimeric gC1q Domain of Human C1QTNF5 associated with Late-onset Retinal Macular Degeneration",
+   "entities": [
+    [
+     "Complement C1q tumor necrosis factor-related protein 5",
+     [
+      "Q9BXJ0"
+     ]
+    ]
+   ]
+  },
+  "4EN0": {
+   "title": "Crystal structure of light",
+   "entities": [
+    [
+     "Tumor necrosis factor ligand superfamily member 14",
+     [
+      "O43557"
+     ]
+    ]
+   ]
+  },
+  "4E4S": {
+   "title": "Crystal structure of Pika GITRL",
+   "entities": [
+    [
+     "Tumor necrosis factor ligand superfamily member 18",
+     []
+    ]
+   ]
+  },
+  "4E4D": {
+   "title": "Crystal structure of mouse RANKL-OPG complex",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 11B",
+     [
+      "O08712"
+     ]
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 11, soluble form",
+     [
+      "O35235"
+     ]
+    ]
+   ]
+  },
+  "4DB5": {
+   "title": "Crystal structure of Rabbit GITRL",
+   "entities": [
+    [
+     "Tumor necrosis factor ligand superfamily member 18",
+     [
+      "G1TIM1"
+     ]
+    ]
+   ]
+  },
+  "3ZJG": {
+   "title": "A20 OTU domain with irreversibly oxidised Cys103 from 60 min H2O2 soak.",
+   "entities": [
+    [
+     "TUMOR NECROSIS FACTOR ALPHA-INDUCED PROTEIN 3",
+     [
+      "P21580"
+     ]
+    ],
+    [
+     "TUMOR NECROSIS FACTOR ALPHA-INDUCED PROTEIN 3",
+     [
+      "P21580"
+     ]
+    ]
+   ]
+  },
+  "3ZJB": {
+   "title": "The structure of the TRAF domain of human TRAF4",
+   "entities": [
+    [
+     "TNF RECEPTOR-ASSOCIATED FACTOR 4",
+     [
+      "Q9BUZ4"
+     ]
+    ]
+   ]
+  },
+  "3VUY": {
+   "title": "Crystal structure of A20 ZF7 in complex with linear tetraubiquitin",
+   "entities": [
+    [
+     "Tumor necrosis factor alpha-induced protein 3",
+     [
+      "P21580"
+     ]
+    ],
+    [
+     "Polyubiquitin-C",
+     [
+      "P0CG48"
+     ]
+    ]
+   ]
+  },
+  "3VUX": {
+   "title": "Crystal structure of A20 ZF7 in complex with linear ubiquitin, form II",
+   "entities": [
+    [
+     "Tumor necrosis factor alpha-induced protein 3",
+     [
+      "P21580"
+     ]
+    ],
+    [
+     "Polyubiquitin-C",
+     [
+      "P0CG48"
+     ]
+    ]
+   ]
+  },
+  "3VUW": {
+   "title": "Crystal structure of A20 ZF7 in complex with linear ubiquitin, form I",
+   "entities": [
+    [
+     "Tumor necrosis factor alpha-induced protein 3",
+     [
+      "P21580"
+     ]
+    ],
+    [
+     "Polyubiquitin-C",
+     [
+      "P0CG48"
+     ]
+    ]
+   ]
+  },
+  "3V56": {
+   "title": "Re-refinement of PDB entry 1OSG - Complex between BAFF and a BR3 derived peptide presented in a beta-hairpin scaffold - reveals an additonal copy of the peptide.",
+   "entities": [
+    [
+     "BR3 derived peptive",
+     [
+      "Q96RJ3"
+     ]
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 13B",
+     [
+      "Q9Y275"
+     ]
+    ]
+   ]
+  },
+  "3URF": {
+   "title": "Human RANKL/OPG complex",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 11B",
+     [
+      "O00300"
+     ]
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 11, soluble form",
+     [
+      "O14788"
+     ]
+    ]
+   ]
+  },
+  "3U3V": {
+   "title": "The S-SAD phased crystal structure of the ecto-domain of Death Receptor 6 (DR6)",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 21",
+     [
+      "O75509"
+     ]
+    ]
+   ]
+  },
+  "3U3T": {
+   "title": "The S-SAD phased crystal structure of the ecto-domain of Death Receptor 6 (DR6)",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 21",
+     [
+      "O75509"
+     ]
+    ]
+   ]
+  },
+  "3U3S": {
+   "title": "The S-SAD phased crystal structure of the ecto-domain of Death Receptor 6 (DR6)",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 21",
+     [
+      "O75509"
+     ]
+    ]
+   ]
+  },
+  "3U3Q": {
+   "title": "The S-SAD phased crystal structure of the ecto-domain of Death Receptor 6 (DR6)",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 21",
+     [
+      "O75509"
+     ]
+    ]
+   ]
+  },
+  "3U3P": {
+   "title": "The S-SAD phased crystal structure of the ecto-domain of Death Receptor 6 (DR6)",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 21",
+     [
+      "O75509"
+     ]
+    ]
+   ]
+  },
+  "3TJE": {
+   "title": "Crystal structure of Fas receptor extracellular domain in complex with Fab E09",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 6",
+     [
+      "P25445"
+     ]
+    ],
+    [
+     "Fab E09, heavy chain",
+     []
+    ],
+    [
+     "Fab E09, light chain",
+     []
+    ]
+   ]
+  },
+  "3THM": {
+   "title": "Crystal structure of Fas receptor extracellular domain in complex with Fab EP6b_B01",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 6",
+     [
+      "P25445"
+     ]
+    ],
+    [
+     "Fab EP6b_B01, heavy chain",
+     []
+    ],
+    [
+     "Fab EP6b_B01, light chain",
+     []
+    ]
+   ]
+  },
+  "3QO4": {
+   "title": "The Crystal Structure of Death Receptor 6",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 21",
+     [
+      "O75509"
+     ]
+    ]
+   ]
+  },
+  "3QD6": {
+   "title": "Crystal structure of the CD40 and CD154 (CD40L) complex",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 5",
+     [
+      "P25942"
+     ]
+    ],
+    [
+     "CD40 ligand",
+     [
+      "P29965"
+     ]
+    ]
+   ]
+  },
+  "3QBQ": {
+   "title": "Crystal structure of extracellular domains of mouse RANK-RANKL complex",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 11A",
+     [
+      "O35305"
+     ]
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 11",
+     [
+      "O35235"
+     ]
+    ]
+   ]
+  },
+  "3OQ9": {
+   "title": "Structure of the FAS/FADD death domain assembly",
+   "entities": [
+    [
+     "Protein FADD",
+     [
+      "Q13158"
+     ]
+    ],
+    [
+     "Tumor necrosis factor receptor superfamily member 6",
+     [
+      "P25446"
+     ]
+    ]
+   ]
+  },
+  "3OJ4": {
+   "title": "Crystal structure of the A20 ZnF4, ubiquitin and UbcH5A complex",
+   "entities": [
+    [
+     "Tumor necrosis factor alpha-induced protein 3",
+     [
+      "P21580"
+     ]
+    ],
+    [
+     "Ubiquitin",
+     [
+      "P0CG48"
+     ]
+    ],
+    [
+     "Ubiquitin-conjugating enzyme E2 D1",
+     [
+      "P51668"
+     ]
+    ]
+   ]
+  },
+  "3OJ3": {
+   "title": "Crystal structure of the A20 ZnF4 and ubiquitin complex",
+   "entities": [
+    [
+     "Tumor necrosis factor alpha-induced protein 3",
+     [
+      "P21580"
+     ]
+    ],
+    [
+     "Ubiquitin",
+     [
+      "P0CG47"
+     ]
+    ]
+   ]
+  },
+  "3MI8": {
+   "title": "The structure of TL1A-DCR3 COMPLEX",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 6B",
+     [
+      "O95407"
+     ]
+    ],
+    [
+     "TUMOR NECROSIS FACTOR LIGAND SUPERFAMILY MEMBER 15, SECRETED FORM",
+     [
+      "O95150"
+     ]
+    ]
+   ]
+  },
+  "3MHD": {
+   "title": "Crystal structure of DCR3",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 6B",
+     [
+      "O95407"
+     ]
+    ]
+   ]
+  },
+  "3ME4": {
+   "title": "Crystal structure of mouse RANK",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 11A",
+     [
+      "O35305"
+     ]
+    ]
+   ]
+  },
+  "3ME2": {
+   "title": "Crystal structure of mouse RANKL-RANK complex",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 11A",
+     [
+      "O35305"
+     ]
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 11",
+     [
+      "O35235"
+     ]
+    ]
+   ]
+  },
+  "3M0D": {
+   "title": "Crystal structure of the TRAF1:TRAF2:cIAP2 complex",
+   "entities": [
+    [
+     "Baculoviral IAP repeat-containing protein 3",
+     [
+      "Q13489"
+     ]
+    ],
+    [
+     "TNF receptor-associated factor 1",
+     [
+      "Q13077"
+     ]
+    ],
+    [
+     "TNF receptor-associated factor 2",
+     [
+      "Q12933"
+     ]
+    ]
+   ]
+  },
+  "3M0A": {
+   "title": "Crystal structure of TRAF2:cIAP2 complex",
+   "entities": [
+    [
+     "Baculoviral IAP repeat-containing protein 3",
+     [
+      "Q13489"
+     ]
+    ],
+    [
+     "TNF receptor-associated factor 2",
+     [
+      "Q12933"
+     ]
+    ]
+   ]
+  },
+  "3M06": {
+   "title": "Crystal Structure of TRAF2",
+   "entities": [
+    [
+     "TNF receptor-associated factor 2",
+     [
+      "Q12933"
+     ]
+    ]
+   ]
+  },
+  "3LKJ": {
+   "title": "Small Molecule Inhibition of the TNF Family Cyokine CD40 Ligand Through a Subunit Fracture Mechanism",
+   "entities": [
+    [
+     "CD40 ligand",
+     [
+      "P29965"
+     ]
+    ]
+   ]
+  },
+  "3KNV": {
+   "title": "Crystal structure of the RING and first zinc finger domains of TRAF2",
+   "entities": [
+    [
+     "TNF receptor-associated factor 2",
+     [
+      "Q12933"
+     ]
+    ]
+   ]
+  },
+  "3KME": {
+   "title": "Crystal structure of catalytic domain of TACE with phenyl-pyrrolidinyl-tartrate inhibitor",
+   "entities": [
+    [
+     "TNF-alpha-converting enzyme",
+     [
+      "P78536"
+     ]
+    ]
+   ]
+  },
+  "3KMC": {
+   "title": "Crystal structure of catalytic domain of TACE with tartrate-based inhibitor",
+   "entities": [
+    [
+     "TNF-alpha-converting enzyme",
+     [
+      "P78536"
+     ]
+    ]
+   ]
+  },
+  "3K51": {
+   "title": "Crystal Structure of DcR3-TL1A complex",
+   "entities": [
+    [
+     "Decoy receptor 3",
+     [
+      "O95407"
+     ]
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 15, secreted form",
+     [
+      "O95150"
+     ]
+    ]
+   ]
+  },
+  "3K48": {
+   "title": "Crystal structure of APRIL bound to a peptide",
+   "entities": [
+    [
+     "peptide",
+     []
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 13",
+     [
+      "Q9D777"
+     ]
+    ]
+   ]
+  },
+  "3HCU": {
+   "title": "Crystal structure of TRAF6 in complex with Ubc13 in the C2 space group",
+   "entities": [
+    [
+     "Ubiquitin-conjugating enzyme E2 N",
+     [
+      "P61088"
+     ]
+    ],
+    [
+     "TNF receptor-associated factor 6",
+     [
+      "Q9Y4K3"
+     ]
+    ]
+   ]
+  },
+  "3HCT": {
+   "title": "Crystal structure of TRAF6 in complex with Ubc13 in the P1 space group",
+   "entities": [
+    [
+     "Ubiquitin-conjugating enzyme E2 N",
+     [
+      "P61088"
+     ]
+    ],
+    [
+     "TNF receptor-associated factor 6",
+     [
+      "Q9Y4K3"
+     ]
+    ]
+   ]
+  },
+  "3HCS": {
+   "title": "Crystal structure of the N-terminal domain of TRAF6",
+   "entities": [
+    [
+     "TNF receptor-associated factor 6",
+     [
+      "Q9Y4K3"
+     ]
+    ]
+   ]
+  },
+  "3GIO": {
+   "title": "Crystal structure of the TNF-alpha inducing protein (Tip alpha) from Helicobacter pylori",
+   "entities": [
+    [
+     "Putative uncharacterized protein",
+     [
+      "O25318"
+     ]
+    ]
+   ]
+  },
+  "3EZQ": {
+   "title": "Crystal Structure of the Fas/FADD Death Domain Complex",
+   "entities": [
+    [
+     "Protein FADD",
+     [
+      "Q13158"
+     ]
+    ],
+    [
+     "Tumor necrosis factor receptor superfamily member 6",
+     [
+      "P25445"
+     ]
+    ]
+   ]
+  },
+  "3EWV": {
+   "title": "Crystal Structure of calmodulin complexed with a peptide",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 16",
+     [
+      "P08138"
+     ]
+    ],
+    [
+     "Calmodulin",
+     [
+      "P0DP23"
+     ]
+    ]
+   ]
+  },
+  "3EWT": {
+   "title": "Crystal Structure of calmodulin complexed with a peptide",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 6",
+     [
+      "P25445"
+     ]
+    ],
+    [
+     "Calmodulin",
+     [
+      "P0DP23"
+     ]
+    ]
+   ]
+  },
+  "5VH5": {
+   "title": "Crystal Structure of Fc fragment of anti-TNFa antibody infliximab",
+   "entities": [
+    [
+     "Infliximab Fc",
+     []
+    ]
+   ]
+  },
+  "5VO0": {
+   "title": "Structure of a TRAF6-Ubc13~Ub complex",
+   "entities": [
+    [
+     "Ubiquitin",
+     [
+      "P0CG47"
+     ]
+    ],
+    [
+     "Ubiquitin-conjugating enzyme E2 N",
+     [
+      "P61088"
+     ]
+    ],
+    [
+     "TNF receptor-associated factor 6",
+     [
+      "Q6IWL4"
+     ]
+    ]
+   ]
+  },
+  "5WI8": {
+   "title": "Crystal structure of murine 4-1BB from HEK293T cells in P21 space group",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 9",
+     [
+      "P20334"
+     ]
+    ]
+   ]
+  },
+  "5WJF": {
+   "title": "Crystal structure of murine 4-1BB from HEK293T cells in P21212 space group",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 9",
+     [
+      "P20334"
+     ]
+    ]
+   ]
+  },
+  "5XME": {
+   "title": "Solution structure of C-terminal domain of TRADD",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor type 1-associated DEATH domain protein",
+     [
+      "Q15628"
+     ]
+    ]
+   ]
+  },
+  "5Y9J": {
+   "title": "BAFF in complex with belimumab",
+   "entities": [
+    [
+     "Tumor necrosis factor ligand superfamily member 13B",
+     [
+      "Q9Y275"
+     ]
+    ],
+    [
+     "belimumab heavy chain",
+     []
+    ],
+    [
+     "belibumab light chain",
+     []
+    ]
+   ]
+  },
+  "5ZGG": {
+   "title": "NMR structure of p75NTR transmembrane domain in complex with NSC49652",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 16",
+     [
+      "P08138"
+     ]
+    ]
+   ]
+  },
+  "5ZNY": {
+   "title": "Structure of mDR3_DD-C363G with MBP tag",
+   "entities": [
+    [
+     "Maltose-binding periplasmic protein,Tumor necrosis factor receptor superfamily, member 25",
+     [
+      "B1AWN9",
+      "P0AEX9"
+     ]
+    ]
+   ]
+  },
+  "5ZNZ": {
+   "title": "Structure of mDR3 DD with MBP tag mutant-I387V",
+   "entities": [
+    [
+     "Maltose-binding periplasmic protein,Tumor necrosis factor receptor superfamily, member 25",
+     [
+      "B1AWN9",
+      "P0AEX9"
+     ]
+    ]
+   ]
+  },
+  "5ZUJ": {
+   "title": "Binding and Enhanced Binding between Key Immunity Proteins TRAF6 and TIFA",
+   "entities": [
+    [
+     "peptide 170-184 from TRAF-interacting protein with FHA domain-containing protein A",
+     [
+      "Q96CG3"
+     ]
+    ],
+    [
+     "TNF receptor-associated factor 6",
+     [
+      "Q9Y4K3"
+     ]
+    ]
+   ]
+  },
+  "6A3V": {
+   "title": "Complex structure of human 4-1BB and 4-1BBL",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 9",
+     [
+      "Q07011"
+     ]
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 9",
+     [
+      "P41273"
+     ]
+    ]
+   ]
+  },
+  "6A3W": {
+   "title": "Complex structure of 4-1BB and utomilumab",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 9",
+     [
+      "Q07011"
+     ]
+    ],
+    [
+     "utomilumab VL",
+     []
+    ],
+    [
+     "utomilumab VH",
+     []
+    ]
+   ]
+  },
+  "6CPR": {
+   "title": "Crystal structure of 4-1BBL/4-1BB complex in C2 space group",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 9",
+     [
+      "Q07011"
+     ]
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 9",
+     [
+      "P41273"
+     ]
+    ]
+   ]
+  },
+  "6FAX": {
+   "title": "Complex of Human CD40 Ectodomain with Lob 7.4 Fab",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 5",
+     [
+      "P25942"
+     ]
+    ],
+    [
+     "Lob 7.4 heavy chain",
+     []
+    ],
+    [
+     "Lob 7.4 light chain",
+     []
+    ]
+   ]
+  },
+  "6FIB": {
+   "title": "Structure of human 4-1BB ligand",
+   "entities": [
+    [
+     "Tumor necrosis factor ligand superfamily member 9,Uncharacterized protein",
+     [
+      "P41273"
+     ]
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 9,4-1BBL -CH/CL fusion",
+     [
+      "P41273"
+     ]
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 9",
+     [
+      "P41273"
+     ]
+    ]
+   ]
+  },
+  "6FXN": {
+   "title": "Crystal structure of human BAFF in complex with Fab fragment of anti-BAFF antibody belimumab",
+   "entities": [
+    [
+     "Tumor necrosis factor ligand superfamily member 13B",
+     [
+      "Q9Y275"
+     ]
+    ],
+    [
+     "belimumab heavy chain",
+     []
+    ],
+    [
+     "belimumab light chain",
+     []
+    ]
+   ]
+  },
+  "6J7W": {
+   "title": "Crystal Structure of Human BCMA in complex with UniAb(TM) VH",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 17",
+     [
+      "Q02223"
+     ]
+    ],
+    [
+     "UniAb",
+     []
+    ]
+   ]
+  },
+  "6MGE": {
+   "title": "Structure of human 4-1BBL",
+   "entities": [
+    [
+     "Tumor necrosis factor ligand superfamily member 9",
+     [
+      "P41273"
+     ]
+    ]
+   ]
+  },
+  "6MGP": {
+   "title": "Structure of human 4-1BB / 4-1BBL complex",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 9",
+     [
+      "Q07011"
+     ]
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 9",
+     [
+      "P41273"
+     ]
+    ]
+   ]
+  },
+  "6MHR": {
+   "title": "Structure of the human 4-1BB / Urelumab Fab complex",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 9",
+     [
+      "Q07011"
+     ]
+    ],
+    [
+     "Urelumab Fab kappa chain",
+     []
+    ],
+    [
+     "Urelumab Fab heavy chain",
+     []
+    ]
+   ]
+  },
+  "6MI2": {
+   "title": "Structure of the human 4-1BB / Utomilumab Fab complex",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 9",
+     [
+      "Q07011"
+     ]
+    ],
+    [
+     "Utomilumab Fab lambda chain",
+     []
+    ],
+    [
+     "Utomilumab Fab heavy chain",
+     []
+    ]
+   ]
+  },
+  "6MKB": {
+   "title": "Crystal structure of murine 4-1BB ligand",
+   "entities": [
+    [
+     "Tumor necrosis factor ligand superfamily member 9",
+     [
+      "P41274"
+     ]
+    ]
+   ]
+  },
+  "6MKZ": {
+   "title": "Crystal structure of murine 4-1BB/4-1BBL complex",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 9",
+     [
+      "P20334"
+     ]
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 9",
+     [
+      "P41274"
+     ]
+    ]
+   ]
+  },
+  "6MYD": {
+   "title": "Structure of zebrafish TRAF6 in complex with STING CTT",
+   "entities": [
+    [
+     "STING CTT, Transmembrane protein 173",
+     [
+      "E7F4N7"
+     ]
+    ],
+    [
+     "TNF receptor-associated factor 6",
+     [
+      "Q6IWL4"
+     ]
+    ]
+   ]
+  },
+  "6NG3": {
+   "title": "Crystal structure of human CD160 and HVEM complex",
+   "entities": [
+    [
+     "CD160 antigen,Tumor necrosis factor receptor superfamily member 14",
+     [
+      "O95971",
+      "Q92956"
+     ]
+    ]
+   ]
+  },
+  "6NHW": {
+   "title": "Structure of the transmembrane domain of the Death Receptor 5 - Dimer of Trimer",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 10B",
+     [
+      "O14763"
+     ]
+    ]
+   ]
+  },
+  "6OGX": {
+   "title": "Ternary complex of OX40R (TNFRSF4) bound to Fab1 and Fab2",
+   "entities": [
+    [
+     "Fab2 light chain",
+     []
+    ],
+    [
+     "Fab2 heavy chain",
+     []
+    ],
+    [
+     "Tumor necrosis factor receptor superfamily member 4",
+     [
+      "P43489"
+     ]
+    ],
+    [
+     "Fab1 Light Chain",
+     []
+    ],
+    [
+     "Fab 1 Heavy Chain",
+     []
+    ]
+   ]
+  },
+  "6OKM": {
+   "title": "Human OX40R (TNFRSF4) bound to Fab 3C8",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 4",
+     [
+      "P43489"
+     ]
+    ],
+    [
+     "Fab 3C8 light chain",
+     []
+    ],
+    [
+     "Fab 3C8 Heavy Chain",
+     []
+    ]
+   ]
+  },
+  "6PE8": {
+   "title": "Crystal structure of CD40/ABBV-323 FAB complex",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 5",
+     [
+      "P25942"
+     ]
+    ],
+    [
+     "FAB Light chain",
+     []
+    ],
+    [
+     "FAB Heavy chain",
+     []
+    ]
+   ]
+  },
+  "6PE9": {
+   "title": "Crystal Structure of CD40 complexed to FAB516",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 5",
+     [
+      "P25942"
+     ]
+    ],
+    [
+     "FAB Light chain",
+     []
+    ],
+    [
+     "FAB Heavy chain",
+     []
+    ]
+   ]
+  },
+  "6T3J": {
+   "title": "Dual Epitope Targeting by Anti-DR5 Antibodies",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 10B",
+     [
+      "O14763"
+     ]
+    ],
+    [
+     "IgG1-hDR5-05-Light Chain",
+     []
+    ],
+    [
+     "IgG1-hDR5-05-Heavy Chain",
+     []
+    ],
+    [
+     "IgG1-hDR5-01-Light Chain",
+     []
+    ],
+    [
+     "IgG1-hDR5-01-Heavy Chain",
+     []
+    ]
+   ]
+  },
+  "6UGU": {
+   "title": "Crystal structure of the Fab fragment of anti-TNFa antibody infliximab (Remicade) in a C-centered orthorhombic crystal form, Lot C",
+   "entities": [
+    [
+     "PF06438179 Fab Light Chain",
+     [
+      "Q6P5S8"
+     ]
+    ],
+    [
+     "PF06438179 Fab Heavy Chain",
+     [
+      "A8K008"
+     ]
+    ]
+   ]
+  },
+  "6UGV": {
+   "title": "Crystal structure of the Fab fragment of anti-TNFa antibody infliximab (Remicade) in a I-centered orthorhombic crystal form, Lot C",
+   "entities": [
+    [
+     "Infliximab Fab Light Chain",
+     [
+      "Q6P5S8"
+     ]
+    ],
+    [
+     "Infliximab Fab Heavy Chain",
+     [
+      "A8K008"
+     ]
+    ]
+   ]
+  },
+  "6UGY": {
+   "title": "Crystal structure of the Fc fragment of anti-TNFa antibody infliximab (Remicade) in a primative orthorhombic crystal form, Lot C",
+   "entities": [
+    [
+     "Remicade Fc",
+     [
+      "P0DOX5"
+     ]
+    ]
+   ]
+  },
+  "7D4B": {
+   "title": "Crystal structure of 4-1BB in complex with a VHH",
+   "entities": [
+    [
+     "anti-4-1BB VHH",
+     []
+    ],
+    [
+     "Tumor necrosis factor receptor superfamily member 9",
+     [
+      "Q07011"
+     ]
+    ]
+   ]
+  },
+  "7E57": {
+   "title": "Crystal structure of murine GITR-GITRL complex",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 18",
+     [
+      "O35714"
+     ]
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 18",
+     [
+      "Q7TS55"
+     ]
+    ]
+   ]
+  },
+  "7EXP": {
+   "title": "Crystal structure of zebrafish TRAP1 with AMPPNP and MitoQ",
+   "entities": [
+    [
+     "TNF receptor-associated protein 1",
+     [
+      "A0A2R8RKV0"
+     ]
+    ]
+   ]
+  },
+  "7L3L": {
+   "title": "Structure of TRAF5 and TRAF6 RING Hetero dimer",
+   "entities": [
+    [
+     "TNF receptor-associated factor 6",
+     [
+      "Q9Y4K3"
+     ]
+    ],
+    [
+     "TNF receptor-associated factor 5",
+     [
+      "O00463"
+     ]
+    ]
+   ]
+  },
+  "7RFP": {
+   "title": "Mouse GITR (mGITR) with DTA-1 Fab fragment",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 18,Enhanced green fluorescent protein",
+     [
+      "O35714"
+     ]
+    ],
+    [
+     "DTA-1 (heavy chain)",
+     [
+      "P01857"
+     ]
+    ],
+    [
+     "DTA-1 (light chain)",
+     [
+      "P01834"
+     ]
+    ]
+   ]
+  },
+  "7YK4": {
+   "title": "ox40-antibody",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 4",
+     [
+      "P43489"
+     ]
+    ],
+    [
+     "antibody-L",
+     []
+    ],
+    [
+     "antibody-H",
+     []
+    ]
+   ]
+  },
+  "7YXU": {
+   "title": "Crystal structure of agonistic antibody 1618 fab domain bound to human 4-1BB.",
+   "entities": [
+    [
+     "light chain of Fab",
+     []
+    ],
+    [
+     "heavy chain of Fab",
+     []
+    ],
+    [
+     "Tumor necrosis factor receptor superfamily member 9",
+     [
+      "Q07011"
+     ]
+    ]
+   ]
+  },
+  "8AG1": {
+   "title": "Crystal structure of a novel OX40 antibody",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 4",
+     [
+      "P43489"
+     ]
+    ],
+    [
+     "Novel OX40 antibody heavy chain",
+     []
+    ],
+    [
+     "Novel OX40 antibody light chain",
+     []
+    ]
+   ]
+  },
+  "8DPX": {
+   "title": "Preligand association structure of DR5",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 10B",
+     [
+      "O14763"
+     ]
+    ]
+   ]
+  },
+  "8GYE": {
+   "title": "Crystal Structure of the 4-1BB in complex with ZG033 Fab",
+   "entities": [
+    [
+     "ZG033 Fab L chain",
+     []
+    ],
+    [
+     "ZG033 Fab H chain",
+     []
+    ],
+    [
+     "Tumor necrosis factor receptor superfamily member 9",
+     [
+      "Q07011"
+     ]
+    ]
+   ]
+  },
+  "8HXQ": {
+   "title": "Nanobody1 in complex with human BCMA ECD",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 17",
+     [
+      "Q02223"
+     ]
+    ],
+    [
+     "Nanobody1",
+     []
+    ]
+   ]
+  },
+  "8HXR": {
+   "title": "Nanobody2 in complex with human BCMA ECD",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 17",
+     [
+      "Q02223"
+     ]
+    ],
+    [
+     "Nanobody2",
+     []
+    ]
+   ]
+  },
+  "8HZ2": {
+   "title": "Tumor Necrosis Factor Receptor Associated Factor 6 (TRAF6) N-terminal Domain",
+   "entities": [
+    [
+     "TNF receptor-associated factor 6",
+     [
+      "Q9Y4K3"
+     ]
+    ]
+   ]
+  },
+  "8OZ3": {
+   "title": "Crystal structure of scFv ATOR 1017 bound to human 4-1BB",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 9",
+     [
+      "Q07011"
+     ]
+    ],
+    [
+     "Single chain Fv",
+     []
+    ],
+    [
+     "Single chain Fv",
+     []
+    ]
+   ]
+  },
+  "8QT8": {
+   "title": "Crystal structure of human Sirt2 in complex with a TNFa-Myr analogue TNFn-34",
+   "entities": [
+    [
+     "NAD-dependent protein deacetylase sirtuin-2",
+     [
+      "Q8IXJ6"
+     ]
+    ],
+    [
+     "Peptide-based TNFa-Myr analogue TNFn-34",
+     []
+    ]
+   ]
+  },
+  "8QYB": {
+   "title": "J22.9-ISY, fully humanized and CDR optimized Fab Fragment based on chimeric J22.9-xi IgG against BCMA",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 17",
+     [
+      "Q02223"
+     ]
+    ],
+    [
+     "Fab heavy chain of J22.9-ISY",
+     []
+    ],
+    [
+     "Fab light chain of J22.9-ISY",
+     []
+    ]
+   ]
+  },
+  "8T5P": {
+   "title": "SARS-CoV-2 ORF3a peptide in complex with TRAF3 TRAF domain",
+   "entities": [
+    [
+     "ORF3a protein",
+     [
+      "P0DTC3"
+     ]
+    ],
+    [
+     "TNF receptor-associated factor 3",
+     [
+      "Q13114"
+     ]
+    ]
+   ]
+  },
+  "8YX1": {
+   "title": "CD40 in complex with Bleselumab Fab",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 5",
+     [
+      "P25942"
+     ]
+    ],
+    [
+     "Bleselumab, light chain",
+     []
+    ],
+    [
+     "Bleselumab, heavy chain",
+     []
+    ]
+   ]
+  },
+  "8YX9": {
+   "title": "CD40 in complex with Dacetuzumab Fab",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 5",
+     [
+      "P25942"
+     ]
+    ],
+    [
+     "Dacetuzumab, light chain",
+     []
+    ],
+    [
+     "Dacetuzumab, Heavy chain",
+     []
+    ]
+   ]
+  },
+  "8ZUJ": {
+   "title": "Pentagonal cluster of BAFF-BAFFR ectodomain complex",
+   "entities": [
+    [
+     "Tumor necrosis factor ligand superfamily member 13b, soluble form",
+     [
+      "Q9Y275"
+     ]
+    ],
+    [
+     "Tumor necrosis factor receptor superfamily member 13C",
+     [
+      "Q96RJ3"
+     ]
+    ]
+   ]
+  },
+  "8ZUK": {
+   "title": "Cluster structure of the BAFF-BAFFR-TRAF3 complex",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 13C",
+     [
+      "Q96RJ3"
+     ]
+    ],
+    [
+     "TNF receptor-associated factor 3",
+     [
+      "Q13114"
+     ]
+    ]
+   ]
+  },
+  "9F7Z": {
+   "title": "Crystal structure of human 4-1BB/TNFRSF9 in complex with the anti-4-1BB DARPin protein",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 9",
+     [
+      "Q07011"
+     ]
+    ],
+    [
+     "anti-4-1BB DARPin",
+     []
+    ]
+   ]
+  },
+  "9IB8": {
+   "title": "Tumor necrosis factor-like lectin PLTL from Photorhabdus laumondii in complex with Lewis Y tetrasaccharide",
+   "entities": [
+    [
+     "Photorhabdus luminescens subsp. laumondii TTO1 complete genome segment 15/17",
+     [
+      "Q7MZP1"
+     ]
+    ]
+   ]
+  },
+  "9IB9": {
+   "title": "Tumor necrosis factor-like lectin PLTL from Photorhabdus laumondii in complex with B Lewis b pentasaccharide",
+   "entities": [
+    [
+     "Photorhabdus luminescens subsp. laumondii TTO1 complete genome segment 15/17",
+     [
+      "Q7MZP1"
+     ]
+    ]
+   ]
+  },
+  "9MQO": {
+   "title": "Crystal structure of BCMA in complex with CA10v2 Fab",
+   "entities": [
+    [
+     "CA10v2 Fab light chain",
+     []
+    ],
+    [
+     "CA10v2 Fab heavy chain",
+     []
+    ],
+    [
+     "Tumor necrosis factor receptor superfamily member 17",
+     [
+      "Q02223"
+     ]
+    ]
+   ]
+  },
+  "9NCQ": {
+   "title": "Cryo-EM structure of Fas-FADD complex",
+   "entities": [
+    [
+     "FAS-associated death domain protein",
+     [
+      "Q13158"
+     ]
+    ],
+    [
+     "Tumor necrosis factor receptor superfamily member 6",
+     [
+      "P25445"
+     ]
+    ]
+   ]
+  },
+  "9P8X": {
+   "title": "Crystal structure of GITR in complex with ligand-non-competitive Ab#1 Fab fragment",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 18",
+     [
+      "Q9Y5U5"
+     ]
+    ],
+    [
+     "Ab#1-Fab Light Chain",
+     []
+    ],
+    [
+     "Ab#1-Fab Heavy Chain",
+     []
+    ]
+   ]
+  },
+  "9S23": {
+   "title": "Crystal structure of human SIRT2 in complex with peptide triazole inhibitor OTDi1",
+   "entities": [
+    [
+     "TNFa-derived ornithine triazole dodecyl inhibitor",
+     []
+    ],
+    [
+     "NAD-dependent protein deacetylase sirtuin-2",
+     [
+      "Q8IXJ6"
+     ]
+    ]
+   ]
+  },
+  "9S24": {
+   "title": "Crystal structure of human SIRT2 in complex with the covalent adduct of peptide triazole inhibitor OTDi1 and ADP-ribose",
+   "entities": [
+    [
+     "TNFa-derived ornithine triazole dodecyl inhibitor",
+     []
+    ],
+    [
+     "NAD-dependent protein deacetylase sirtuin-2",
+     [
+      "Q8IXJ6"
+     ]
+    ]
+   ]
+  },
+  "9R18": {
+   "title": "Structure of Sortilin ECD in complex with TNFa-targeting SORTAC",
+   "entities": [
+    [
+     "Sortilin",
+     [
+      "Q99523"
+     ]
+    ]
+   ]
+  },
+  "9OLB": {
+   "title": "Identification of ligands for E3 ligases using fragment-based methods",
+   "entities": [
+    [
+     "Epidermal growth factor receptor",
+     [
+      "P00533"
+     ]
+    ],
+    [
+     "TNF receptor-associated factor 4",
+     [
+      "Q9BUZ4"
+     ]
+    ]
+   ]
+  },
+  "9OGV": {
+   "title": "Identification of ligands for E3 ligases using fragment-based methods",
+   "entities": [
+    [
+     "TNF receptor-associated factor 4",
+     [
+      "Q9BUZ4"
+     ]
+    ]
+   ]
+  },
+  "9L5W": {
+   "title": "FADD-DED filaments coordinate complex IIa assembly during TNF-induced apoptosis",
+   "entities": [
+    [
+     "FAS-associated death domain protein",
+     [
+      "Q13158"
+     ]
+    ]
+   ]
+  },
+  "9IB7": {
+   "title": "Tumor necrosis factor-like lectin PLTL from Photorhabdus laumondii in complex with Blood group B trisaccharide",
+   "entities": [
+    [
+     "Photorhabdus luminescens subsp. laumondii TTO1 complete genome segment 15/17",
+     [
+      "Q7MZP1"
+     ]
+    ]
+   ]
+  },
+  "9IB6": {
+   "title": "Apo form of Tumor necrosis factor-like lectin PLTL from Photorhabdus laumondii",
+   "entities": [
+    [
+     "Photorhabdus luminescens subsp. laumondii TTO1 complete genome segment 15/17",
+     [
+      "Q7MZP1"
+     ]
+    ]
+   ]
+  },
+  "8X8T": {
+   "title": "NMR structure of p75NTR juxtamembrane domain in complex with RhoGDI N-terminal domain containing a phosphorylation-mimicking S34D mutation",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 16",
+     [
+      "P08138"
+     ]
+    ],
+    [
+     "Rho GDP-dissociation inhibitor 1",
+     [
+      "P52565"
+     ]
+    ]
+   ]
+  },
+  "8T5Q": {
+   "title": "SARS-CoV-2 ORF3a peptide in complex with TRAF2 TRAF domain",
+   "entities": [
+    [
+     "ORF3a protein",
+     [
+      "P0DTC3"
+     ]
+    ],
+    [
+     "TNF receptor-associated factor 2",
+     [
+      "Q12933"
+     ]
+    ]
+   ]
+  },
+  "8SLR": {
+   "title": "Crystal Structure of mouse TRAIL",
+   "entities": [
+    [
+     "Tumor necrosis factor ligand superfamily member 10",
+     [
+      "P50592"
+     ]
+    ]
+   ]
+  },
+  "8QYA": {
+   "title": "J22.9-FNY, fully humanized, CDR optimized Fab Fragment based on chimeric J22.9-xi IgG against BCMA; with VH CDR2 glycosylation",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 17",
+     [
+      "Q02223"
+     ]
+    ],
+    [
+     "J22.9-FNY Fab antibody heavy chain",
+     []
+    ],
+    [
+     "J22.9-FNY Fab antibody light chain",
+     []
+    ]
+   ]
+  },
+  "8QY9": {
+   "title": "J22.9-H, fully humanized Fab Fragment based on chimeric J22.9-xi IgG against BCMA",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 17",
+     [
+      "Q02223"
+     ]
+    ],
+    [
+     "Fab heavy chain of J22.9-H",
+     []
+    ],
+    [
+     "Fab light chain of J22.9-H",
+     []
+    ]
+   ]
+  },
+  "8GYN": {
+   "title": "zebrafish TIPE1 strucutre in complex with PE",
+   "entities": [
+    [
+     "Tumor necrosis factor alpha-induced protein 8-like protein 1",
+     [
+      "Q7SZE8"
+     ]
+    ]
+   ]
+  },
+  "7YPC": {
+   "title": "Notothenia coriiceps TRAF4",
+   "entities": [
+    [
+     "TNF receptor-associated factor",
+     [
+      "A0A6I9N9S6"
+     ]
+    ]
+   ]
+  },
+  "7X9G": {
+   "title": "Crystal structure of human EDA and EDAR",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member EDAR",
+     [
+      "Q9UNE0"
+     ]
+    ],
+    [
+     "Ectodysplasin-A, secreted form",
+     [
+      "Q92838"
+     ]
+    ]
+   ]
+  },
+  "7P3I": {
+   "title": "Crystal structure of human CD40/TNFRSF5 in complex with the anti-CD40 DARPin protein",
+   "entities": [
+    [
+     "Darpin",
+     []
+    ],
+    [
+     "Tumor necrosis factor receptor superfamily member 5",
+     [
+      "P25942"
+     ]
+    ]
+   ]
+  },
+  "7MSJ": {
+   "title": "The crystal structure of mouse HVEM",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 14",
+     [
+      "Q80WM9"
+     ]
+    ]
+   ]
+  },
+  "7MSG": {
+   "title": "The crystal structure of LIGHT in complex with HVEM and CD160",
+   "entities": [
+    [
+     "CD160 antigen, soluble form,Tumor necrosis factor receptor superfamily member 14",
+     [
+      "O95971",
+      "Q92956"
+     ]
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 14, membrane form",
+     [
+      "O43557"
+     ]
+    ]
+   ]
+  },
+  "7LAW": {
+   "title": "crystal structure of GITR complex with GITR-L",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 18",
+     [
+      "Q9Y5U5"
+     ]
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 18",
+     [
+      "Q9UNG2"
+     ]
+    ]
+   ]
+  },
+  "7KHX": {
+   "title": "Mouse GITR-GITRL complex",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 18",
+     [
+      "O35714"
+     ]
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 18",
+     [
+      "Q7TS55"
+     ]
+    ]
+   ]
+  },
+  "7KHD": {
+   "title": "Human GITR-GITRL complex",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 18",
+     [
+      "Q9Y5U5"
+     ]
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 18",
+     [
+      "Q9UNG2"
+     ]
+    ]
+   ]
+  },
+  "7DOV": {
+   "title": "The crystal structure of zebrafish tumor necrosis factor alpha",
+   "entities": [
+    [
+     "Lymphotoxin-alpha",
+     [
+      "Q1L8A5"
+     ]
+    ]
+   ]
+  },
+  "7CSQ": {
+   "title": "Solution structure of the complex between p75NTR-DD and TRADD-DD",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor type 1-associated DEATH domain protein",
+     [
+      "Q15628"
+     ]
+    ],
+    [
+     "Tumor necrosis factor receptor superfamily member 16",
+     [
+      "P08138"
+     ]
+    ]
+   ]
+  },
+  "6ZT0": {
+   "title": "Crystal structure of the Eiger TNF domain/Grindelwald extracellular domain complex",
+   "entities": [
+    [
+     "Protein grindelwald",
+     [
+      "Q9VJ83"
+     ]
+    ],
+    [
+     "Protein eiger",
+     [
+      "Q8MUJ1"
+     ]
+    ]
+   ]
+  },
+  "6Y8K": {
+   "title": "Crystal structure of CD137 in complex with the cyclic peptide BCY10916",
+   "entities": [
+    [
+     "BCY10916",
+     []
+    ],
+    [
+     "Tumor necrosis factor receptor superfamily member 9",
+     [
+      "Q07011"
+     ]
+    ]
+   ]
+  },
+  "6OKN": {
+   "title": "OX40R (TNFRSF4) bound to Fab 1A7",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 4",
+     [
+      "P43489"
+     ]
+    ],
+    [
+     "Fab 1A7 light chain",
+     []
+    ],
+    [
+     "Fab 1A7 heavy chain",
+     []
+    ]
+   ]
+  },
+  "6NHY": {
+   "title": "Structure of the transmembrane domain of the Death Receptor 5 mutant (G217Y) - Trimer Only",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 10B",
+     [
+      "O14763"
+     ]
+    ]
+   ]
+  },
+  "6I50": {
+   "title": "Structure of Eiger TNF from S. frugiperda",
+   "entities": [
+    [
+     "SFRICE_029225",
+     [
+      "A0A2H1VTZ0"
+     ]
+    ]
+   ]
+  },
+  "6D3N": {
+   "title": "Crystal structure of h4-1BB ligand",
+   "entities": [
+    [
+     "Tumor necrosis factor ligand superfamily member 9",
+     [
+      "P41273"
+     ]
+    ]
+   ]
+  },
+  "6D14": {
+   "title": "Zebrafish TRAP1 bound to AMPPNP and calcium in the asymmetric closed state",
+   "entities": [
+    [
+     "TNF receptor-associated protein 1",
+     [
+      "A8WFV1"
+     ]
+    ]
+   ]
+  },
+  "6CU0": {
+   "title": "Crystal structure of 4-1BBL/4-1BB (C121S) complex in P21 space group",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 9",
+     [
+      "Q07011"
+     ]
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 9",
+     [
+      "P41273"
+     ]
+    ]
+   ]
+  },
+  "6BWV": {
+   "title": "Crystal Structure of the 4-1BB/4-1BBL Complex",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 9",
+     [
+      "Q07011"
+     ]
+    ],
+    [
+     "Tumor necrosis factor ligand superfamily member 9",
+     [
+      "P41273"
+     ]
+    ]
+   ]
+  },
+  "6AC0": {
+   "title": "Crystal structure of TRADD death domain GlcNAcylated by EPEC effector NleB",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor type 1-associated DEATH domain protein",
+     [
+      "Q15628"
+     ]
+    ]
+   ]
+  },
+  "6A33": {
+   "title": "Binding and Enhanced Binding between Key Immunity Proteins TRAF6 and TIFA",
+   "entities": [
+    [
+     "15-mer peptide from TRAF-interacting protein with FHA domain-containing protein A",
+     [
+      "Q96CG3"
+     ]
+    ],
+    [
+     "TNF receptor-associated factor 6",
+     [
+      "Q9Y4K3"
+     ]
+    ]
+   ]
+  },
+  "5YC1": {
+   "title": "TRAF4_GPIb complex",
+   "entities": [
+    [
+     "GPIb peptide",
+     []
+    ],
+    [
+     "TNF receptor-associated factor 4",
+     [
+      "Q9BUZ4"
+     ]
+    ]
+   ]
+  },
+  "5WIW": {
+   "title": "Crystal structure of murine 4-1BB N128A mutant from HEK293T cells in P43 space group",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor superfamily member 9",
+     [
+      "P20334"
+     ]
+    ]
+   ]
+  },
+  "5VNZ": {
+   "title": "Structure of a TRAF6-Ubc13~Ub complex",
+   "entities": [
+    [
+     "Ubiquitin",
+     [
+      "P0CG47"
+     ]
+    ],
+    [
+     "Ubiquitin-conjugating enzyme E2 N",
+     [
+      "P61088"
+     ]
+    ],
+    [
+     "TNF receptor-associated factor 6",
+     [
+      "Q6IWL4"
+     ]
+    ]
+   ]
+  },
+  "5VH4": {
+   "title": "Crystal structure of Fab fragment of anti-TNFa antibody infliximab in an I-centered orthorhombic crystal form",
+   "entities": [
+    [
+     "Infliximab Fab Light Chain",
+     []
+    ],
+    [
+     "Infliximab Fab Heavy Chain",
+     []
+    ]
+   ]
+  },
+  "9S25": {
+   "title": "Crystal structure of human SIRT2 in complex with peptide triazole inhibitor LTDi1",
+   "entities": [
+    [
+     "TNFa-derived lysine triazole dodecyl inhibitor",
+     []
+    ],
+    [
+     "NAD-dependent protein deacetylase sirtuin-2",
+     [
+      "Q8IXJ6"
+     ]
+    ]
+   ]
+  },
+  "9S26": {
+   "title": "Crystal structure of human SIRT2 in complex with the covalent adduct of peptide triazole inhibitor LTDi1 and ADP-ribose",
+   "entities": [
+    [
+     "TNFa-derived lysine triazole dodecyl inhibitor",
+     []
+    ],
+    [
+     "NAD-dependent protein deacetylase sirtuin-2",
+     [
+      "Q8IXJ6"
+     ]
+    ]
+   ]
+  },
+  "9S27": {
+   "title": "Crystal structure of human SIRT3 in complex with the covalent adduct of peptide triazole inhibitor LTDi1 and ADP-ribose",
+   "entities": [
+    [
+     "TNFa-derived lysine triazole dodecyl inhibitor",
+     []
+    ],
+    [
+     "NAD-dependent protein deacetylase sirtuin-3, mitochondrial",
+     [
+      "Q9NTG7"
+     ]
+    ]
+   ]
+  },
+  "9U6E": {
+   "title": "FADD-DED filaments coordinate complex IIa assembly during TNF-induced apoptosis",
+   "entities": [
+    [
+     "FAS-associated death domain protein",
+     [
+      "Q13158"
+     ]
+    ]
+   ]
+  },
+  "9U7A": {
+   "title": "FADD-DED filaments coordinate complex IIa assembly during TNF-induced apoptosis",
+   "entities": [
+    [
+     "FAS-associated death domain protein",
+     [
+      "Q13158"
+     ]
+    ]
+   ]
+  },
+  "9VGD": {
+   "title": "Helical assembly of TRADD death domain",
+   "entities": [
+    [
+     "Tumor necrosis factor receptor type 1-associated DEATH domain protein",
+     [
+      "Q15628"
+     ]
+    ]
+   ]
+  }
+ }
+}

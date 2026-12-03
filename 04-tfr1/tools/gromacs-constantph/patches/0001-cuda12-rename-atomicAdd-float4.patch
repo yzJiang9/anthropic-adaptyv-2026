@@ -1,0 +1,13 @@
+diff --git a/gromacs-constantph/src/gromacs/gpu_utils/vectype_ops.cuh b/gromacs-constantph/src/gromacs/gpu_utils/vectype_ops.cuh
+index c43810b..4745f5a 100644
+--- a/gromacs-constantph/src/gromacs/gpu_utils/vectype_ops.cuh
++++ b/gromacs-constantph/src/gromacs/gpu_utils/vectype_ops.cuh
+@@ -278,7 +278,7 @@ __forceinline__ __device__ void atomicAdd(float3& a, const float3 b)
+ 
+ /* Overloaded for constant-pH bonded on GPU. Use this for pairs as we need the
+    derivative of q. */
+-__forceinline__ __device__ void atomicAdd(float4* addr, float4 val)
++__forceinline__ __device__ void atomicAddF4(float4* addr, float4 val) /* renamed: CUDA >= 12 declares float4 atomicAdd(float4*, float4) */
+ {
+     atomicAdd(&addr->x, val.x);
+     atomicAdd(&addr->y, val.y);

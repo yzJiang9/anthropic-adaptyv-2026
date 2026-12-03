@@ -1,0 +1,19 @@
+{
+  "content_type": "chemical/x-cif",
+  "fetched_by": "glp1r_design.fetch_structures",
+  "final_url": "https://files.rcsb.org/download/7LLL.cif",
+  "http_status": 200,
+  "note": "RCSB mmCIF for 7LLL, saved untouched (never edited)",
+  "response_headers": {
+    "Content-Length": "225799",
+    "Content-Type": "chemical/x-cif",
+    "Date": "Tue, 13 Oct 2026 03:00:50 GMT",
+    "ETag": "\"76426a8904a71b631e0c49a90af032f7-enc\"",
+    "Last-Modified": "Mon, 22 Sep 2025 00:16:15 GMT"
+  },
+  "retrieved_utc": "2026-10-13T03:00:51Z",
+  "saved_untouched": true,
+  "sha256": "f79d4913947c3c1cc50ea0a6295d6c6e47999d84c9e23800a10bf214db4cdd22",
+  "size_bytes": 956761,
+  "source_url": "https://files.rcsb.org/download/7LLL.cif"
+}

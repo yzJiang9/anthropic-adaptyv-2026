@@ -1,0 +1,353 @@
+# Structure-preparation configuration (task: structures_prep). Owner: structures slice.
+# Every parameter carries a tag:
+#   [evidence]    value taken from a cited primary source / deposition record (source named next to it)
+#   [convention]  screening convention chosen for reproducibility, NOT a universal threshold; sensitivity grids are
+#                 stored alongside so consumers can see how results change
+#   [curation]    a curated decision that is verified against fetched files at run time (a mismatch is an error)
+# `null` means "not applicable / unknown", never zero.
+
+# ------------------------------------------------------------------------------------------------ fetching
+fetch:
+  user_agent: "glp1r-design-pipeline/0.1 (public-data fetch for computational protein design research)"  # [convention] no user identity
+  timeout_s: 120                       # [convention]
+  retries: 3                           # [convention]
+  pause_s: 0.3                         # [convention] politeness delay between requests
+  uniprot:
+    accession: P43220                  # [evidence] challenge page: human GLP1R, canonical isoform P43220-1
+    json_url: "https://rest.uniprot.org/uniprotkb/P43220.json"
+    fasta_url: "https://rest.uniprot.org/uniprotkb/P43220.fasta"
+  rcsb:
+    cif_url: "https://files.rcsb.org/download/{pdb_id}.cif"
+    entry_url: "https://data.rcsb.org/rest/v1/core/entry/{pdb_id}"
+    polymer_entity_url: "https://data.rcsb.org/rest/v1/core/polymer_entity/{pdb_id}/{entity_id}"
+    nonpolymer_entity_url: "https://data.rcsb.org/rest/v1/core/nonpolymer_entity/{pdb_id}/{entity_id}"
+    branched_entity_url: "https://data.rcsb.org/rest/v1/core/branched_entity/{pdb_id}/{entity_id}"
+  pdbe:
+    uniprot_mapping_url: "https://www.ebi.ac.uk/pdbe/api/mappings/uniprot/{pdb_id_lower}"   # SIFTS
+  membrane_annotations:                # best effort; an unavailable entry is recorded as unavailable, never guessed
+    opm_url: "https://opm-assets.storage.googleapis.com/pdb/{pdb_id_lower}.pdb"
+    pdbtm_url: "https://pdbtm.unitmp.org/api/v1/entry/{pdb_id_lower}.json"
+  gpcrdb:
+    structure_url: "https://gpcrdb.org/services/structure/{pdb_id}/"
+    residues_url: "https://gpcrdb.org/services/residues/glp1r_human/"
+    mutants_url: "https://gpcrdb.org/services/mutants/glp1r_human/"            # literature-curated mutation records (PMID per record)
+    structure_list_url: "https://gpcrdb.org/services/structure/protein/glp1r_human/"   # all GLP1R structures + GPCRdb state labels
+  europepmc:
+    search_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:{pmid}%20AND%20SRC:MED&format=json&resultType=core"
+    fulltext_url: "https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/fullTextXML"
+  # every GLP1R structure examined for the audit (fetched untouched; selection happens in `models:` below)
+  audit_pdb_ids: [6X18, 6X19, 6X1A, 6VCB, 6B3J, 6ORV, 5VAI, 7KI0, 7KI1, 7LLL, 7LLY, 7RGP, 7DUR, 7S15, 6LN2, 5NX2, 3IOL, 3C5T, 3C59, 5EE7, 7S1M, 7S3I, 9MZE, 9BYO, 9E2A, 7RTB, 9X20, 27XK]
+  # papers whose full text is read to label receptor state / identify measured-function residues
+  literature_pmids: [33027691, 35013280, 34260945, 34145245, 32152292, 28562585, 32690941, 29466332, 35333651, 28538729, 31915381, 35647711, 27315480, 19861722, 26598711, 34937906]
+  literature_pmcids: [PMC8748714, PMC8950777]
+  # full texts that Europe PMC does not serve as XML (author manuscripts / preprints); saved untouched as HTML
+  literature_html:
+    - {id: PMC8950777, url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8950777/", note: "Cary et al. Nat Chem Biol 2022 (author manuscript on PMC), HTML snapshot"}
+    - {id: biorxiv_10.1101_2020.08.16.252585v1, url: "https://www.biorxiv.org/content/10.1101/2020.08.16.252585v1.full", note: "bioRxiv preprint of the 6X18 paper (Zhang et al.; published as Mol Cell 2020 doi:10.1016/j.molcel.2020.09.020); preprint text can differ from the published version"}
+  # UniProt precursors used ONLY to identify peptide-ligand entities by sequence alignment (never as design input)
+  peptide_panel_uniprot: [P01275, P26349, P09681, P01274]
+
+# ------------------------------------------------------------------------------------------------ sequence / numbering
+numbering:
+  challenge_segment: [24, 432]            # [evidence] challenge page (archived 2026-10-12): inclusive UniProt positions, 409 aa
+  signal_peptide_end: 23                  # [evidence] UniProt P43220 feature 'Signal' 1-23
+  boltz2_input_definition: >-
+    Boltz-2 receptor input sequence = the challenge reference segment 24-432 (409 aa, wild type, sha256 in
+    references/challenge_03_requirements_2026-10-12.json); boltz2_index = position within that sequence (empty outside 24-432
+    and for tag/fusion residues). The structure's own residues are matched to it only through UniProt positions.
+  boltzgen_definition: >-
+    boltzgen_label_seq_id = label_seq_id (1-based SEQRES position, original value preserved) of the residue as written in
+    receptor_only.cif / design_crop.cif; these files list in _entity_poly_seq only the resolved, UniProt-aligned residues with their
+    ORIGINAL numbers (non-contiguous), so BoltzGen reads no unresolved tokens and keeps original residue indices.
+
+# ------------------------------------------------------------------------------------------------ entity identification
+entities:
+  # [convention] thresholds for identification BY SEQUENCE ALIGNMENT (never by chain letter)
+  receptor_min_aligned: 100
+  receptor_min_identity: 0.60
+  peptide_max_len: 60
+  peptide_min_identity: 0.40
+  peptide_min_aligned: 8
+  contact_cutoff_A: 4.5                    # contact-based fallback evidence for ligand identification
+
+# ------------------------------------------------------------------------------------------------ prepared inputs
+inputs:
+  receptor_only: {drop_waters: true, drop_hydrogens: true, keep_unaligned_residues: false, keep_unresolved_in_seqres: false}
+  full_context:
+    include_attached_glycans: true         # resolved glycans covalently attached to the receptor
+    glycan_attach_dist_A: 2.0              # [convention] glycan residue atom within this distance of a receptor atom = attached
+    include_other_non_polymers: false      # allosteric drugs, detergents, ions, lipids are listed in construct.json, not included
+    include_waters: false
+  crop:
+    # [convention] design crop = everything on the extracellular side of (membrane mid-plane - below_midplane_A), i.e. full ECD, ECL1-3 and the
+    # extracellular half of the TM bundle, regardless of the native ligand; ligand-independent so the crop does not encode the native pose.
+    membrane_source: OPM                   # falls back to ESTIMATE_TM_helices when no OPM entry exists
+    below_midplane_A: 5.0
+    bridge_gap_max: 2                      # fill gaps of <= this many residues between kept residues (if resolved)
+    min_fragment_residues: 5               # drop isolated fragments shorter than this
+    alternatives_for_report:               # token counts reported for transparency
+      ligand_distance_A: [8.0, 12.0, 15.0]
+      below_midplane_A: [0.0, 5.0, 10.0]
+
+# ------------------------------------------------------------------------------------------------ membrane
+membrane:
+  primary_source: OPM                      # verified third-party annotation (OPM); PDBTM and the helix estimate are recorded alongside
+  classifier:                              # all [convention]; see membrane.DEFAULT_PARAMS for definitions
+    grid_spacing_A: 1.0
+    inside_receptor_dist_A: 2.2
+    accessibility_exclusion_A: 3.0
+    accessibility_exclusion_max_A: 3.6
+    snap_max_A: 2.5
+    bundle_margin_A: 6.0
+    slab_margin_A: 0.0
+    top_buffer_A: 3.0
+  sensitivity:                             # alternative settings re-run on the native ligand and reported
+    bundle_margin_A: [4.5, 6.0, 7.5]
+    frames: [OPM, PDBTM, ESTIMATE_TM_helices]
+
+# ------------------------------------------------------------------------------------------------ regions / contacts
+regions:
+  contact_cutoff_A: 4.5                    # [convention] heavy-atom contact cutoff (data_contracts section 6)
+  contact_cutoff_sensitivity_A: [4.0, 4.5, 5.0]
+  pair_store_max_A: 8.0                    # residue-pair minimal distances stored up to here, so cutoffs can change later
+  segment_max_gap: 2                       # [convention] gap tolerance when extending the activation block
+  measured_function_thresholds:            # [convention] fold change in potency/affinity (signed; negative = loss)
+    large_loss_fold: 10.0
+    moderate_loss_fold: 3.0
+    gain_fold: 3.0
+  tmd_core:
+    max_dev_A: 2.0                         # [convention] residues deviating more than this in any model are pruned
+    min_residues: 60
+    reference_model: 6X18_active
+  pocket:
+    lining_distance_A: 4.0                 # [convention] residue lines the cavity if a heavy atom is within this of cavity lattice points
+    min_cavity_points: 3
+  forbidden:
+    exterior_lining_distance_A: 4.0
+    min_exterior_points: 2
+
+# ------------------------------------------------------------------------------------------------ literature statements (verbatim, verified at run time)
+# [curation] every quote is searched (whitespace-insensitive) in the saved open-access full text named by `file`; an unverifiable quote is
+# flagged in the registry and never used as evidence. kind: observed_contact_text (structure/MD description) | measured_effect (mutagenesis/function)
+# | ligand_level (effect of a ligand modification) | caution (limits of interpretation).
+literature_statements:
+  - id: deganutti_R190_binding
+    file: PMC8748714
+    pmid: "35013280"
+    doi: "10.1038/s41467-021-27760-0"
+    kind: measured_effect
+    residues: [190]
+    quote: "R190 2.60 A decreased GLP-1 affinity >30-fold, but oxyntomodulin was unaffected"
+    claim: "R190A reduces GLP-1 binding affinity by more than 30-fold (Deganutti et al. 2022, Supplementary Table 2)"
+  - id: deganutti_Y152_Y148_binding
+    file: PMC8748714
+    pmid: "35013280"
+    doi: "10.1038/s41467-021-27760-0"
+    kind: measured_effect
+    residues: [148, 152]
+    quote: "alanine substitution of Y148 1.43 had a similar influence on the affinity of both ligands, while Y152 1.47 A had a greater effect on GLP-1 affinity"
+    claim: "Y148A and Y152A alter GLP-1 affinity (Y152A with the greater effect for GLP-1); magnitudes are in the paper's supplementary data (not retrieved)"
+  - id: deganutti_Glu9_contacts
+    file: PMC8748714
+    pmid: "35013280"
+    doi: "10.1038/s41467-021-27760-0"
+    kind: observed_contact_text
+    residues: [190, 152, 148]
+    quote: "Glu9 of GLP-1 formed strong and persistent hydrogen bond and van der Waals interactions with R190 2.60 , Y152 1.47 , and to a lesser extent, Y148 1.43"
+    claim: "GLP-1 Glu9 contacts R190, Y152, Y148 at the base of the binding pocket (cryo-EM structures + MD)"
+  - id: deganutti_His7_contacts
+    file: PMC8748714
+    pmid: "35013280"
+    doi: "10.1038/s41467-021-27760-0"
+    kind: observed_contact_text
+    residues: [364, 387, 310, 241, 306, 313, 234]
+    quote: "the N-terminal histidine sits in an enclosed pocket-forming hydrophobic and hydrogen bond interactions with E364 6.53 , E387 7.42 , R310 5.40 , Y241 3.44 , W306 5.36 , I313 5.43 and Q234 3.37"
+    claim: "the N-terminal His (GLP-1 His7) is enclosed by E364, E387, R310, Y241, W306, I313, Q234 (both peptides studied: GLP-1 and oxyntomodulin)"
+  - id: deganutti_K197_exendinP5
+    file: PMC8748714
+    pmid: "35013280"
+    doi: "10.1038/s41467-021-27760-0"
+    kind: measured_effect
+    residues: [190, 197]
+    quote: "R190 2.60 and K197 2.67 , which were two of the few TMD residues that had a large impact on exendin-P5 affinity"
+    claim: "R190A and K197A have a large effect on the affinity of the biased agonist exendin-P5 (a different ligand; GLP-1 effect of K197 is from GPCRdb records only)"
+  - id: deganutti_N_truncation
+    file: PMC8748714
+    pmid: "35013280"
+    doi: "10.1038/s41467-021-27760-0"
+    kind: ligand_level
+    residues: []
+    quote: "Truncation of just two N-terminal residues of GLP-1 decreases affinity by 100-300-fold and potency for cAMP signalling by 1000-10,000-fold"
+    claim: "the first two N-terminal GLP-1 residues are required for potency (statement cites earlier work, ref. 22 of Deganutti et al.; not independently re-verified here)"
+  - id: cary_affinity_vs_potency
+    file: PMC8950777
+    pmid: "34937906"
+    doi: "10.1038/s41589-021-00945-w"
+    kind: caution
+    residues: []
+    quote: "potencies for cAMP production varied by two orders of magnitude in each set"
+    claim: "synthetic (beta-amino-acid-containing, non-canonical) analogues of GLP-1 and exendin-4 had similar affinities but cAMP potencies differing ~100-fold: binding does not imply activation"
+  - id: cary_Nterm_dynamics
+    file: PMC8950777
+    pmid: "34937906"
+    doi: "10.1038/s41589-021-00945-w"
+    kind: caution
+    residues: []
+    quote: "receptor conformational dynamics associated with flexibility of the peptide N-terminal activation domain may be a key determinant of agonist efficacy"
+    claim: "the authors' suggestion (hypothesis, supported by their functional, structural and MD data) that N-terminal flexibility relates to efficacy"
+
+# ------------------------------------------------------------------------------------------------ construct handling
+wt_restoration:
+  max_substitutions: 3                     # [convention] only restore when few substitutions are documented
+  apply_to: [6X18_active]                  # variant `<model>_wt_restored` is written for these models only
+glycan_envelope:                           # hypothetical steric envelopes at documented sites (never observed glycans)
+  radius_A: 6.0                            # [convention] sphere radius of a conservative core-glycan envelope
+  offset_A: 6.0                            # [convention] centre distance from the Asn ND2 along the best outward direction
+  n_directions: 400
+  max_receptor_overlap_fraction: 0.15
+tag_motifs:                                # recognised motifs only label stretches that are NOT aligned to UniProt (inferred, not documented)
+  FLAG: "DYKDDDDK"
+  FLAG_like_partial: "DYKDDDD"
+  His_tag: "H{6,}"
+  PreScission_3C_site: "LEVLFQGP"
+  TEV_site: "ENLYFQ[GS]"
+  HA_signal_peptide: "MKTIIALSYIFCLVFA"
+
+# ------------------------------------------------------------------------------------------------ curated receptor models
+# Each entry is a [curation] verified against the downloaded files at run time; a mismatch raises an error.
+# state: active | inactive | unknown (never pooled).  roles: design_input | evaluation_primary | evaluation_secondary |
+# inactive_comparator | unknown_state_comparator | control_reference
+models:
+  6X18_active:
+    pdb_id: "6X18"
+    state: active
+    roles: [design_input, evaluation_primary]
+    expect: {receptor_auth: R, receptor_label: F, ligand_auth: P, ligand_label: E, ligand_length: 30, g_protein: true, nanobody: true}
+    state_support:
+      - {kind: deposition_annotation, text: "entry contains the Gs heterotrimer and nanobody 35 (RCSB entities 1-4) with GLP-1(7-36)NH2 (entity 5) bound to the receptor (entity 6)"}
+      - {kind: database_annotation, source: "GPCRdb structure/6X18", text: "state=Active; ligand GLP-1(7-36)NH2 (agonist); signalling protein: G protein"}
+      - kind: paper_text
+        source: "bioRxiv 10.1101/2020.08.16.252585v1 (preprint of the Mol Cell 2020 paper; file literature/biorxiv_10.1101_2020.08.16.252585v1.html)"
+        quote: "we determined human GLP-1R:Gs structures bound to GLP-1, PF 06882961 or OWL-833"
+      - kind: paper_text
+        source: "bioRxiv 10.1101/2020.08.16.252585v1 (file literature/biorxiv_10.1101_2020.08.16.252585v1.html)"
+        quote: "global resolutions of 2.1 Å for GLP-1"
+    paper: {pmid: "33027691", doi: "10.1016/j.molcel.2020.09.020", title: "Differential GLP-1R Binding and Activation by Peptide and Non-peptide Agonists", year: 2020}
+    note: "mandatory challenge reference structure; receptor author chain R / label chain F; reference peptide author P / label E (verified)"
+  7KI0_active:
+    pdb_id: "7KI0"
+    state: active
+    roles: [design_input, evaluation_secondary]
+    expect: {receptor_auth: R, receptor_label: F, ligand_auth: P, ligand_label: E, ligand_length: 31, g_protein: true, nanobody: true}
+    state_support:
+      - {kind: deposition_annotation, text: "entry title 'Semaglutide-bound GLP-1R in Complex with Gs protein'; Gs heterotrimer + Nb35 entities present"}
+      - {kind: database_annotation, source: "GPCRdb structure/7KI0", text: "state=Active; ligand semaglutide (agonist)"}
+      - {kind: paper_title, source: "Europe PMC record PMID 34260945", text: "Structure and dynamics of semaglutide- and taspoglutide-bound GLP-1R-Gs complexes (full text not retrievable here)"}
+    paper: {pmid: "34260945", doi: "10.1016/j.celrep.2021.109374", title: "Structure and dynamics of semaglutide- and taspoglutide-bound GLP-1R-Gs complexes", year: 2021}
+    note: "ligand is lipidated Aib-containing semaglutide (reference only; removed from inputs); receptor construct identical to 6X18"
+  7S1M_active:
+    pdb_id: "7S1M"
+    state: active
+    roles: [evaluation_secondary]
+    expect: {receptor_auth: R, receptor_label: F, ligand_auth: P, ligand_label: E, ligand_length: 39, g_protein: true, nanobody: true}
+    state_support:
+      - {kind: deposition_annotation, text: "entry title 'Ex4-D-Ala bound to the GLP-1R/G protein complex (conformer 1)'; Gs heterotrimer + Nb35 present"}
+      - {kind: database_annotation, source: "GPCRdb structure/7S1M", text: "state=Active"}
+      - kind: paper_text
+        source: "PMC8950777 (Cary et al., Nat Chem Biol 2022; file literature/PMC8950777.html)"
+        quote: "Cryo-EM analysis of Ex4-D-Ala/GLP-1R reveals two conformers."
+      - kind: paper_text
+        source: "PMC8950777"
+        quote: "Conformer 1 was refined to a nominal global resolution of 2.4 Å"
+    paper: {pmid: "34937906", doi: "10.1038/s41589-021-00945-w", title: "Structural and Functional Diversity among Agonist-Bound States of the GLP-1 Receptor", year: 2022}
+    note: "conformer 1 (7S1M) only; conformer 2 (7S3I) has no deposited peptide entity and an unresolved ECD and is not prepared (audit)"
+  7RGP_active:
+    pdb_id: "7RGP"
+    state: active
+    roles: [evaluation_secondary]
+    expect: {receptor_auth: R, receptor_label: G, ligand_auth: P, ligand_label: F, ligand_length: 39, g_protein: true, nanobody: true}
+    state_support:
+      - {kind: deposition_annotation, text: "entry 'cryo-EM of human GLP-1R bound to tirzepatide'; Gs/Gi chimeric alpha subunit, Gbeta, Ggamma, scFv16 and nanobody 35 present"}
+      - {kind: database_annotation, source: "GPCRdb structure/7RGP", text: "state=Active; ligand tirzepatide"}
+      - kind: paper_text
+        source: "PMC9060465 (Sun et al., PNAS 2022; file literature/PMC9060465.xml)"
+        quote: "the GIPR and GLP-1R bound to tirzepatide (3.1-Å and 2.9-Å resolution, respectively) were determined by cryo-EM"
+    paper: {pmid: "35333651", doi: "10.1073/pnas.2116506119", title: "Structural determinants of dual incretin receptor agonism by tirzepatide", year: 2022}
+    note: "different receptor construct (24-422 plus tags); dual GIP/GLP-1 agonist; evaluation_secondary only"
+  6LN2_inactive:
+    pdb_id: "6LN2"
+    state: inactive
+    roles: [inactive_comparator]
+    expect: {receptor_auth: A, receptor_label: A, ligand_auth: null, g_protein: false, nanobody: false}
+    state_support:
+      - kind: paper_text
+        source: "PMC7062719 (Wu et al., Nat Commun 2020; file literature/PMC7062719.xml)"
+        quote: "peptide-free crystal structure of the full-length human GLP-1R in an inactive state"
+      - kind: paper_text
+        source: "PMC7062719"
+        quote: "the fusion protein rubredoxin was inserted into intracellular loop 2 (ICL2) of GLP-1R between positions 257 to 262 and 11 mutations were introduced"
+      - kind: paper_text
+        source: "PMC7062719"
+        quote: "a non-competitive ECD-binding antibody, Fab fragment (Fab7F38)"
+      - {kind: database_annotation, source: "GPCRdb structure/6LN2", text: "state=Inactive; ligand PF-06372222 (NAM)"}
+    paper: {pmid: "32152292", doi: "10.1038/s41467-020-14934-5", title: "Full-length human GLP-1 receptor structure without orthosteric ligands", year: 2020}
+    note: "ENGINEERED: 11 documented receptor substitutions, rubredoxin fusion in ICL2, Fab7F38 on the ECD and the NAM PF-06372222 in the TMD; closed ECD. NEVER wild-type apo GLP1R."
+  5NX2_unknown:
+    pdb_id: "5NX2"
+    state: unknown
+    roles: [unknown_state_comparator]
+    expect: {receptor_auth: A, receptor_label: A, ligand_auth: B, ligand_label: B, ligand_length: 10, g_protein: false, nanobody: false}
+    state_support:
+      - kind: paper_text
+        source: "PMC7062719 (describes 5NX2)"
+        quote: "an active-like structure with a truncated peptide agonist (peptide 5)"
+      - {kind: database_annotation, source: "GPCRdb structure/5NX2", text: "state=Intermediate; ligand Peptide 5 (agonist)"}
+    paper: {pmid: "28562585", doi: "10.1038/nature22800", title: "Crystal structure of the GLP-1 receptor bound to a peptide agonist", year: 2017}
+    note: "thermostabilised (11 engineered substitutions), truncated 10-mer non-canonical peptide, no G protein: labelled 'unknown' (neither clean active nor inactive), kept separate from the active ensemble"
+
+# structures examined and NOT prepared (reason recorded in the registry/audit; every statement checked against RCSB/GPCRdb/papers fetched here)
+audited_not_prepared:
+  5VAI: {reason: "rabbit (Oryctolagus cuniculus) receptor entity (UniProt G1SGD4) at 4.1 A: not human"}
+  6X19: {reason: "non-peptide agonist OWL-833 (RCSB chemical name CHU-128): no peptide N terminus in the pocket"}
+  6X1A: {reason: "non-peptide agonist PF-06882961 (danuglipron): no peptide N terminus in the pocket"}
+  6ORV: {reason: "non-peptide agonist TT-OAD2"}
+  7S15: {reason: "small-molecule agonist; engineered receptor (8 substitutions), 3.8 A, receptor-only entry (no G protein/Nb35 entities)"}
+  7DUR: {reason: "ago-allosteric small-molecule complex ('compound 2'); no peptide agonist modelled"}
+  6VCB: {reason: "GLP-1 complex with a positive allosteric modulator at 3.3 A; the 2.1 A GLP-1 complex 6X18 is the preferred reference"}
+  6B3J: {reason: "biased agonist exendin-P5 at 3.3 A; slightly lower ECD coverage than 6X18; candidate for later ensemble extension"}
+  7KI1: {reason: "taspoglutide complex from the same publication and construct as 7KI0 (redundant)"}
+  7LLL: {reason: "exendin-4 complex at 3.7 A; the source paper reports that the map precluded modelling parts of TM6 top, ECL3 and ECL1; only 122 receptor-peptide atom pairs within 4.5 A"}
+  7LLY: {reason: "oxyntomodulin complex at 3.3 A with ECD gaps (90/114 ECD residues resolved by our residue map); kept as audit evidence"}
+  7S3I: {reason: "conformer 2 of the Ex4-D-Ala complex: no peptide entity is deposited (GPCRdb ligand 'Apo (no ligand)') and 0/114 ECD residues are resolved in the coordinates (own residue map)"}
+  9MZE: {reason: "2026 oxyntomodulin entry with no publication in the RCSB record to verify; available for later ensemble extension"}
+  9BYO: {reason: "2025 exendin-asp3 entry with no publication in the RCSB record"}
+  9E2A: {reason: "receptor carries an A316T substitution (RCSB mutation field); publication PMID 41637494 not reviewed"}
+  7RTB: {reason: "Peptide-19 synthetic peptide; publication PMID 34547628 not reviewed"}
+  9X20: {reason: "GLP-1-bound human GLP1R-Gi complex (RCSB title), 440-residue receptor construct; publication PMID 41909725 not reviewed"}
+  27XK: {reason: "GLP-1 analogue with an engineered residue (T11Y per RCSB mutation note), 440-residue receptor construct; no publication in the RCSB record"}
+  5EE7: {reason: "NOT GLP1R: human glucagon receptor (GCGR) with MK-0893 (the task file listed it from memory)"}
+  3IOL: {reason: "ECD-only crystal structure (126 residues) with a GLP-1 peptide; ECD anchoring reference (role control_reference), no TMD"}
+  3C5T: {reason: "ECD-only crystal structure (122 residues) with exendin-4; ECD anchoring reference (role control_reference), no TMD"}
+  3C59: {reason: "ECD-only crystal structure (122 residues) with exendin-4; redundant with 3C5T"}
+
+# ------------------------------------------------------------------------------------------------ assay representations (UNVERIFIED approximations)
+assay_representations:
+  detergent_binding_assay:
+    verified: false
+    description: >-
+      Hypothesis for the Sino Biological 13944-H18H-DD reagent: human GLP1R (challenge reference residues 24-432, wild-type sequence
+      displayed on the challenge page) in DDM/CHS detergent with an N-terminal FLAG and a C-terminal polyhistidine tag and proprietary,
+      unlisted thermostabilising mutations. The exact assay sequence, tag spacers and mutation set are UNKNOWN and are not invented here.
+    recommended_models: [6X18_active_wt_restored, 6X18_active, 7KI0_active]
+    receptor_state_distribution: unknown
+    unknown_items: [thermostabilising mutations, tag linkers, glycosylation of the reagent, conformational state in DDM/CHS, which receptor residues (if any) are truncated]
+  cell_surface_activation_hypothesis:
+    verified: false
+    description: >-
+      Hypothesis for the activation assay: full-length cell-surface human GLP1R in a membrane (cAMP-response-element secreted alkaline phosphatase
+      reporter). The cell-line construct sequence, glycosylation, expression level and tags are not published in the archived challenge
+      material and are not invented here. Active-state models are used for the principal agonist hypothesis; inactive/unknown-state models
+      are separate sensitivity evidence.
+    recommended_models: [6X18_active_wt_restored, 6X18_active, 7KI0_active, 7S1M_active, 7RGP_active]
+    comparators: [6LN2_inactive, 5NX2_unknown]
+    unknown_items: [receptor construct sequence in the cell line, N-glycan occupancy and composition, plasma-membrane lipid environment, receptor state distribution]

@@ -1,0 +1,16 @@
+{
+ "HLA": {
+  "path": "data/processed/msa/HLA.a3m",
+  "n_sequences": 11694,
+  "sha256": "75e79357bc6b1c52709cf0868e24d5c87babc1de7bad8db7d493f89922fc15d5",
+  "query_sha256": "77f7825c0d673572048dadac819f4a73166acc3e1f1fda5ea1b441f247c9ba19"
+ },
+ "B2M": {
+  "path": "data/processed/msa/B2M.a3m",
+  "n_sequences": 5475,
+  "sha256": "f33031f16f4150fed89b06f367106adc87ee9f6b597517d72ded3d9500aa49dc",
+  "query_sha256": "19916695f0fea2713c1617e79f23e054164c645cadbd8c368d7a9f44fdd20624"
+ },
+ "server": "https://api.colabfold.com (via boltz.data.msa.mmseqs2.run_mmseqs2, boltz 2.2.1)",
+ "fetched_utc": "2026-11-01T08:50:39Z"
+}

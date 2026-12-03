@@ -1,0 +1,19 @@
+{
+  "content_type": "chemical/x-cif",
+  "fetched_by": "glp1r_design.fetch_structures",
+  "final_url": "https://files.rcsb.org/download/9X20.cif",
+  "http_status": 200,
+  "note": "RCSB mmCIF for 9X20, saved untouched (never edited)",
+  "response_headers": {
+    "Content-Length": "271076",
+    "Content-Type": "chemical/x-cif",
+    "Date": "Tue, 13 Oct 2026 03:12:39 GMT",
+    "ETag": "\"126d1fb032b237168b4b54aecef848a1-enc\"",
+    "Last-Modified": "Sun, 03 May 2026 10:19:20 GMT"
+  },
+  "retrieved_utc": "2026-10-13T03:12:40Z",
+  "saved_untouched": true,
+  "sha256": "d7ec7308f0adaa200387f752f5b34fe012c2e39f2ede18c62106eeeed45138b7",
+  "size_bytes": 1033309,
+  "source_url": "https://files.rcsb.org/download/9X20.cif"
+}

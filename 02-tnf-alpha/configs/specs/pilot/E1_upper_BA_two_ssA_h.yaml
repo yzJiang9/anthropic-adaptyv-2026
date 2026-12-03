@@ -1,0 +1,26 @@
+# TNF-alpha BoltzGen spec E1_upper_BA_two_ssA_h
+# epitope E1_upper (HYPOTHESIS), groove donor=B neighbour=A third=C, crop=two, SS=A
+# hotspots (human mature numbering = label_seq_id): {"B": [32, 147], "A": [87, 90]}
+# not_binding = residues artificially exposed by the crop (rSASA gain >= 0.2, final >= 0.3): {"A": [8, 34, 104, 112, 113, 115, 117, 119, 148, 155], "B": [55, 95, 97, 102, 121, 123, 125, 157]}
+entities:
+  - protein:
+      id: Z
+      sequence: 70..100
+      secondary_structure:
+        helix: 3..22,27..46
+  - file:
+      path: ../../../targets/prepared/human_trimer.cif
+      include:
+        - chain:
+            id: B
+        - chain:
+            id: A
+      binding_types:
+        - chain:
+            id: B
+            binding: 32,147
+            not_binding: 55,95,97,102,121,123,125,157
+        - chain:
+            id: A
+            binding: 87,90
+            not_binding: 8,34,104,112..113,115,117,119,148,155

@@ -1,0 +1,6 @@
+species	pdb	component	in_chain	auth_seq_id	n_heavy_atoms	polymer_residues_within_4A
+mouse	2TNF	TRS	A	1196	8	A:P116(3.7);A:I117(3.5);A:Y118(3.0);B:P116(3.7);B:I117(3.6);B:Y118(3.0);C:P116(3.8);C:I117(3.5);C:Y118(2.9)
+mouse	2TNF	IPA	B	1195	4	A:L57(3.9);A:Y118(3.3);B:Y118(3.1);C:L57(3.8);C:Y118(3.1)
+mouse	2TNF	HOH(count)	A		75	
+mouse	2TNF	HOH(count)	B		83	
+mouse	2TNF	HOH(count)	C		82	

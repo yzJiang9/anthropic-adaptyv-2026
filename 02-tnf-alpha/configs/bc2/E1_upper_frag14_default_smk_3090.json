@@ -1,0 +1,39 @@
+{
+  "targets": [
+    {
+      "name": "hTNF",
+      "target_path": "/gpfs/gibbs/pi/gerstein/yj329/TNF-alpha/configs/bc2/targets/human_E1_upper_frag14_BA.pdb",
+      "chains": "B,A",
+      "hotspots": "B32,B147,A87,A90"
+    },
+    {
+      "name": "mTNF",
+      "target_path": "/gpfs/gibbs/pi/gerstein/yj329/TNF-alpha/configs/bc2/targets/mouse_E1_upper_frag14_BA.pdb",
+      "chains": "B,A",
+      "hotspots": "B32,B146,A86,A89"
+    }
+  ],
+  "modality": "binder",
+  "binder_lengths": [
+    70,
+    100
+  ],
+  "min_plddt_refine": 0.65,
+  "min_iptm_anneal": 0.5,
+  "min_iptm_harden": 0.5,
+  "min_plddt_mutate": 0.65,
+  "min_iptm_mutate": 0.5,
+  "min_iptm_final": 0.6,
+  "min_monomer_plddt_final": 0.7,
+  "min_hotspot_contact_final": 0.5,
+  "save_design_trajectory": true,
+  "number_of_final_designs": 2,
+  "max_trajectories": 2,
+  "campaign_name": "bc2_E1_upper_frag14_default_smk_3090",
+  "project_folder": "/gpfs/gibbs/pi/gerstein/yj329/TNF-alpha/designs_raw/bc2_E1_upper_frag14_default_smk_3090",
+  "aa_bias": {
+    "C": 0
+  },
+  "campaign_seed": 230975453,
+  "workers_per_gpu": 1
+}

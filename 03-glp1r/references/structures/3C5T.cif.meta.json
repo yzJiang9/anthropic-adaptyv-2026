@@ -1,0 +1,19 @@
+{
+  "content_type": "chemical/x-cif",
+  "fetched_by": "glp1r_design.fetch_structures",
+  "final_url": "https://files.rcsb.org/download/3C5T.cif",
+  "http_status": 200,
+  "note": "RCSB mmCIF for 3C5T, saved untouched (never edited)",
+  "response_headers": {
+    "Content-Length": "47075",
+    "Content-Type": "chemical/x-cif",
+    "Date": "Tue, 13 Oct 2026 03:01:54 GMT",
+    "ETag": "\"44c1dabae4b5ba9847056195bc4a6493-enc\"",
+    "Last-Modified": "Sun, 21 Sep 2025 23:49:42 GMT"
+  },
+  "retrieved_utc": "2026-10-13T03:01:54Z",
+  "saved_untouched": true,
+  "sha256": "f8902924eea9657a75bfb693fc4eda65abe6eb298d14bb7e45cdf8819a179e8a",
+  "size_bytes": 185667,
+  "source_url": "https://files.rcsb.org/download/3C5T.cif"
+}

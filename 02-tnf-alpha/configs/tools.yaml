@@ -1,0 +1,137 @@
+# configs/tools.yaml -- tool registry for the TNF-alpha campaign. Written by agent "tools" at 2026-10-06T03:20Z.
+# Every entry was read from a command output or file saved under environment/audit/ (file numbers in 'evidence').
+# Licences, paths and sha256 values per component: environment/tool_versions.tsv.  Narrative + risks: reports/tools_audit.md (zh).
+# Values marked status: extrapolation / unverified are NOT measurements.  Nothing here was run on a GPU.
+registry_version: 1
+generated_utc: "2026-10-06T03:20:00Z"
+evidence_dir: environment/audit
+environment_file: environment/gpu_env.sh          # source it; read-only reuse of the EGFR venvs and weights, caches in environment/cache
+egfr_readonly_root: /gpfs/gibbs/pi/gerstein/yj329/EGFR
+
+hpc:
+  scheduler: {name: slurm, version: "24.11.7", evidence: [20, 21, 22]}
+  account: gerstein
+  partition: pi_gerstein_gpu                       # lab partition; TRESBillingWeights all 0; MaxTime UNLIMITED; partition QOS mcc_pi MaxWall 7-00:00:00
+  default_qos: normal
+  nodes:
+    - {name: r813u29n03, gpus: "4x A100", gpu_memory: "80 GB (node feature a100-80g; not measured with nvidia-smi)", cpus: 64, ram_gb: 983, state_at_audit: "0 of 4 GPUs in use", health: "mixed evidence: EGFR gputest job 11720725 (2026-10-01) could not open its GPU ('Unable to determine the device handle for gpu 0000:31:00.0: Unknown Error', JAX CUDA_ERROR_NO_DEVICE); the coordinator job 12012966 (2026-10-05 23:17 EDT) shows NVIDIA A100-SXM4-80GB 81920 MiB, driver 570.211.01, torch CUDA 12.8 OK and a finished design step (read-only observation, evidence 61); the other 3 GPUs of the node are untested; keep the NO_CUDA/HEALTH_ONLY guards"}
+    - {name: r109u24n01, gpus: "4x RTX 3090", gpu_memory: "24 GB (nvidia-smi 24576 MiB in EGFR logs)", cpus: 36, ram_gb: 163, state_at_audit: "0 of 4 GPUs in use", health: "verified by EGFR BoltzGen/Boltz-2 runs (driver 570.211.01, CUDA 12.8)"}
+    - {name: r109u32n01, gpus: "8x RTX 3090", gpu_memory: "24 GB", cpus: 36, ram_gb: 163, state_at_audit: "idle", health: "verified by EGFR runs"}
+  pilot_limits: {max_gpus: 1, max_gpu_hours_total: 2.0, ledger: tables/compute_usage.csv, ledger_script: scripts/ledger.py}
+  sbatch_test_only: {run_utc: "2026-10-06T03:00:33Z", a100: "start 2026-10-05T23:00:33 on r813u29n03", rtx3090: "start 2026-10-05T23:00:33 on r109u24n01", note: "estimates only; no job was submitted (job ids printed by --test-only are not real)", evidence: [46]}
+  disk: {project_fs: "/gpfs/gibbs 880T total, 68T free (93% used)", group_quota: "gibbs:pi_gerstein 878685 of 901120 GiB used (98%); 143.0M of 175M files (82%)", project_size_at_audit: "2.4 GB", evidence: [23]}
+  memory_guidance:                                 # from sacct (audit/10, 48) of the EGFR BoltzGen jobs
+    smoke_10_designs: "MaxRSS 16,259,608 KiB = 15.5 GiB (job 11716184; 11716185 similar)"
+    production_650_designs: "OUT_OF_MEMORY after 7.3-7.8 h at --mem=32G (MaxRSS 33,553,004 KiB = 32.0 GiB at the cap, jobs 11719273/11719274/11720633) in the ANALYSIS step: analysis.yaml default num_processes=32 -> min(32, node cpu_count) spawn workers"
+    resume_jobs_72G: "MaxRSS 46-48 GiB (48.5-50.0 million KiB) in resume jobs 11781079/11781080/11781081/11781703/11781704 with --mem=72G, default 32 analysis workers"
+    recommendation: "--mem>=64G AND --config analysis num_processes=4; short resumable batches (--reuse); empty cif/npz files left by a killed run break the analysis step ('There are no blocks in the file')"
+
+generators:
+  primary:
+    name: boltzgen
+    version: "0.3.2"
+    status: "verified installed + weights hash-verified + offline flow proven by EGFR jobs; NOT run on a GPU in this audit"
+    venv: /gpfs/gibbs/pi/gerstein/yj329/EGFR/tools/boltzgen_venv
+    models: /gpfs/gibbs/pi/gerstein/yj329/EGFR/tools/cache_boltzgen/models     # pass --cache; HF_HUB_OFFLINE=1
+    upgrade: {warranted_now: false, latest_release: "0.3.2 (2026-05-01)", main_branch: "72 unreleased commits ahead (2026-10-03..05) incl. 'Fix PDB subchain labeling' (c784590c), SASA/symmetry/--reuse fixes", plan: "stay on 0.3.2 for the pilot; use mmCIF targets; if a blocking bug appears build a SEPARATE venv from a pinned commit, never upgrade the EGFR venv", evidence: [02, 03, 04]}
+    licence: {code: MIT, weights: "MIT (HF model card)"}
+    cli_flags_seen_in_help: [--protocol, --output, --config, --devices, --num_workers, --use_kernels, --moldir, --reuse, --num_designs, --diffusion_batch_size, --design_checkpoints, --step_scale, --noise_scale, --skip_inverse_folding, --inverse_fold_num_sequences, --inverse_fold_checkpoint, --inverse_fold_avoid, --only_inverse_fold, --folding_checkpoint, --affinity_checkpoint, --budget, --alpha, --filter_biased, --metrics_override, --additional_filters, --size_buckets, --refolding_rmsd_threshold, --no_subprocess, --steps, --force_download, --models_token, --cache]
+    notes:
+      - "--steps selects PIPELINE steps (design inverse_folding design_folding folding affinity analysis filtering); diffusion steps are 'sampling_steps: 500' in design.yaml, override with: --config design sampling_steps=N (verified on CPU)"
+      - "NO seed flag in 'boltzgen run --help' and no seeding calls in predict/main code (grep): generation is not seed-controllable; keep outputs + parameters instead (campaign.yaml seeds stays null for BoltzGen)"
+      - "'boltzgen run/configure' call torch.cuda.get_device_capability() and therefore need a visible GPU; 'boltzgen check' works on CPU (15 s, 0.7 GB RAM)"
+      - "fold.yaml: target_templates=true, diffusion_samples=5: the refold gets the design-time target backbone as template (not an independent target prediction)"
+      - "trunk switches to chunked (slower, leaner) inference when tokens > const.chunk_size_threshold=512; trimer(471)+binder(~85) = ~556 tokens is above it"
+      - "diffusion_batch_size defaults to 1 if num_designs<100 else 10; all designs of one batch share one binder length"
+      - "BoltzGen 0.3.2 loses chains B and C of a homo-oligomer when the target is a PDB file (res_num=157, present=0 on 1TNF.pdb); the same structure as mmCIF parses all 3 chains -> ALWAYS give mmCIF and run environment/checks/boltzgen_parse_check.py (evidence 42, 47; upstream fix c784590c is unreleased)"
+    yaml_features_verified_by_check_or_code:
+      multi_chain_target_from_file: "file: path + include: [chain A, chain B, chain C]; chain ids = label_asym_id of the mmCIF; indices = 1-based label_seq_id (SEQRES order) per chain"
+      binding_types_across_chains: "file.binding_types: list of chain blocks with binding: <ranges> / not_binding: <ranges|all>; verified: binding flags on chain A and B written to the check CIF (B-factor 80; not_binding 160)"
+      cropping: "include (res_index ranges), exclude, include_proximity (radius A around chosen residues, residue-centre atoms, applied to all chains; chains without residues in range vanish)"
+      structure_groups_visibility: "default (key absent) = every residue group 1 = whole target rigid with fixed inter-chain geometry; if the key is present, residues not listed get 0 (= structure NOT given), so list every chain; equal positive ids = relative positions given, different ids = independent; 0 = free (featurizer.py token_distance_mask)"
+      secondary_structure_conditioning: "entity-level secondary_structure: string 'HHLLEE..' or {helix: 3..22,27..46, loop:..., sheet:...}; allowed only on designed residues"
+      binder_length: "sequence: 70..100 (inclusive random per diffusion batch), or a fixed integer; fixed length is required for positional residue_constraints"
+      residue_constraints: "protein entity: residue_constraints: [{position: 10, allowed: H}, {position: 3..5, disallowed: CM}]; enforced at the INVERSE-FOLDING step only (inverse_fold.py build_constraint_logit_mask); parsed OK by 'boltzgen check', effect not run"
+    output_metric_names_seen_in_EGFR_all_designs_metrics_csv: [design_to_target_iptm, min_design_to_target_pae, design_ptm, filter_rmsd, filter_rmsd_design, designfolding-filter_rmsd, plip_hbonds_refolded, plip_saltbridge_refolded, delta_sasa_refolded, design_to_target_ipsae, design_ipsae_min, target_to_design_ipsae, complex_plddt, complex_iplddt, iptm, ptm, bb_rmsd, bb_target_aligned_rmsd_design, bindsite_under_3rmsd, quality_score, final_rank, pass_filters, liability_score, "<AA>_fraction"]
+    recommended_pilot_command: >-
+      boltzgen run SPEC.yaml --output OUT --protocol protein-anything --num_designs N --budget N --alpha 0.2
+      --diffusion_batch_size 2 --inverse_fold_avoid C --cache $BOLTZGEN_MODELS --devices 1 --num_workers 2
+      --config analysis num_processes=4 --reuse        # produced by jobs/templates/boltzgen_pilot.sbatch.template
+  secondary:
+    name: bindcraft2
+    version: "1.0.1 (git a8d0f2002df373842b86a3c20c5a060c5cfdf980)"
+    why: "different mechanism (AlphaFold2-multimer hallucination + ProteinMPNN redesign + separate AF2 validation); native multi-target design (e.g. human+mouse), multi-chain target 'chains: A,B,C' with chain-prefixed hotspots 'A54,B12-16', aa_bias for His, no PyRosetta dependency"
+    licence: "BindCraft2 Source-Available License (Hosting-Restricted): free use incl. commercial, no hosted service"
+    resource_note: "BindCraft2 docs budget 2.0*(3.4 GB + 38 kB*N^2) per worker: ~31 GB at N~556 -> A100-80GB, not a 24 GB card, unless the target is cropped (docs formula, not measured here)"
+    time_note: "one logged EGFR BindCraft v1 trajectory on a cropped target: 7 min 34 s design + ~1.3 min validation (A5000); many BindCraft jobs ended in TIMEOUT at 14-20 h (sacct, audit/48) -> a second generator does not fit the 2 GPU-h pilot; use after the pilot with an explicit budget"
+    status: "installed (EGFR clone), AF2 params verified (sha256), NOT run"
+  alternative_installed:
+    name: bindcraft_v1
+    version: "1.5.3 (cluster module BindCraft/1.5.3-foss-2024a-CUDA-12.8.0)"
+    note: "needs PyRosetta (non-commercial licence); README recommends >=32 GB GPU memory for large complexes and trimming the target; multi-chain via 'chains' + chain-specific hotspots"
+
+inverse_folding_and_sequence_design:
+  boltzgen_inverse_fold: {checkpoint: boltzgen1_ifold.ckpt, note: "built into boltzgen; --inverse_fold_avoid and residue_constraints apply here"}
+  proteinmpnn: {where: "ColabDesign 1.1.3 inside the BindCraft module (mk_mpnn_model(weights='soluble'))", soluble_weights: "present (v_48_002/010/020/030)", standalone_repo: "not installed"}
+  proton_pottsmpnn: {where: "EGFR/tools/ProtonPottsMPNN + pottsmpnn_venv", ph_input: "no numeric pH; discrete protonation tokens (HIS-P/HIS-S, ASP-P/ASP-D, GLU-P/GLU-D) pinned by the design engine; README example experiment is pH 5.0 vs 7.4", status: "checkpoint present, not run here"}
+
+structure_predictors:
+  boltz2: {version: "2.2.1", cache: /gpfs/gibbs/pi/gerstein/yj329/EGFR/tools/boltz_cache, offline_input: "msa: empty (single sequence); templates: cif + chain_id + template_id + force/threshold; --use_potentials optional", flags_that_ran_66_of_66_on_rtx3090: "--model boltz2 --accelerator gpu --devices 1 --diffusion_samples 1 --recycling_steps 3 --output_format pdb --no_kernels --seed 1 --num_workers 1", largest_ok_complex_tokens: 778, note: "WITHOUT template_id the identical chains were permuted (query A<-template C, C<-A); give template_id: [A,B,C] (evidence 54, 55)"}
+  alphafold2_multimer: {where: "ColabDesign/BindCraft module or BindCraft2; params /gpfs/gibbs/data/alphafold-2.3/params (multimer_v3 x5 + ptm x2)", role: "best offline predictor that is architecturally independent of Boltz"}
+  esmfold: {where: "EGFR/tools/esm_venv + hf_cache", role: "binder-alone monomer check only"}
+  alphafold3: {status: "NOT usable: weights directory /gpfs/gibbs/data/alphafold-3/models is not readable by the current cluster user; terms = non-commercial only", evidence: [28, 29]}
+  not_installed: [protenix, chai, rf3_weights, rfdiffusion]
+
+ph_tools:
+  propka: {version: "3.5.1", cli: "propka3 [-c chain] [-i 'A:73,B:73'] [-o pH] input.pdb", ph_handling: "pKa values are structure-only: files from -o 7.4 and -o 6.0 are byte-identical (verified); apply Henderson-Hasselbalch/titration afterwards", multichain: "all chains read and cross-chain interactions included; use -c for binder-alone or target-alone", caveats: "static structure, no hydrogens in crystal input, chain-to-chain variation (1TNF His73: 6.60/6.21/5.43)", evidence: [30, 32]}
+  pdb2pqr: {status: "not installed (PyPI 3.7.1)", install_only_if_needed: "environment/venv_analysis/bin/pip install pdb2pqr (project venv only)"}
+  apbs: {status: "module APBS/3.4.1.Linux present, untested"}
+  pyrosetta: {status: "module present; licence = non-commercial (file read); NOT RUN; applicability to the competition is the user's decision"}
+  hbplus: {status: "binary v3.2 built from a GitHub mirror; academic-use licence text read; run only from a scratch dir (writes hbdebug.dat)"}
+
+novelty_and_dedup:
+  mmseqs2: {binary: /gpfs/gibbs/pi/gerstein/yj329/EGFR/tools/mmseqs_static/bin/mmseqs, git: 564f40d8857f4eca4e1dfe100c67c155b1933e70}
+  foldseek: {binary: /gpfs/gibbs/pi/gerstein/yj329/EGFR/tools/foldseek_dist/bin/foldseek, git: 463739e0014a1549a527de589102cde98f802f37}
+  usalign: {binary: /gpfs/gibbs/pi/gerstein/yj329/EGFR/tools/USalign, version: "20260527"}
+  diamond: {module: "DIAMOND/2.1.24-GCC-13.3.0", dbs: {uniref90: {seqs: 153742194, built: "2026-09-30", source: "/gpfs/gibbs/data/alphafold-2.3/uniref90/uniref90.fasta (AF2 2.3 data directory dated 2023-02-22; UniRef release not verified)"}, pdbseqres: {seqs: 729834, built: "2026-09-30"}}}
+  databases_root: /gpfs/gibbs/pi/gerstein/yj329/EGFR/db/novelty
+  contents: {swissprot: "2026-10-01, 487,277 unique", pdb: "pdb_seqres 2026-09-26, 185,253 unique", plabdab: "372,631 unique", thpdb: "THPdb v1, 199 unique", proteinbase: "snapshot 2026-10-01 19:54 EDT, 5,252 seqs - REBUILD before the final screen", patents: "EBI uspto 2026-08-25, epo 2026-09-29, jpo 2026-09-15, kipo 2026-08-25; 9,929,931 unique", foldseek_pdb100: "PDB_DATE 250101 (old), 324,204 chains", foldseek_afdb_swissprot: "v6 2025_03, 590,183 entries"}
+  tnf_specific: "the Proteinbase snapshot already holds 35 entries with experimental target 'human-tnfa' (20 tnfalphaprot_*, 15 tnfalphanano_*; all designMethod boltzgen, author mit, binding=False x2 rows each); no SAbDab, no TNF-binder patent set, no THPdb2"
+  evidence: [34, 35, 40]
+
+suggested_campaign_yaml_models_block:               # for the coordinator to copy into campaign.yaml if accepted
+  generator_primary: "boltzgen 0.3.2 (EGFR venv, weights boltzgen-1 @c1be29e1)"
+  generator_secondary: "bindcraft2 1.0.1 (later, outside the 2 GPU-h pilot)"
+  inverse_folding: "boltzgen1_ifold (built in); ProteinMPNN soluble via ColabDesign for redesign"
+  structure_predictor_primary: "boltzgen refold = Boltz-2 (same model family as the generator's validation)"
+  structure_predictor_independent: "AlphaFold2-multimer v3 params via ColabDesign/BindCraft2 (offline, GPU); Boltz-2 standalone for cross-checks; ESMFold monomer"
+  ph_tools: "PROPKA 3.5.1 (+ Proton-PottsMPNN design option; no numeric pH input)"
+  novelty_tools: "MMseqs2 + Foldseek + DIAMOND UniRef90 on EGFR/db/novelty (needs rebuild of the Proteinbase part)"
+
+extrapolations:                                     # status: extrapolation, not measured; see report section 12
+  basis_egfr_rtx3090: {smoke_10_designs_119aa_target179aa_s: {design: 178.5, inverse_folding: 19.3, folding: 296.2, design_folding: 156.2, analysis: 53.1, filtering: 16.2}, production_per_design_at_265_tokens_s: {design: 7.5, folding: 20.3, design_folding: 9.2}}
+  scaling_note: "exponent p of cost vs tokens is unknown: EGFR numbers scaled with p=1.1 (the local slope of the BoltzGen README A100 figure), 2 and 3; script + output: environment/audit/57_extrapolation_calc.txt"
+  trimer_556_tokens_per_design_s: {rtx3090_from_egfr_p1.1: 80.5, rtx3090_from_egfr_p2: 145.6, rtx3090_from_egfr_p3: 296.0, a100_from_boltzgen_readme_figure: "~113 (diffusion 15.0 + refolding 91.4 + inverse folding 4.9 + analysis 1.8; binder-alone refold maybe +10)", chunking_above_512_tokens: "extra slow-down unknown (not included)"}
+  designs_per_2_gpu_hours_full_trimer_556: "21 (p=3) / 44 (p=2) / 79 (p=1.1) after 840 s assumed fixed overheads (3 jobs x 4 min start-up + 2 min health job)"
+  designs_per_2_gpu_hours_two_subunits_399: "54 / 78 / 105"
+  designs_per_2_gpu_hours_cropped_335: "84 / 102 / 122"
+  smoke_test_2_designs_full_trimer: "about 9-17 min wall (incl. ~4 min start-up) = 0.15-0.28 GPU-h; use -t 00:30:00"
+  gpu_memory: "no measurement at 556 tokens. Observed (coordinator job 12012966, A100-80GB, ~200-230 token cropped specs, diffusion_batch_size 5, design step): peak 5559 MiB (evidence 61). Extrapolation, weights+context ~2.5 GB plus activations scaled with N^2: ~22-23 GB at 556 tokens, i.e. near the 24 GB of an RTX 3090 (cannot be excluded to OOM); use A100-80GB or a cropped target for the full trimer; measure with the nvidia-smi sampling of the template."
+
+observations_of_coordinator_job_12012966:          # read-only; not submitted by agent "tools"; snapshot 2026-10-06T03:28Z while RUNNING (evidence 61)
+  gpu: "NVIDIA A100-SXM4-80GB, 81920 MiB, driver 570.211.01, torch 2.11.0+cu128 CUDA 12.8 True, node r813u29n03"
+  spec_family: "configs/specs/pilot/E1/E2/E3_*_BA_frag14_ssA_h.yaml: mmCIF trimer, cropped B/A fragments (~128 target residues) + binder 70..100 (~200-230 tokens)"
+  ndes_total: 60
+  diffusion_batch_size: 5
+  design_step_seconds: 254.5          # 4.2 s per design
+  inverse_folding_seconds: 36.7
+  design_folding_seconds: 504           # 8.4 s per design (snapshot 2026-10-06T03:34Z, evidence 61b); EGFR RTX 3090 measured 9.2 s per design
+  peak_gpu_memory_mib_design_step: 5559
+  note: "submitted 23:17 EDT, i.e. BEFORE jobs/boltzgen_run.sbatch gained '--config analysis num_processes=4' (23:25 EDT); Slurm runs the copy taken at submission, so its analysis step uses 32 workers (EGFR peak 46-48 GiB vs 64 GiB requested)"
+
+known_failed_or_blocked_items:
+  - "PDB homo-oligomer target in BoltzGen 0.3.2 (chains B,C empty) - use mmCIF"
+  - "AlphaFold 3 weights not readable"
+  - "A100 node r813u29n03: one GPU observed working on 2026-10-05 (job 12012966); an older EGFR test could not open its GPU; the other GPUs are untested"
+  - "pdb2pqr not installed"
+  - "RF3 weights for Proton-PottsMPNN folding not present"

@@ -1,0 +1,67 @@
+model	species	chain	mature_position	official_residue	prepared_residue	difference	detail
+human_trimer	human	A	1	V		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer	human	A	2	R		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer	human	A	3	S		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer	human	A	4	S		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer	human	A	5	S		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer	human	A	6	R	R	incomplete_side_chain	missing heavy atoms: CG,CD,NE,CZ,NH1,NH2 (as in the source entry; not rebuilt)
+human_trimer	human	B	1	V		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer	human	B	2	R		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer	human	B	3	S		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer	human	B	4	S		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer	human	B	5	S		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer	human	B	6	R	R	incomplete_side_chain	missing heavy atoms: CG,CD,NE,CZ,NH1,NH2 (as in the source entry; not rebuilt)
+human_trimer	human	C	1	V		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer	human	C	2	R		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer	human	C	3	S		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer	human	C	4	S		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer	human	C	5	S		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer	human	C	6	R	R	incomplete_side_chain	missing heavy atoms: CG,CD,NE,CZ,NH1,NH2 (as in the source entry; not rebuilt)
+human_trimer_1TNF_asdeposited	human	A	1	V		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer_1TNF_asdeposited	human	A	2	R		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer_1TNF_asdeposited	human	A	3	S		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer_1TNF_asdeposited	human	A	4	S		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer_1TNF_asdeposited	human	A	5	S		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer_1TNF_asdeposited	human	A	6	R	R	incomplete_side_chain	missing heavy atoms: CG,CD,NE,CZ,NH1,NH2 (as in the source entry; not rebuilt)
+human_trimer_1TNF_asdeposited	human	A	143	D	L	residue_identity	LEU in file vs ASP official
+human_trimer_1TNF_asdeposited	human	B	1	V		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer_1TNF_asdeposited	human	B	2	R		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer_1TNF_asdeposited	human	B	3	S		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer_1TNF_asdeposited	human	B	4	S		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer_1TNF_asdeposited	human	B	5	S		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer_1TNF_asdeposited	human	B	6	R	R	incomplete_side_chain	missing heavy atoms: CG,CD,NE,CZ,NH1,NH2 (as in the source entry; not rebuilt)
+human_trimer_1TNF_asdeposited	human	B	143	D	L	residue_identity	LEU in file vs ASP official
+human_trimer_1TNF_asdeposited	human	C	1	V		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer_1TNF_asdeposited	human	C	2	R		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer_1TNF_asdeposited	human	C	3	S		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer_1TNF_asdeposited	human	C	4	S		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer_1TNF_asdeposited	human	C	5	S		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer_1TNF_asdeposited	human	C	6	R	R	incomplete_side_chain	missing heavy atoms: CG,CD,NE,CZ,NH1,NH2 (as in the source entry; not rebuilt)
+human_trimer_1TNF_asdeposited	human	C	143	D	L	residue_identity	LEU in file vs ASP official
+mouse_trimer	mouse	A	1	L		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+mouse_trimer	mouse	A	2	R		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+mouse_trimer	mouse	A	3	S		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+mouse_trimer	mouse	A	4	S		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+mouse_trimer	mouse	A	5	S		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+mouse_trimer	mouse	A	6	Q		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+mouse_trimer	mouse	A	7	N		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+mouse_trimer	mouse	A	8	S		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+mouse_trimer	mouse	B	1	L		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+mouse_trimer	mouse	B	2	R		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+mouse_trimer	mouse	B	3	S		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+mouse_trimer	mouse	B	4	S		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+mouse_trimer	mouse	B	5	S		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+mouse_trimer	mouse	B	6	Q		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+mouse_trimer	mouse	B	7	N		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+mouse_trimer	mouse	B	8	S		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+mouse_trimer	mouse	C	1	L		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+mouse_trimer	mouse	C	2	R		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+mouse_trimer	mouse	C	3	S		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+mouse_trimer	mouse	C	4	S		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+mouse_trimer	mouse	C	5	S		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+mouse_trimer	mouse	C	6	Q		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+mouse_trimer	mouse	C	7	N		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+mouse_trimer	mouse	C	8	S		unmodelled_residue	present in the official construct and in _entity_poly_seq/SEQRES, no coordinates in the prepared file
+human_trimer	human	A	143	D	D	grafted_side_chain_atoms	CG,OD1,OD2 grafted from 9OJO:B (1TNF has Leu here)
+human_trimer	human	B	143	D	D	grafted_side_chain_atoms	CG,OD1,OD2 grafted from 5M2I:A (1TNF has Leu here)
+human_trimer	human	C	143	D	D	grafted_side_chain_atoms	CG,OD1,OD2 grafted from 5M2I:A (1TNF has Leu here)

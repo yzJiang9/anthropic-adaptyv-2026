@@ -1,0 +1,98 @@
+# x2model compact length confirmation (SMOKE stage; computational screening only; INACTIVE until activated by the experimenter, set back to false afterwards).
+# Hypothesis: compact-family acceptance depends on the drawn length (post hoc: 50-61 aa 4.3% vs >= 70 aa 0.6% over 30 tasks); the short end passes >= 3% (predeclared in predeclared_criteria.json before this arm ran)
+# Provenance: receptor coordinates of 6X18_active only (prepared crop, reference ligand chain absent); hotspots from regions.json; no ligand sequence/coordinates enter any input.
+recipe_id: smoke_x2model_cmp_short
+stage: smoke
+role: generation
+family: B_compact_50_90
+backend: boltzgen
+n_tasks_target: 4
+designs_per_task: 192
+seeds:
+  policy: hash
+  base: 520810
+resources:
+  job_class: gpu_standard
+  time: 04:00:00
+  mem: 24G
+  cpus: 4
+  option: scav_a5000
+  exclude_nodes:
+  - r103u13n01
+  - r106u37n01
+inputs:
+  receptor_cif: data/processed/structures/6X18_active/design_crop.cif
+  regions: data/processed/structures/6X18_active/regions.json
+  residue_map: data/processed/structures/6X18_active/residue_map.tsv
+  crop_json: data/processed/structures/6X18_active/crop.json
+prepare_command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate prepare-task --task-dir .'
+command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate run-task --task-dir .
+
+  '
+expected_outputs:
+- candidates.tsv
+- lineages.tsv
+- early_filter.tsv
+- task_result.json
+scheduling:
+  max_in_flight: 4
+  active: false
+  submit_mode: array
+  array_concurrency: 4
+description: 'x2model compact length confirmation: single-stage compact 50-62 aa on 6X18_active (4 tasks x 192 backbones)'
+hypothesis: 'compact-family acceptance depends on the drawn length (post hoc: 50-61 aa 4.3% vs >= 70 aa 0.6% over 30 tasks); the short end passes >= 3% (predeclared
+  in predeclared_criteria.json before this arm ran)'
+measurement: acceptance per lineage and per task (Wilson, task-bootstrap), topology of accepted chains (share >= 3 helices), Boltz-2 receptor-template-only triage
+  of the accepted sequences
+params:
+  model_id: 6X18_active
+  crop: design_crop
+  protocol: protein-anything
+  variant: single_stage
+  length:
+    min: 50
+    max: 62
+  tip:
+    k_choices:
+    - 3
+    - 5
+    - 8
+    ss_choices:
+    - unspecified
+    - loop
+    - helix
+  anchor:
+    ss_choices:
+    - unspecified
+    len:
+    - 8
+    - 12
+  hotspots:
+    activation:
+      set: activation_core
+      tiers:
+      - measured_function
+      - observed_contact
+      n:
+      - 6
+      - 12
+    anchor:
+      set: anchor_core
+      tiers:
+      - measured_function
+      - observed_contact
+      n:
+      - 4
+      - 8
+    literature_text:
+      sets:
+      - deganutti_E364
+      p: 0.5
+  not_binding:
+    exterior_membrane: true
+  inverse_fold_num_sequences: 2
+  diffusion_batch_size: 8
+  budget: 10
+  early_filter:
+    overrides: {}
+  on_missing_filter: stop_after_design

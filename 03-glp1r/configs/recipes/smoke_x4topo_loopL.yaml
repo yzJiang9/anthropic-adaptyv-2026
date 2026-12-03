@@ -1,0 +1,117 @@
+# x4topo (experimenter) SMOKE recipe, arm loopL: plain design_insertions block with secondary_structure LOOP, 56-76 aa (chain 66-90 aa): long loop-containing ECD anchoring segment without any helix specification.
+# Hypothesis (a computational hypothesis, not a result): loop-rich and longer chains (not a single continuous helix) behind or around a campaign-generated pocket tip can still anchor on the ECD surface and pass the frozen early filter, and they are less similar to generic helices / known-agonist chains by the offline structural descriptors than the single-helix pool.
+# Provenance: every task's file input is a BACKBONE GENERATED IN THIS CAMPAIGN (production stage-1 tip, receptor-only conditioning), copied with its sha256; parent lineage and tip
+#   sequence are recorded in optimization_steps; receptor residues only for hotspots (regions.json); no ligand sequence or coordinates enter any input. Nothing here is experimental evidence.
+recipe_id: smoke_x4topo_loopL
+stage: smoke
+role: generation
+family: B_compact_50_90
+backend: boltzgen
+n_tasks_target: 12
+designs_per_task: 24
+seeds:
+  policy: list
+  values:
+  - 1275547994
+  - 312003061
+  - 166470472
+  - 1291682481
+  - 1308338387
+  - 314640867
+  - 1985751516
+  - 1730303197
+  - 565851515
+  - 1186012566
+  - 1433737351
+  - 1959209106
+resources:
+  job_class: gpu_standard
+  time: 02:00:00
+  mem: 32G
+  cpus: 4
+  option: scav_a5000
+  exclude_nodes:
+  - r103u13n01
+  - r106u37n01
+inputs:
+  receptor_cif: data/processed/structures/6X18_active/design_crop.cif
+  regions: data/processed/structures/6X18_active/regions.json
+  residue_map: data/processed/structures/6X18_active/residue_map.tsv
+  crop_json: data/processed/structures/6X18_active/crop.json
+prepare_command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate prepare-task --task-dir .'
+command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate run-task --task-dir .
+
+  '
+expected_outputs:
+- candidates.tsv
+- lineages.tsv
+- early_filter.tsv
+- task_result.json
+scheduling:
+  max_in_flight: 5
+  active: false
+  submit_mode: array
+  array_concurrency: 5
+description: 'x4topo SMOKE arm loopL: plain design_insertions block with secondary_structure LOOP, 56-76 aa (chain 66-90 aa): long loop-containing ECD anchoring segment without
+  any helix specification; 12 tips of x1fuse_tipsA, 24 samples per tip'
+hypothesis: loop-rich and longer chains (not a single continuous helix) behind or around a campaign-generated pocket tip can still anchor on the ECD surface and pass the frozen
+  early filter, and they are less similar to generic helices / known-agonist chains by the offline structural descriptors than the single-helix pool
+measurement: early-filter acceptance per diffusion sample (Wilson, optimistic) and per tip/task (bootstrap), paired differences vs smoke_x1fuse_ctl on the same tips, failure
+  reasons, topology (DSSP segment pattern, helix fraction), conditioning adherence, TM-score/coverage to GLP-1/exendin-4 chains (US-align), offline STRUCT_* rules, Boltz-2
+  receptor-template-only triage of >= 24 accepted sequences per arm, glp1r novelty (--skip-db uniref90) on a small sample
+params:
+  model_id: 6X18_active
+  crop: design_crop
+  protocol: protein-anything
+  variant: staged_stage2
+  length:
+    choices:
+    - 12
+  tip:
+    k_choices:
+    - 8
+    ss_choices:
+    - unspecified
+  anchor:
+    ss_choices:
+    - unspecified
+    len:
+    - 8
+    - 12
+  hotspots:
+    anchor:
+      set: anchor_core
+      tiers:
+      - measured_function
+      - observed_contact
+      n:
+      - 4
+      - 8
+  not_binding:
+    exterior_membrane: true
+  inverse_fold_num_sequences: 2
+  diffusion_batch_size: 8
+  budget: 10
+  early_filter:
+    overrides: {}
+  on_missing_filter: stop_after_design
+  stage2:
+    parent_run: _x1fuse_views/x1fuse_tipsA
+    parent_recipe: prod_tip_stage1_scav
+    hotspot_draw:
+      mode: tip
+      salt: x1fuse_A
+    extension_len:
+      choices:
+      - 56
+      - 60
+      - 64
+      - 68
+      - 72
+      - 76
+    extension_ss_choices:
+    - loop
+x_x4topo:
+  group: S2
+  arm: loopL
+  paired_with: smoke_x1fuse_ctl (same tips, same hotspot draw per tip, same chain-length bin 50-64 aa for loop)

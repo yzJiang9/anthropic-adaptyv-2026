@@ -1,0 +1,102 @@
+# PRODUCTION composition arm AE (reports/composition_arms.md, preregistered 2026-10-16 before any result; results in the RESULTS section): clone of prod_pep2_single_lab (40-50 aa single-stage
+#   BoltzGen, 192 backbones per task) that differs ONLY in the BoltzGen inverse-folding option inverse_fold_avoid = 'AE' (residues the sequence-design step may not place), the recipe id, the seed base and the
+#   task target. SHIPPED INACTIVE: the coordinator activates it (CONDITIONAL status: see the verdict table and the 'Proposal' in the report; the preregistered verdict of the smoke arm was inconclusive because check V1 failed).
+# Hypothesis (a computational hypothesis, not a result): sequences designed with A, E disallowed have a composition that is complementary to the production pool (smoke: median union identity versus the
+#   baseline 0.33, versus 0.46 for the unrestricted control), so that a final set can draw mutually compatible members from several composition classes.
+# Measurement that will confirm or refute it: composition and union pairwise identity (scripts/pair_identity_reference.py) of the production sequences within the arm, versus the other arms and versus the pool;
+#   early-filter acceptance (Wilson); Boltz-2 triage pass fraction (autopilot, frozen criteria); number of mutually compatible depth-complete, novelty-cleared designs the arm adds to the pool.
+# Provenance: receptor coordinates of 6X18_active only (prepared crop, reference ligand chain absent); hotspot residues from regions.json; no ligand sequence or coordinates enter any input; the chains are generated
+#   from scratch (avoiding residues is a design-step option of the generator, not a modification of any known binder). Nothing here is experimental evidence.
+recipe_id: prod_ifa_AE
+stage: prod
+role: generation
+family: A_ext_peptide_40_50
+backend: boltzgen
+n_tasks_target: 30
+designs_per_task: 192
+seeds:
+  policy: hash
+  base: 7417002
+resources:
+  job_class: gpu_standard
+  time: 04:00:00
+  mem: 24G
+  cpus: 4
+  option: lab_rtx3090
+inputs:
+  receptor_cif: data/processed/structures/6X18_active/design_crop.cif
+  regions: data/processed/structures/6X18_active/regions.json
+  residue_map: data/processed/structures/6X18_active/residue_map.tsv
+  crop_json: data/processed/structures/6X18_active/crop.json
+prepare_command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate prepare-task --task-dir .'
+command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate run-task --task-dir .
+
+  '
+expected_outputs:
+- candidates.tsv
+- lineages.tsv
+- early_filter.tsv
+- task_result.json
+scheduling:
+  max_in_flight: 30
+  active: false
+  submit_mode: array
+  array_concurrency: 6
+description: 'PRODUCTION composition arm AE: single-stage 40-50 aa peptides, inverse_fold_avoid = AE; 30 tasks x 192 backbones on the lab RTX 3090s (smoke mean 1.09 GPU-h per task); ONE array = one sbatch call; INACTIVE until the coordinator activates it'
+hypothesis: composition class 'AE-free' adds sequences with low union identity to the production pool and to the other classes (smoke arm-vs-baseline median 0.33; arm-vs-arm see report)
+measurement: composition, union identity within the arm / versus other arms / versus the pool, early-filter acceptance (Wilson per task), triage pass fraction, number of mutually compatible depth-complete cleared designs added; rules in reports/composition_arms.md
+notes: 'Smoke arm: 6 tasks, 314 sequences, acceptance 13.6 % (157/1152 backbones). Own hash seeds (base 7417002); the autopilot picks up the candidates through candidate_run_glob (production runs) and evaluates them with the unchanged frozen criteria. BoltzGen 0.3.2 inverse folding samples at a fixed temperature (0.1); the restriction is a hard exclusion of the listed residues at every designed position (verified: 0 avoided residues in 314 smoke sequences).'
+params:
+  model_id: 6X18_active
+  crop: design_crop
+  protocol: protein-anything
+  variant: single_stage
+  length:
+    min: 40
+    max: 50
+  tip:
+    k_choices:
+    - 3
+    - 5
+    - 8
+    ss_choices:
+    - unspecified
+    - loop
+    - helix
+  anchor:
+    ss_choices:
+    - unspecified
+    - helix
+    len:
+    - 8
+    - 12
+  hotspots:
+    activation:
+      set: activation_core
+      tiers:
+      - measured_function
+      - observed_contact
+      n:
+      - 6
+      - 12
+    anchor:
+      set: anchor_core
+      tiers:
+      - measured_function
+      - observed_contact
+      n:
+      - 4
+      - 8
+    literature_text:
+      sets:
+      - deganutti_E364
+      p: 0.5
+  not_binding:
+    exterior_membrane: true
+  inverse_fold_num_sequences: 2
+  diffusion_batch_size: 8
+  budget: 10
+  early_filter:
+    overrides: {}
+  on_missing_filter: stop_after_design
+  inverse_fold_avoid: 'AE'

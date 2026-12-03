@@ -1,0 +1,107 @@
+# x3scale (experimenter) stage-2 recipe, arm pep2. INACTIVE until the integrator activates it (set scheduling.active: true; the controller reads recipes every tick).
+# Provenance: every task's file input is a BACKBONE GENERATED IN THIS CAMPAIGN (production stage-1 tip, receptor-only conditioning) copied with its sha256; parent lineage and
+#   tip sequence are recorded in optimization_steps; receptor residues only for hotspots (regions.json); no ligand sequence or coordinates enter any input.
+# Nothing here is experimental evidence; acceptance = the frozen early filter (configs/geometry.yaml early_filter), a native-relative screening convention.
+recipe_id: prod_x3scale_w1_pep2_lab
+stage: prod
+role: generation
+family: A_ext_peptide_40_50
+backend: boltzgen
+n_tasks_target: 61
+designs_per_task: 16
+seeds:
+  policy: hash
+  base: 7410100
+resources:
+  job_class: gpu_standard
+  time: 02:00:00
+  mem: 24G
+  cpus: 4
+  option: lab_rtx3090
+  exclude_nodes:
+  - r103u13n01
+  - r106u37n01
+inputs:
+  receptor_cif: data/processed/structures/6X18_active/design_crop.cif
+  regions: data/processed/structures/6X18_active/regions.json
+  residue_map: data/processed/structures/6X18_active/residue_map.tsv
+  crop_json: data/processed/structures/6X18_active/crop.json
+prepare_command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate prepare-task --task-dir .'
+command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate run-task --task-dir .
+
+  '
+expected_outputs:
+- candidates.tsv
+- lineages.tsv
+- early_filter.tsv
+- task_result.json
+scheduling:
+  max_in_flight: 9
+  active: false
+  submit_mode: array
+  array_concurrency: 3
+description: 'x3scale PROD stage 2, arm pep2 (autopilot PEP2 spec (40-50 aa)): 61 tips of view x3s_w1_pep2_lab, 16 designs per tip, lab_rtx3090'
+hypothesis: stage-2 extension of many more DISTINCT accepted tips (one per tip cluster, containment-gated) adds independent productive roots; the arm tests whether its length
+  bin / extension secondary structure raises structural diversity (non-single-helix, longer chains) without losing acceptance
+measurement: early-filter acceptance per diffusion sample and per tip (Wilson / tip bootstrap), roots with >= 1 pass, topology (DSSP), pose/backbone clusters per root, known-agonist
+  similarity rule vs length, Boltz-2 receptor-template-only triage of >= 24 sequences per arm; chains of one tip are NOT independent lineages
+params:
+  model_id: 6X18_active
+  crop: design_crop
+  protocol: protein-anything
+  variant: staged_stage2
+  length:
+    choices:
+    - 12
+  tip:
+    k_choices:
+    - 8
+    ss_choices:
+    - unspecified
+  anchor:
+    ss_choices:
+    - unspecified
+    - helix
+    len:
+    - 8
+    - 12
+  hotspots:
+    anchor:
+      set: anchor_core
+      tiers:
+      - measured_function
+      - observed_contact
+      n:
+      - 4
+      - 8
+  not_binding:
+    exterior_membrane: true
+  inverse_fold_num_sequences: 2
+  diffusion_batch_size: 8
+  budget: 10
+  early_filter:
+    overrides: {}
+  on_missing_filter: stop_after_design
+  stage2:
+    parent_run: _x3scale_views/x3s_w1_pep2_lab
+    extension_len:
+      choices:
+      - 30
+      - 32
+      - 34
+      - 36
+    extension_ss_choices:
+    - unspecified
+    - helix
+x_x3scale:
+  arm: pep2
+  view: x3s_w1_pep2_lab
+  note: 'x3scale wave 1 = the arm that needs no smoke (pep2 = the autopilot''s production PEP2 spec, validated on 72 tips / 1488 backbones): 200 tier-1 tips (clusters without
+    any tip yet, containment >= 0.95, draw cap 6, claim-disjoint). The other arms (pep2hhh, cmplo, cmpmid, cmphi, pep2h) take wave 2 (plan_w2.json) AFTER the smoke met the
+    predeclared rule. Concurrency: lab 3 + scav 6 GPUs per arm (wave 1 has one arm = 9 GPUs, ~7-8 h wall for 200 tips); when several arms run together lower array_concurrency
+    so the sum stays <= ~15 GPUs (the cascade''s own prediction jobs need the rest).'
+  wave: w1
+  resource_class: lab
+  selection_table: reports/genexp_x3scale_data/assignment_w1.tsv
+  gate_tip_containment: 0.95
+  disjoint_from: every frozen view, stage-2 task parent and recipe view that existed at build time (claim_registry)

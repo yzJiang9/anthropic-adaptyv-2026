@@ -1,0 +1,31 @@
+species	pdb	chain	position_label	mature_position	resname	B_residue_mean	B_chain_mean	B_zscore_vs_residue_means	radial_distance_from_C3_axis	axial_fraction_0_to_1
+human	1TNF	A	first_modelled	6	ARG	40.59	25.9794	1.0385	17.5728	0.1698
+human	1TNF	A	5th_modelled	10	ASP	45.5825	25.9794	1.3934	10.1577	0.0693
+human	1TNF	A	10th_modelled	15	HIS	14.601	25.9794	-0.8088	13.2745	0.3129
+human	1TNF	A	last_modelled	157	LEU	26.9311	25.9794	0.0676	4.315	0.1665
+human	1TNF	A	mean_B_first5_modelled_residues	6-10		39.2457	25.9794	0.943		
+human	1TNF	B	first_modelled	6	ARG	63.496	22.9706	3.0648	15.2695	0
+human	1TNF	B	5th_modelled	10	ASP	40.82	22.9706	1.3499	10.4806	0.0703
+human	1TNF	B	10th_modelled	15	HIS	22.333	22.9706	-0.0482	12.6208	0.313
+human	1TNF	B	last_modelled	157	LEU	19.1067	22.9706	-0.2922	4.85	0.1708
+human	1TNF	B	mean_B_first5_modelled_residues	6-10		50.5546	22.9706	2.0861		
+human	1TNF	C	first_modelled	6	ARG	42.782	28.1853	1.1986	15.7785	0.172
+human	1TNF	C	5th_modelled	10	ASP	39.4837	28.1853	0.9278	9.5522	0.0904
+human	1TNF	C	10th_modelled	15	HIS	15.445	28.1853	-1.0462	12.5525	0.3154
+human	1TNF	C	last_modelled	157	LEU	26.3233	28.1853	-0.1529	4.3843	0.1745
+human	1TNF	C	mean_B_first5_modelled_residues	6-10		43.0041	28.1853	1.2169		
+mouse	2TNF	A	first_modelled	9	SER	36.8467	20.284	1.1746	9.6011	0.0768
+mouse	2TNF	A	5th_modelled	13	VAL	13.9714	20.284	-0.4477	10.9858	0.1937
+mouse	2TNF	A	10th_modelled	18	ALA	9.542	20.284	-0.7618	17.5225	0.4439
+mouse	2TNF	A	last_modelled	156	LEU	19.9544	20.284	-0.0234	5.1425	0.1486
+mouse	2TNF	A	mean_B_first5_modelled_residues	9-13		24.9302	20.284	0.3295		
+mouse	2TNF	B	first_modelled	9	SER	42.7933	18.2201	2.1802	10.2181	0.0749
+mouse	2TNF	B	5th_modelled	13	VAL	13.45	18.2201	-0.4232	10.9292	0.1949
+mouse	2TNF	B	10th_modelled	18	ALA	9.172	18.2201	-0.8028	17.6817	0.4462
+mouse	2TNF	B	last_modelled	156	LEU	26.3144	18.2201	0.7181	4.6355	0.1524
+mouse	2TNF	B	mean_B_first5_modelled_residues	9-13		28.0138	18.2201	0.8689		
+mouse	2TNF	C	first_modelled	9	SER	48.915	20.3156	1.7875	9.3838	0
+mouse	2TNF	C	5th_modelled	13	VAL	15.3257	20.3156	-0.3119	11.1632	0.193
+mouse	2TNF	C	10th_modelled	18	ALA	9.552	20.3156	-0.6727	17.649	0.4437
+mouse	2TNF	C	last_modelled	156	LEU	25.4133	20.3156	0.3186	4.9758	0.1478
+mouse	2TNF	C	mean_B_first5_modelled_residues	9-13		30.519	20.3156	0.6377		

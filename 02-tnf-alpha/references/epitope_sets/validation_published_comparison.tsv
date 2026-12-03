@@ -1,0 +1,19 @@
+kind	pdb_id	source	my_set	n_published	n_recovered_exact	n_recovered_with_tolerance	tolerance_pm	missing	my_set_size
+residue_list	4G3Y	Liang 2013 JBC PMID 23504311, Table of TNF-Fab contacts <=3.6 A	contact<=4.5A (any copy)	12.0	12.0	12.0	0		25
+residue_list	4G3Y	Liang 2013 JBC PMID 23504311, Table of TNF-Fab contacts <=3.6 A	core (contact & dSASA>=1, any copy)	12.0	12.0	12.0	0		24
+residue_list	3WD5	Hu 2013 JBC PMID 23943614, epitope sentence (paper numbers P19,Q20,T71,H72,K89-N91 are one lower than PDB/mature numbering; +-1 tolerance applied)	contact<=4.5A (any copy)	24.0	16.0	23.0	1	K112	31
+residue_list	3WD5	Hu 2013 JBC PMID 23943614, epitope sentence (paper numbers P19,Q20,T71,H72,K89-N91 are one lower than PDB/mature numbering; +-1 tolerance applied)	core (contact & dSASA>=1, any copy)	24.0	15.0	22.0	1	K112 S81	30
+residue_list	5WUX	Lee 2017 Int J Mol Sci PMID 28124979, epitope sentence	contact<=4.5A (any copy)	16.0	16.0	16.0	0		24
+residue_list	5WUX	Lee 2017 Int J Mol Sci PMID 28124979, epitope sentence	core (contact & dSASA>=1, any copy)	16.0	16.0	16.0	0		24
+residue_list	5YOY	golimumab Fv paper Protein Sci 2018 PMID 29575262, epitope sentence	contact<=4.5A (any copy)	13.0	12.0	12.0	0	P106	25
+residue_list	5YOY	golimumab Fv paper Protein Sci 2018 PMID 29575262, epitope sentence	core (contact & dSASA>=1, any copy)	13.0	12.0	12.0	0	P106	25
+residue_list	9DJW	VNAR-D1 paper Nat Commun 2025 PMID 41318641, residues named in the text (paper uses UniProt numbering: converted to mature = UniProt - 76; e.g. Ser81->S5, Arg107->R31, Leu112->L36, Ala114->A38, Glu129->E53, Leu131->L55, Gln201->Q125, Glu203->E127, Ser162->S86)	contact<=4.5A (any copy)	12.0	12.0	12.0	0		31
+residue_list	9DJW	VNAR-D1 paper Nat Commun 2025 PMID 41318641, residues named in the text (paper uses UniProt numbering: converted to mature = UniProt - 76; e.g. Ser81->S5, Arg107->R31, Leu112->L36, Ala114->A38, Glu129->E53, Leu131->L55, Gln201->Q125, Glu203->E127, Ser162->S86)	core (contact & dSASA>=1, any copy)	12.0	12.0	12.0	0		30
+residue_list	3ALQ	TNF-TNFR2 contact residues as summarised in PMID 29575262 (from 3ALQ; K90P is engineered in 3ALQ)	contact<=4.5A (any copy)	9.0	9.0	9.0	0		31
+residue_list	3ALQ	TNF-TNFR2 contact residues as summarised in PMID 29575262 (from 3ALQ; K90P is engineered in 3ALQ)	core (contact & dSASA>=1, any copy)	9.0	9.0	9.0	0		30
+buried_area	4G3Y	Liang 2013 PMID 23504311 (TNF contributes 1,035 A^2 of 1,977 A^2)	infliximab Fab: TNF-side buried area	1035.0	989.7	0.956		ratio mine/published in column n_recovered_with_tolerance	3
+buried_area	3WD5	Hu 2013 PMID 23943614 (2,340 A^2)	adalimumab Fab: total interface (both sides)	2340.0	2237.1	0.956		ratio mine/published in column n_recovered_with_tolerance	3
+buried_area	5WUX	Lee 2017 PMID 28124979 (single Fab, 1,887 A^2)	certolizumab Fab: total buried (both sides)	1887.0	2082.7	1.104		ratio mine/published in column n_recovered_with_tolerance	3
+buried_area	9BN7	VNAR paper Nat Commun 2025 PMID 41318641 (822 A^2)	VNAR C4: area on one protomer	822.0	774.1	0.942		ratio mine/published in column n_recovered_with_tolerance	3
+buried_area	9DJW	VNAR paper PMID 41318641 (970 A^2 on the trimer)	VNAR D1: TNF-side (634+336)	970.0	987.4	1.018		ratio mine/published in column n_recovered_with_tolerance	30
+buried_area	5M2M	Beirnaert 2017 Front Immunol PMID 28824615 (736 A^2)	VHH3: TNF accessible area covered	736.0	755.6	1.027		ratio mine/published in column n_recovered_with_tolerance	6

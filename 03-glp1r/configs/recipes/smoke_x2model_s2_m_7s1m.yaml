@@ -1,0 +1,107 @@
+# x2model stage 2 (extension of 12 frozen tips, view x2m_7s1m_t12) on 7S1M_active: anchor = production anchor spec (anchor_core, evidence tiers measured_function + observed_contact, 4-8 residues drawn at random)
+# Hypothesis (a computational hypothesis, not a result): tips generated on 7S1M_active extend as productively as 6X18 tips on the same receptor model (native-relative filter of 7S1M_active)
+# Measurement: stage-2 early-filter acceptance per diffusion sample (dependent) and per tip (root); roots with >= 1 pass; pose RMSD of extensions of one tip between and within arms; topology/novelty descriptors (pool_inventory struct); Boltz-2 receptor-template-only triage of >= 24 accepted sequences
+# x2model experiment (receptor-model and anchor-subset diversity), SMOKE stage, written 2026-10-13. Computational screening only; acceptance = the frozen early filter (configs/geometry.yaml early_filter, native-relative to the NAMED receptor model) per independent lineage, never evidence of binding or activation. Provenance: generation inputs are receptor coordinates of the named model only (prepared crop, reference ligand chain absent); hotspot lists are residue sets of that model's regions.json; no ligand sequence or coordinates enter any input. INACTIVE by default: the experimenter activates it in waves and sets it back to false.
+recipe_id: smoke_x2model_s2_m_7s1m
+stage: smoke
+role: generation
+family: A_ext_peptide_40_50
+backend: boltzgen
+n_tasks_target: 12
+designs_per_task: 16
+seeds:
+  policy: hash
+  base: 520720
+resources:
+  job_class: gpu_standard
+  time: 02:00:00
+  mem: 24G
+  cpus: 4
+  option: scav_a5000
+  exclude_nodes:
+  - r103u13n01
+inputs:
+  receptor_cif: data/processed/structures/7S1M_active/design_crop.cif
+  regions: data/processed/structures/7S1M_active/regions.json
+  residue_map: data/processed/structures/7S1M_active/residue_map.tsv
+  crop_json: data/processed/structures/7S1M_active/crop.json
+prepare_command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate prepare-task --task-dir .'
+command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate run-task --task-dir .
+
+  '
+expected_outputs:
+- candidates.tsv
+- lineages.tsv
+- early_filter.tsv
+- task_result.json
+scheduling:
+  max_in_flight: 16
+  active: false
+  submit_mode: array
+  array_concurrency: 16
+description: 'x2model stage 2 (extension of 12 frozen tips, view x2m_7s1m_t12) on 7S1M_active: anchor = production anchor spec (anchor_core, evidence tiers measured_function
+  + observed_contact, 4-8 residues drawn at random)'
+hypothesis: tips generated on 7S1M_active extend as productively as 6X18 tips on the same receptor model (native-relative filter of 7S1M_active)
+measurement: stage-2 early-filter acceptance per diffusion sample (dependent) and per tip (root); roots with >= 1 pass; pose RMSD of extensions of one tip between
+  and within arms; topology/novelty descriptors (pool_inventory struct); Boltz-2 receptor-template-only triage of >= 24 accepted sequences
+params:
+  model_id: 7S1M_active
+  crop: design_crop
+  protocol: protein-anything
+  variant: staged_stage2
+  length:
+    choices:
+    - 12
+  tip:
+    k_choices:
+    - 8
+    ss_choices:
+    - unspecified
+  anchor:
+    ss_choices:
+    - unspecified
+    - helix
+    len:
+    - 8
+    - 12
+  hotspots:
+    anchor:
+      set: anchor_core
+      tiers:
+      - measured_function
+      - observed_contact
+      n:
+      - 4
+      - 8
+  not_binding:
+    exterior_membrane: true
+  inverse_fold_num_sequences: 1
+  diffusion_batch_size: 8
+  budget: 10
+  early_filter:
+    overrides: {}
+  on_missing_filter: stop_after_design
+  stage2:
+    parent_run: _x2model_views/x2m_7s1m_t12
+    extension_len:
+      choices:
+      - 30
+      - 32
+      - 34
+      - 36
+    extension_ss_choices:
+    - unspecified
+    - helix
+x_x2model:
+  view: x2m_7s1m_t12
+  arm: base
+  anchor_spec:
+    set: anchor_core
+    tiers:
+    - measured_function
+    - observed_contact
+    n:
+    - 4
+    - 8
+  tips: 12
+  note: 'stage-2 parent tips: campaign-generated stage-1 backbones frozen in the view; parents recorded in optimization_steps'

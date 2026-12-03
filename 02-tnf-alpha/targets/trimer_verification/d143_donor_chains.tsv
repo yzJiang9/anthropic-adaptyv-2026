@@ -1,0 +1,34 @@
+pdb	chain	resolution	n_aligned	n_identical	auth_seq_id_at_143	side_chain_complete	local_identity_138_148	mean_B_CG_OD1_OD2	n_nontnf_atoms_within_4A	nontnf_partners	n_tnf_neighbour_atoms_within_4A	chi1	chi2	gate_pass	gate_detail	source_file
+2AZ5	A	2.1	132	132	143	true	true	53.1967	0		13	-177.9899	9.0956	true	ok	targets/raw/donors/2AZ5.cif
+2AZ5	B	2.1	140	140	143	true	true	45.1667	0		13	-176.1615	19.0633	true	ok	targets/raw/donors/2AZ5.cif
+2AZ5	C	2.1	129	129	143	true	true	52.56	0		11	-177.1309	16.0094	true	ok	targets/raw/donors/2AZ5.cif
+2AZ5	D	2.1	141	141	143	true	true	43.8533	0		13	-177.3083	10.1877	true	ok	targets/raw/donors/2AZ5.cif
+3L9J	T	2.1	149	149	143	true	true	24.9967	0		14	-171.3846	14.5365	true	ok	targets/raw/donors/3L9J.cif
+4TWT	A	2.85	150	150	143	true	true	57.3667	0		13	177.5899	-7.2008	true	ok	targets/raw/donors/4TWT.cif
+4TWT	B	2.85	139	139	143	true	true	60.6833	0		7	-178.2137	31.1017	false	bfactor	targets/raw/donors/4TWT.cif
+4TWT	C	2.85	143	143	143	true	true	84.1033	0		13	177.7453	-6.1958	false	bfactor	targets/raw/donors/4TWT.cif
+5M2I	A	2.15	148	148	143	true	true	49.0133	0		10	-176.2355	-127.3031	true	ok	targets/raw/donors/5M2I.cif
+5M2I	B	2.15	148	148	143	true	true	59.8533	0		11	-177.0861	-128.0033	true	ok	targets/raw/donors/5M2I.cif
+5M2I	C	2.15	148	148	143	true	true	44.3933	0		11	-176.1691	-129.1366	true	ok	targets/raw/donors/5M2I.cif
+5M2I	D	2.15	148	148	143	true	true	40.67	0		10	-175.8069	-127.3813	true	ok	targets/raw/donors/5M2I.cif
+5M2I	E	2.15	146	146	143	true	true	66.7267	0		11	-176.839	-127.7258	false	bfactor	targets/raw/donors/5M2I.cif
+5M2I	F	2.15	148	148	143	true	true	50.0833	0		11	-175.0976	-127.9558	true	ok	targets/raw/donors/5M2I.cif
+5M2J	A	1.9	139	139	143	true	true	27.55	0		7	-172.1237	23.9791	true	ok	targets/raw/donors/5M2J.cif
+5M2M	A	2.3	150	150	143	true	true	32.0267	0		11	-176.5177	-165.3491	true	ok	targets/raw/donors/5M2M.cif
+5M2M	B	2.3	151	151	143	true	true	28.29	0		11	-176.5494	-163.8582	true	ok	targets/raw/donors/5M2M.cif
+5M2M	C	2.3	150	150	143	true	true	32.9167	0		11	-175.9412	-164.3745	true	ok	targets/raw/donors/5M2M.cif
+5M2M	G	2.3	150	150	143	true	true	57.93	0		11	-176.7559	-163.7354	true	ok	targets/raw/donors/5M2M.cif
+5M2M	I	2.3	150	150	143	true	true	56.1267	0		12	-176.6935	-164.241	true	ok	targets/raw/donors/5M2M.cif
+5M2M	M	2.3	148	148	143	true	false	59.3667	0		12	-176.7035	-164.1352	false	local_identity_138_148	targets/raw/donors/5M2M.cif
+7JRA	A	2.1	153	153	219	true	true	36.6	0		8	178.1973	17.2547	true	ok	targets/raw/donors/7JRA.cif
+7JRA	B	2.1	146	146	219	true	true	28.1967	0		13	-173.4566	81.0814	true	ok	targets/raw/donors/7JRA.cif
+7JRA	C	2.1	142	142	219	true	true	57.9533	0		13	-170.4967	-24.2843	true	ok	targets/raw/donors/7JRA.cif
+7KPB	A	3	153	153	143	true	true	50.8833	1	E:ARG77	19	-164.5279	-35.0933	false	no_nontnf_contacts	targets/raw/donors/7KPB.cif
+7KPB	B	3	143	143	143	true	true	54.53	1	F:ARG77	17	-161.2699	-23.7495	false	no_nontnf_contacts	targets/raw/donors/7KPB.cif
+7KPB	C	3	138	138	143	true	true	52.6633	1	L:ASN31	12	-165.8191	-28.8234	false	no_nontnf_contacts	targets/raw/donors/7KPB.cif
+9BN7	A	1.92	149	149	143	true	true	52.7667	1	A:EDO201	11	-179.5125	17.6975	false	no_nontnf_contacts	targets/raw/donors/9BN7.cif
+9BN7	B	1.92	149	149	143	true	true	51.5633	2	B:SO4202;E:ASN91	10	-177.8539	18.5574	false	no_nontnf_contacts	targets/raw/donors/9BN7.cif
+9BN7	C	1.92	148	148	143	true	true	48.99	1	C:EDO201	11	179.4467	16.7583	false	no_nontnf_contacts	targets/raw/donors/9BN7.cif
+9OJO	A	1.358	137	137	143	true	true	37.0233	0		11	-174.1737	31.4086	true	ok	targets/raw/donors/9OJO.cif
+9OJO	B	1.358	131	131	143	true	true	41.45	0		13	-164.835	-15.0178	true	ok	targets/raw/donors/9OJO.cif
+9OJO	C	1.358	146	146	143	true	true	26.6933	0		12	-172.5974	84.7568	true	ok	targets/raw/donors/9OJO.cif

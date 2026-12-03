@@ -1,0 +1,19 @@
+{
+  "content_type": "chemical/x-cif",
+  "fetched_by": "glp1r_design.fetch_structures",
+  "final_url": "https://files.rcsb.org/download/27XK.cif",
+  "http_status": 200,
+  "note": "RCSB mmCIF for 27XK, saved untouched (never edited)",
+  "response_headers": {
+    "Content-Length": "254812",
+    "Content-Type": "chemical/x-cif",
+    "Date": "Mon, 12 Oct 2026 08:15:22 GMT",
+    "ETag": "\"3edfc0cc6be7c40471291a522d135ebb-enc\"",
+    "Last-Modified": "Sat, 27 Jun 2026 10:48:41 GMT"
+  },
+  "retrieved_utc": "2026-10-13T03:12:57Z",
+  "saved_untouched": true,
+  "sha256": "9390c2913699526f3c80979b9ca194bcb369be3fc5b00ab86f173a8dbbbd9e0d",
+  "size_bytes": 1000307,
+  "source_url": "https://files.rcsb.org/download/27XK.cif"
+}

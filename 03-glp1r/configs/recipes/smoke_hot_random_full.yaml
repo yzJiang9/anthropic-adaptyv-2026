@@ -1,0 +1,87 @@
+# PROSPECTIVE TEST of hotspot compactness: stage-1 tips, random subsets of 5-8 activation hotspots, full design_crop; 12 tasks x 16 tips
+# Hypothesis (a computational hypothesis, not a result): smoke/pilot data (22 local-crop tasks, exploratory, rho=-0.49) suggest that N-terminus-first tips occur mainly when the hotspot subset is spatially compact; polarity is a TASK-level property (hotspot draw), so tasks are the unit
+# Measurement that will confirm or refute it: fraction of TASKS with >= 1 N-terminus-first tip and with >= 1 accepted tip (Wilson over tasks), lineage-level fractions as secondary; cluster arm versus random arm on identical seeds
+# Provenance: receptor coordinates of 6X18_active only (prepared crop, reference ligand chain absent); hotspot residues from regions.json; no ligand
+#   sequence or coordinates enter any input. Filter thresholds are native-relative screening conventions pending the control benchmark.
+recipe_id: smoke_hot_random_full
+stage: smoke
+role: generation
+family: A_ext_peptide_25_39
+backend: boltzgen
+n_tasks_target: 12
+designs_per_task: 16
+seeds:
+  policy: sequential
+  base: 7200
+resources:
+  job_class: gpu_standard
+  time: 01:30:00
+  mem: 32G
+  cpus: 8
+inputs:
+  receptor_cif: data/processed/structures/6X18_active/design_crop.cif
+  regions: data/processed/structures/6X18_active/regions.json
+  residue_map: data/processed/structures/6X18_active/residue_map.tsv
+  crop_json: data/processed/structures/6X18_active/crop.json
+prepare_command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate prepare-task --task-dir .'
+command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate run-task --task-dir .
+
+  '
+expected_outputs:
+- candidates.tsv
+- lineages.tsv
+- early_filter.tsv
+- task_result.json
+scheduling:
+  max_in_flight: 12
+  active: false
+  submit_mode: single
+description: 'PROSPECTIVE TEST of hotspot compactness: stage-1 tips, random subsets of 5-8 activation hotspots, full design_crop; 12 tasks x 16 tips'
+hypothesis: smoke/pilot data (22 local-crop tasks, exploratory, rho=-0.49) suggest that N-terminus-first tips occur mainly when the hotspot subset is spatially compact;
+  polarity is a TASK-level property (hotspot draw), so tasks are the unit
+measurement: fraction of TASKS with >= 1 N-terminus-first tip and with >= 1 accepted tip (Wilson over tasks), lineage-level fractions as secondary; cluster arm versus
+  random arm on identical seeds
+params:
+  model_id: 6X18_active
+  crop: design_crop
+  protocol: protein-anything
+  variant: staged_stage1
+  length:
+    choices:
+    - 10
+    - 12
+    - 14
+  tip:
+    k_choices:
+    - 8
+    ss_choices:
+    - unspecified
+    - loop
+    - helix
+    max_fraction: 1.0
+  anchor:
+    ss_choices:
+    - unspecified
+    len:
+    - 0
+    - 0
+  hotspots:
+    activation:
+      set: activation_core
+      tiers:
+      - measured_function
+      - observed_contact
+      n:
+      - 5
+      - 8
+      mode: random
+  not_binding:
+    exterior_membrane: true
+  inverse_fold_num_sequences: 2
+  diffusion_batch_size: 8
+  budget: 10
+  early_filter:
+    overrides:
+      min_ecd_residues: 0
+  on_missing_filter: stop_after_design
+  refold_survivors: false

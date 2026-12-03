@@ -1,0 +1,26 @@
+# TEMPLATE (documentation, skipped by the loader because of the leading underscore). Contains NO scientific parameters:
+# copy it to configs/recipes/<recipe_id>.yaml, set the real family/backend/command/params and validate with
+#   glp1r campaign validate-recipes configs/recipes/<recipe_id>.yaml
+recipe_id: template_infra_check       # must equal the file stem of the copy
+stage: smoke                          # controls | smoke | pilot | prod | final  (pilot/prod are gated by `glp1r campaign decide ... advance`)
+role: infrastructure                  # generation | evaluation | analysis | infrastructure
+family: null                          # generation recipes: A_ext_peptide_25_39 | A_ext_peptide_40_50 | B_compact_50_90 | X_<name>
+backend: analysis
+n_tasks_target: 2                     # null = unbounded (no generation ceiling)
+designs_per_task: 1
+seeds: {policy: sequential, base: 0}  # or {policy: hash, base: 0} or {policy: list, values: [11, 12, 13]}
+resources:
+  job_class: cpu_light                # see configs/slurm.yaml: job_classes (gpu_standard, gpu_large, gpu_boltzgen_full, cpu_standard, ...)
+  time: "00:05:00"                    # quoted: YAML reads 00:05:00 as a number
+  mem: "2G"
+  cpus: 1
+env: {}
+inputs: {}                            # name: path ; the content hash is part of the task signature
+params: {}                            # opaque to the controller; use {{ params.<key> }} in the command
+command: |
+  echo "task {{ task_id }} seed {{ seed }} on $(hostname -s)" > out.txt
+  printf '{"n_candidates_completed": null}\n' > result_summary.json
+expected_outputs: ["out.txt"]
+collector: null                       # 'package.module:function' or a name registered with campaign.register_collector
+scheduling: {max_in_flight: 2, active: true, submit_mode: single}
+description: "template of the recipe schema (software check, not a scientific run)"

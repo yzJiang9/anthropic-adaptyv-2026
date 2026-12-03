@@ -1,0 +1,104 @@
+# x3scale (experimenter) stage-2 recipe, arm cmphi. INACTIVE until the integrator activates it (set scheduling.active: true; the controller reads recipes every tick).
+# Provenance: every task's file input is a BACKBONE GENERATED IN THIS CAMPAIGN (production stage-1 tip, receptor-only conditioning) copied with its sha256; parent lineage and
+#   tip sequence are recorded in optimization_steps; receptor residues only for hotspots (regions.json); no ligand sequence or coordinates enter any input.
+# Nothing here is experimental evidence; acceptance = the frozen early filter (configs/geometry.yaml early_filter), a native-relative screening convention.
+recipe_id: smoke_x3scale_cmphi
+stage: smoke
+role: generation
+family: B_compact_50_90
+backend: boltzgen
+n_tasks_target: 12
+designs_per_task: 16
+seeds:
+  policy: hash
+  base: 7305185
+resources:
+  job_class: gpu_standard
+  time: 02:00:00
+  mem: 24G
+  cpus: 4
+  option: scav_rtx3090
+  exclude_nodes:
+  - r103u13n01
+  - r106u37n01
+inputs:
+  receptor_cif: data/processed/structures/6X18_active/design_crop.cif
+  regions: data/processed/structures/6X18_active/regions.json
+  residue_map: data/processed/structures/6X18_active/residue_map.tsv
+  crop_json: data/processed/structures/6X18_active/crop.json
+prepare_command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate prepare-task --task-dir .'
+command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate run-task --task-dir .
+
+  '
+expected_outputs:
+- candidates.tsv
+- lineages.tsv
+- early_filter.tsv
+- task_result.json
+scheduling:
+  max_in_flight: 12
+  active: false
+  submit_mode: array
+  array_concurrency: 4
+description: 'x3scale SMOKE stage 2, arm cmphi (compact bin high (80-90 aa), plain extension): 12 tips of view x1fuse_tipsA, 16 designs per tip, scav_rtx3090'
+hypothesis: stage-2 extension of many more DISTINCT accepted tips (one per tip cluster, containment-gated) adds independent productive roots; the arm tests whether its length
+  bin / extension secondary structure raises structural diversity (non-single-helix, longer chains) without losing acceptance
+measurement: early-filter acceptance per diffusion sample and per tip (Wilson / tip bootstrap), roots with >= 1 pass, topology (DSSP), pose/backbone clusters per root, known-agonist
+  similarity rule vs length, Boltz-2 receptor-template-only triage of >= 24 sequences per arm; chains of one tip are NOT independent lineages
+params:
+  model_id: 6X18_active
+  crop: design_crop
+  protocol: protein-anything
+  variant: staged_stage2
+  length:
+    choices:
+    - 12
+  tip:
+    k_choices:
+    - 8
+    ss_choices:
+    - unspecified
+  anchor:
+    ss_choices:
+    - unspecified
+    - helix
+    len:
+    - 8
+    - 12
+  hotspots:
+    anchor:
+      set: anchor_core
+      tiers:
+      - measured_function
+      - observed_contact
+      n:
+      - 4
+      - 8
+  not_binding:
+    exterior_membrane: true
+  inverse_fold_num_sequences: 2
+  diffusion_batch_size: 8
+  budget: 10
+  early_filter:
+    overrides: {}
+  on_missing_filter: stop_after_design
+  stage2:
+    parent_run: _x1fuse_views/x1fuse_tipsA
+    parent_recipe: prod_tip_stage1_scav
+    hotspot_draw:
+      mode: tip
+      salt: x1fuse_A
+    extension_len:
+      choices:
+      - 70
+      - 72
+      - 74
+      - 76
+    extension_ss_choices:
+    - unspecified
+    - helix
+x_x3scale:
+  arm: cmphi
+  view: x1fuse_tipsA
+  note: paired smoke on the 12 x1fuse_tipsA tips (the same tips as smoke_x1fuse_*); reuse of these tips is deliberate and confined to smoke
+  smoke_paired_with: smoke_x1fuse_{ctl,hlh,hhh,hhhh,bba}

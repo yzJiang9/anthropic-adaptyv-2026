@@ -1,0 +1,183 @@
+{
+  "human": {
+    "species": "human",
+    "pdb": "1TNF",
+    "rcsb_assembly": {
+      "details": "author_and_software_defined_assembly",
+      "id": "1",
+      "method_details": "PISA",
+      "oligomeric_count": 3,
+      "oligomeric_details": "trimeric",
+      "rcsb_candidate_assembly": "Y",
+      "rcsb_details": "author_and_software_defined_assembly"
+    },
+    "rcsb_generators": [
+      {
+        "assembly_id": "1",
+        "asym_id_list": [
+          "A",
+          "B",
+          "C"
+        ],
+        "oper_expression": "1",
+        "ordinal": 1
+      }
+    ],
+    "operators": [
+      {
+        "id": "1",
+        "type": "identity operation",
+        "symmetry_operation": "x,y,z"
+      }
+    ],
+    "operator_is_identity_only": true,
+    "oligomeric_count": 3,
+    "rcsb_assembly_info": {
+      "polymer_entity_instance_count": 3,
+      "modeled_polymer_monomer_count": 456,
+      "unmodeled_polymer_monomer_count": 15,
+      "atom_count": 3552,
+      "polymer_atom_count": 3552,
+      "solvent_atom_count": 0,
+      "nonpolymer_atom_count": 0,
+      "total_assembly_buried_surface_area": 3526.8345996385433,
+      "num_interfaces": 3,
+      "total_number_interface_residues": 195
+    },
+    "assembly_cif": {
+      "file": "1TNF-assembly1.cif",
+      "n_chains": [
+        [
+          "A",
+          152
+        ],
+        [
+          "B",
+          152
+        ],
+        [
+          "C",
+          152
+        ]
+      ],
+      "n_polymer_atoms": 3552,
+      "n_common_atoms_with_asu": 3552,
+      "max_abs_coordinate_difference_A": 0.0,
+      "identical_to_asu": true
+    },
+    "pdb1": {
+      "file": "1TNF.pdb1",
+      "n_chains": [
+        [
+          "A",
+          152
+        ],
+        [
+          "B",
+          152
+        ],
+        [
+          "C",
+          152
+        ]
+      ],
+      "n_polymer_atoms": 3552,
+      "n_common_atoms_with_asu": 3552,
+      "max_abs_coordinate_difference_A": 0.0,
+      "identical_to_asu": true
+    }
+  },
+  "mouse": {
+    "species": "mouse",
+    "pdb": "2TNF",
+    "rcsb_assembly": {
+      "details": "author_and_software_defined_assembly",
+      "id": "1",
+      "method_details": "PISA",
+      "oligomeric_count": 3,
+      "oligomeric_details": "trimeric",
+      "rcsb_candidate_assembly": "Y",
+      "rcsb_details": "author_and_software_defined_assembly"
+    },
+    "rcsb_generators": [
+      {
+        "assembly_id": "1",
+        "asym_id_list": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H"
+        ],
+        "oper_expression": "1",
+        "ordinal": 1
+      }
+    ],
+    "operators": [
+      {
+        "id": "1",
+        "type": "identity operation",
+        "symmetry_operation": "x,y,z"
+      }
+    ],
+    "operator_is_identity_only": true,
+    "oligomeric_count": 3,
+    "rcsb_assembly_info": {
+      "polymer_entity_instance_count": 3,
+      "modeled_polymer_monomer_count": 444,
+      "unmodeled_polymer_monomer_count": 24,
+      "atom_count": 3729,
+      "polymer_atom_count": 3477,
+      "solvent_atom_count": 240,
+      "nonpolymer_atom_count": 12,
+      "total_assembly_buried_surface_area": 2878.4943935764527,
+      "num_interfaces": 3,
+      "total_number_interface_residues": 165
+    },
+    "assembly_cif": {
+      "file": "2TNF-assembly1.cif",
+      "n_chains": [
+        [
+          "A",
+          224
+        ],
+        [
+          "B",
+          232
+        ],
+        [
+          "C",
+          230
+        ]
+      ],
+      "n_polymer_atoms": 3477,
+      "n_common_atoms_with_asu": 3477,
+      "max_abs_coordinate_difference_A": 0.0,
+      "identical_to_asu": true
+    },
+    "pdb1": {
+      "file": "2TNF.pdb1",
+      "n_chains": [
+        [
+          "A",
+          224
+        ],
+        [
+          "B",
+          232
+        ],
+        [
+          "C",
+          230
+        ]
+      ],
+      "n_polymer_atoms": 3477,
+      "n_common_atoms_with_asu": 3477,
+      "max_abs_coordinate_difference_A": 0.0,
+      "identical_to_asu": true
+    }
+  }
+}

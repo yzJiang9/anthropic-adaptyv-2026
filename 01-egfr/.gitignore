@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Structures / predictions / arrays produced by the pipeline (large; regenerate)
+*.npz
+*.pkl
+*.dmnd
+*.out
+*.err
+*.log
+*.lock
+*.done
+
+# Large downloaded reference tables and databases
+ref/proteinbase_all.csv
+db/*/fasta/
+db/*/fs_afsp/
+
+# Third-party tools and environments (see THIRD_PARTY.md)
+tools/*
+!tools/hbplus_shim/
+!tools/install_potts.sh
+!tools/setup_esm.sh
+
+# Per-run outputs
+logs/
+/results*/
+out/
+relaxed*/
+*.tmp
+.claude/

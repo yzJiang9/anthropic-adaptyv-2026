@@ -1,0 +1,58 @@
+{
+ "name": "mouse_E2_H73_BA_two_ssA",
+ "spec": "/gpfs/gibbs/pi/gerstein/yj329/TNF-alpha/configs/specs/wave2/mouse_E2_H73_BA_two_ssA.yaml",
+ "target": "/gpfs/gibbs/pi/gerstein/yj329/TNF-alpha/targets/prepared/mouse_trimer.cif",
+ "target_sha256": "7b650d8f47e4150b80fb4d661e1194c8ca23921ef272ec407a3858f229ed9a9e",
+ "spec_sha256": "be64d2d8271b4c738bc8181411bf1b2fd3a010aad2e5b335db7f0fc45cbfc659",
+ "species": "mouse",
+ "conserved_only": false,
+ "epitope": "E2_H73",
+ "groove": "BA",
+ "donor": "B",
+ "neighbor": "A",
+ "third": "C",
+ "crop": "two",
+ "ss": "A",
+ "ss_helix": "3..22,27..46",
+ "binder_length": "70..100",
+ "hotspots": {
+  "B": [
+   65,
+   114
+  ],
+  "A": [
+   72,
+   74,
+   76
+  ]
+ },
+ "not_binding": {
+  "A": [
+   34,
+   36,
+   111,
+   112,
+   114,
+   116,
+   146,
+   147
+  ],
+  "B": [
+   55,
+   72,
+   91,
+   94,
+   96,
+   98,
+   102,
+   120,
+   122,
+   156
+  ]
+ },
+ "n_target_residues": 296,
+ "include": {
+  "B": null,
+  "A": null
+ }
+}

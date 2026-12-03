@@ -1,0 +1,61 @@
+{
+  "source_url": "https://proteinbase.com/competitions/anthropic-adaptyv-2026/challenges/glp1r",
+  "checked_date": "2026-10-12",
+  "retrieval_note": "Fetched by curl during planning; original HTML and extracted visible text are archived.",
+  "page_sha256": "756b1f223db8694f8ea3bd8b1c59cedc864c1ea9ba161cc3d8e3b0bd137e15bd",
+  "challenge": "03",
+  "target": "human GLP1R",
+  "uniprot": "P43220-1",
+  "reference_uniprot_start": 24,
+  "reference_uniprot_end": 432,
+  "reference_length": 409,
+  "reference_sequence_sha256": "c97e82c3f1301256d2802e2b01e1f72f2880a2e62d26f4c8bd73752ca296a8ed",
+  "assay_construct": "13944-H18H-DD",
+  "assay_detergents": [
+    "DDM",
+    "CHS"
+  ],
+  "receptor_tags": {
+    "n_terminal": "FLAG",
+    "c_terminal": "polyhistidine"
+  },
+  "undisclosed_thermostabilising_mutations": true,
+  "reference_sequence_is_exact_assay_construct": false,
+  "structure_reference": "6X18",
+  "structure_receptor_author_chain": "R",
+  "requires_binding": true,
+  "requires_experimental_activation": true,
+  "required_species_cross_reactivity": false,
+  "required_ph_switch": false,
+  "single_chain_protein_length_min": 10,
+  "single_chain_protein_length_max": 250,
+  "track_1_submission_min": 20,
+  "track_1_submission_max": 40,
+  "track_2_3_submission_max": 20,
+  "csv_columns": [
+    "name",
+    "sequence",
+    "molecule_class"
+  ],
+  "molecule_class_values": [
+    "protein",
+    "nanobody",
+    "scfv",
+    "fab_kappa",
+    "fab_lambda"
+  ],
+  "known_binder_redesign_allowed": false,
+  "deadline_aoe": "2026-10-25T23:59:00-12:00",
+  "deadline_utc": "2026-10-26T11:59:00+00:00",
+  "deadline_america_chicago": "2026-10-26T06:59:00-05:00",
+  "unverified": [
+    "candidate expression tags",
+    "candidate terminal processing",
+    "cell-line receptor construct sequence",
+    "assay concentration schedule",
+    "reference agonist identity",
+    "participant track",
+    "GPU allocation and compute budget"
+  ],
+  "scope_note": "Rule/reference data only. No new proteins have been generated or experimentally validated."
+}

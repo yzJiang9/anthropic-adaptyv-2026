@@ -1,0 +1,20 @@
+# BoltzGen spec (UNTESTED / NOT RUN): EGFR domain III (mature 306-484), hotspot set A (mature 323,355,358), binder length 100..150
+# + N-terminal helix-hairpin conditioning (residues 3-22 and 27-46 helical, rest free), see egfr_A_S.yaml for why.
+# Without the conditioning, 100..150 aa designs on this target are camelid VHH / VL antibody scaffolds (probeT1: 20/20).
+# binding_types residue indices are label_seq_id (1-based within chain A of the target file) = mature numbering - 305
+#   mature 323->18, 355->50, 358->53
+entities:
+  - protein:
+      id: B
+      sequence: 100..150
+      secondary_structure:
+        helix: 3..22,27..46
+  - file:
+      path: ../targets/EGFR_D3_306-484.pdb
+      include:
+        - chain:
+            id: A
+      binding_types:
+        - chain:
+            id: A
+            binding: 18,50,53

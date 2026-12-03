@@ -1,0 +1,122 @@
+{
+ "name": "mouse_E2_lower_BA_frag14_ssA",
+ "spec": "/gpfs/gibbs/pi/gerstein/yj329/TNF-alpha/configs/specs/wave2/mouse_E2_lower_BA_frag14_ssA.yaml",
+ "target": "/gpfs/gibbs/pi/gerstein/yj329/TNF-alpha/targets/prepared/mouse_trimer.cif",
+ "target_sha256": "7b650d8f47e4150b80fb4d661e1194c8ca23921ef272ec407a3858f229ed9a9e",
+ "spec_sha256": "847bc78307d113cb3152da65ead6f7be1f374c5ccf0ea32d3070f2955a33c2f7",
+ "species": "mouse",
+ "epitope": "E2_lower",
+ "groove": "BA",
+ "donor": "B",
+ "neighbor": "A",
+ "third": "C",
+ "crop": "frag14",
+ "ss": "A",
+ "ss_helix": "3..22,27..46",
+ "binder_length": "70..100",
+ "hotspots": {
+  "B": [
+   65,
+   114
+  ],
+  "A": [
+   74,
+   76
+  ]
+ },
+ "not_binding": {
+  "A": [
+   27,
+   28,
+   59,
+   67,
+   68,
+   81,
+   89,
+   92,
+   103,
+   120,
+   132,
+   143,
+   148,
+   150,
+   151
+  ],
+  "B": [
+   18,
+   28,
+   72,
+   77,
+   95,
+   102,
+   118,
+   134,
+   150
+  ],
+  "C": [
+   96,
+   98,
+   99,
+   113,
+   114,
+   117
+  ]
+ },
+ "n_target_residues": 145,
+ "include": {
+  "B": [
+   [
+    18,
+    28
+   ],
+   [
+    61,
+    77
+   ],
+   [
+    95,
+    118
+   ],
+   [
+    134,
+    150
+   ]
+  ],
+  "A": [
+   [
+    24,
+    28
+   ],
+   [
+    59,
+    81
+   ],
+   [
+    89,
+    103
+   ],
+   [
+    113,
+    120
+   ],
+   [
+    132,
+    143
+   ],
+   [
+    148,
+    151
+   ]
+  ],
+  "C": [
+   [
+    96,
+    99
+   ],
+   [
+    113,
+    117
+   ]
+  ]
+ }
+}

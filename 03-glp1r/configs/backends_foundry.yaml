@@ -1,0 +1,189 @@
+# configs/backends_foundry.yaml -- RosettaCommons Foundry route (RFdiffusion3 generator, RF3 predictor, Foundry MPNN sequence design).
+# Task wave1b foundry_route. Hand-written from measured/verified facts; full evidence and caveats: reports/foundry_route.md.
+# Every value is a verified fact (source in the entry) unless the key says 'convention' or 'unverified'. null = not measured / not applicable (never zero).
+# Kept separate from configs/backends.yaml (owned by another slice); the coordinator may merge it.
+schema: glp1r.backends_foundry.v1
+verified_utc: '2026-10-13'
+verified_by: foundry_route task (install + GPU jobs below + CPU checks on r209u11n01)
+status: prototype            # adapters work end to end on 1 RTX 3090; nothing here has been run at campaign scale
+conventions:
+  usable_for_submission_design: >-
+    yes = licence read from a primary source AND installed AND tested; no = must not be used for submission design;
+    needs_user_decision = licence/ownership question only the user can settle (challenge FAQ: tools are allowed 'as long as you are
+    not violating licenses'; commercially-licensed tools such as Rosetta require owning the licence)
+  null_semantics: null in this file means 'not measured / not applicable', never zero
+  thresholds_in_reports: all geometric thresholds quoted in reports/foundry_route.md are screening conventions, not facts
+offline:
+  env:
+    HF_HUB_OFFLINE: '1'
+    WANDB_MODE: disabled
+    PYTHONNOUSERSITE: '1'
+  note: >-
+    checkpoints are on disk (explicit logged fetch, see checkpoints); the verification jobs ran from local files. The RFD3/RF3/MPNN CLIs were not
+    observed to need the network in jobs 13239886/13240200/13240261 (compute nodes could reach the internet; no network use was checked or needed).
+  gpu_guard: scripts/gpu_guard.sh (glp1r_gpu_guard <python>), exit 75 = no healthy GPU (faulty A100 slot on r813u29n03)
+
+foundry_env:
+  venv: /gpfs/gibbs/pi/gerstein/yj329/GLP1R/envs/foundry
+  python: /gpfs/gibbs/pi/gerstein/yj329/GLP1R/envs/foundry/bin/python
+  python_version: 3.12.3            # /vast/palmer/apps/avx2/software/Python/3.12.3-GCCcore-13.3.0 (venv, no system site packages)
+  env_script: envs/foundry/glp1r_foundry_env.sh      # source AFTER envs/gpu_env.sh; sets FOUNDRY_CHECKPOINT_DIRS, *_CKPT, PYTHONNOUSERSITE
+  requirements_freeze: envs/foundry.requirements.txt   # sha256 8bcb3b9c44c6d9eb08c1f2f6a3ccb9e15a4ed09d746f27847d6e3a6fcf693db7 (141 lines)
+  install_job: {slurm_job: 13238712, partition: day, elapsed: '00:04:48', script: tmp/foundry/install_foundry.sbatch, log: logs/foundry_install_13238712.out}
+  rc_foundry:
+    version: 0.2.0.post22           # non-editable install from the GitHub commit tarball; hatch-vcs version pinned with SETUPTOOLS_SCM_PRETEND_VERSION
+    source: https://github.com/RosettaCommons/foundry
+    commit: c97ad246877e2c7cb3b50e60aab7d76d02e8d393    # branch production head, committed 2026-10-09T22:30:05Z, 22 commits ahead of tag v0.2.0 (GitHub compare API)
+    tarball: tmp/foundry/fetch/foundry_c97ad246877e2c7cb3b50e60aab7d76d02e8d393.tar.gz
+    tarball_sha256: e7ed13283cc08b5a780d067cc7f7f042058ae30f9c681ad21d28f4ab16489a45
+    pypi_latest_at_install: 0.2.0   # PyPI rc-foundry 0.2.0 is older than the pinned commit; the commit is the documented production head
+  torch: 2.11.0+cu128               # download.pytorch.org/whl/cu128 (PyPI default torch 2.11.0 pulls CUDA-13 libs; node driver 570.211.01 supports <= CUDA 12.8)
+  triton: 3.6.0
+  atomworks: 2.2.1                  # pinned with a constraint file; AtomWorks 3.0.0/3.0.1 (2026-10-05/08) not verified against this Foundry commit
+  other_key_packages: {biotite: 1.4.0, numpy: 2.5.4, scipy: 1.18.1, rdkit: 2026.9.1, hydra-core: 1.3.7, lightning: 2.6.6, cuequivariance: 0.12.0, cuequivariance-torch: 0.12.0, cuequivariance-ops-torch-cu12: 0.12.0}
+  pip_check: No broken requirements found
+  not_installed: [pyrosetta, rosetta, hbplus]     # PyRosetta/Rosetta never used; HBPLUS (needed only for hydrogen-bond conditioning/metrics) not installed
+  footprint:                         # measured 2026-10-13 with du -sk (disk blocks) and du -sb (apparent bytes)
+    envs_total_du_KiB: 18588137             # envs/ (foundry + analysis + cache + gpu_env.sh) = 17.73 GiB on disk
+    envs_foundry_du_KiB: 16046393           # 15.30 GiB on disk (apparent 14,039,909,641 B); 49,718 files
+    envs_foundry_checkpoints_du_KiB: 5618435    # 5.36 GiB on disk (apparent 5,753,104,617 B)
+    envs_foundry_lib_du_KiB: 10427406           # 9.94 GiB on disk (apparent 8,286,709,909 B); nvidia CUDA wheels 4.2 GiB, torch 1.96 GiB, triton 0.65 GiB
+    envs_analysis_du_KiB: 1876719
+    envs_cache_du_KiB: 664896
+    tmp_foundry_du_KiB: 302560              # fetched docs/tarball (149 MB) + experiments (73 MB); the tarball is deletable after install (hash recorded)
+
+checkpoints:      # fetched 2026-10-13T03:11-03:18Z by envs/foundry/checkpoints/fetch_ckpts.sh from the URLs in foundry.inference_engines.checkpoint_registry (commit above); log fetch_ckpts.log
+  rfd3_latest.ckpt:
+    url: https://files.ipd.uw.edu/pub/rfd3/rfd3_foundry_2025_12_01_remapped.ckpt
+    bytes: 2690316669
+    sha256: 9b3f85923e0d51e9453e15cdd2f8c666e7ce096a60577f57d11bbc54ae6d67c1
+    server_last_modified: 'Wed, 03 Dec 2025 01:13:36 GMT'
+    used_for: RFD3 generation
+    upstream_hash_published: false         # no upstream checksum found; the sha256 is local and was recomputed identically by the adapter at run time
+  rf3_foundry_01_24_latest_remapped.ckpt:
+    url: https://files.ipd.uw.edu/pub/rf3/rf3_foundry_01_24_latest_remapped.ckpt
+    bytes: 3038876446
+    sha256: 364ef592fd8042a9cf4176d045015190f8322f961ccca38d891b20ca578d3bb0
+    server_last_modified: 'Wed, 03 Dec 2025 01:11:46 GMT'
+    used_for: RF3 prediction
+    upstream_hash_published: false
+  proteinmpnn_v_48_020.pt:
+    url: https://files.ipd.uw.edu/pub/ligandmpnn/proteinmpnn_v_48_020.pt
+    bytes: 6681301
+    sha256: c9cb4a671d79604111231f8dbfc7c590e06f1197453b7a6854ac6661a642f5bd
+    byte_identical_to: https://github.com/dauparas/ProteinMPNN/raw/main/vanilla_model_weights/v_48_020.pt   # MIT repo; compared 2026-10-13T04:24:50Z (tmp/foundry/fetch/mpnn_cmp/SHA256_COMPARE.json)
+    used_for: sequence design (legacy weights, is_legacy_weights=True)
+  solublempnn_v_48_020.pt:
+    url: https://files.ipd.uw.edu/pub/ligandmpnn/solublempnn_v_48_020.pt
+    bytes: 6681301
+    sha256: 7af52d090172c230c7f0e9d21e02203f6b3a38b16db58d3c7a3960e0a9a6e31a
+    byte_identical_to: https://github.com/dauparas/ProteinMPNN/raw/main/soluble_model_weights/v_48_020.pt
+    used_for: sequence design (legacy weights, is_legacy_weights=True)
+  ligandmpnn_v_32_010_25.pt:
+    url: https://files.ipd.uw.edu/pub/ligandmpnn/ligandmpnn_v_32_010_25.pt
+    bytes: 10541943
+    sha256: 161cd264061fda9680cbb940255522ae42f2966c552d045d87913d9452a80970
+    used_for: not used (downloaded with the registry set; ligand context is irrelevant for protein-only complexes); upstream byte-identity not checked
+  sha256_file: envs/foundry/checkpoints/SHA256SUMS.txt
+
+components:
+  rfd3:
+    name: RFdiffusion3 (all-atom diffusion; backbone + sequence head)
+    role: second generator family (atom-level / ori-token / fixed-atom conditioning); not a predictor
+    entrypoint: /gpfs/gibbs/pi/gerstein/yj329/GLP1R/envs/foundry/bin/rfd3        # rfd3 design inputs=<json> out_dir=<dir> ckpt_path=<ckpt> ...
+    checkpoint: rfd3_latest.ckpt
+    licence:
+      code: BSD-3-Clause (Foundry repo LICENSE.md, Copyright 2025 Institute for Protein Design, University of Washington; GitHub API spdx BSD-3-Clause; PyPI rc-foundry metadata BSD)
+      weights: NOT STATED in any primary source found (no LICENSE, model card or terms at the download host; the RFD3 README says the weights are made available to the community; the Docker Hub text says Foundry is fully open-source under a BSD-3-Clause License)
+      open_question: https://github.com/RosettaCommons/foundry/issues/399 titled '[QUEST] License of model weights for RFD2 and RFD3', opened 2026-10-13T01:12:27Z, still open with 0 comments at 2026-10-13T04:20Z
+      third_party_notes: the only external executable in the code path is optional HBPLUS (adapter note says academic-only licence; unverified here), NOT installed and NOT used; LGPL dependencies (frozendict, biotraj) and NVIDIA proprietary CUDA wheels are unmodified runtime dependencies
+      evidence:
+        - tmp/foundry/fetch/docs/LICENSE.md (retrieved 2026-10-13T02:59Z)
+        - tmp/foundry/fetch/repo_api.json
+        - tmp/foundry/fetch/lic_https___hub_docker_com_v2_repositories_rosettacommons_foundry_.json
+        - tmp/foundry/fetch/gh_issue_399.json
+        - tmp/foundry/work/licenses.json (licence metadata of all 142 installed distributions)
+    licence_summary: BSD-3-Clause code; weights licence unstated (indications of open release, no explicit grant)
+    usable_for_submission_design: needs_user_decision
+    usable_rationale: >-
+      weights licence unclear; installed and tested on GPU. Until the user decides, RFD3-derived designs are exploratory only (none in a
+      submission slot). A decision can rest on the upstream issue, the organisers, or the user's reading of the open-release statements.
+    verified_by_running:
+      jobs: [13239886, 13240200]
+      designs_written: 76          # 60 distinct-condition designs + 16 repeat/compile tests; 0 failed tasks (11 tasks)
+    conditioning_supported_and_tested: [contig with fixed receptor segments, select_hotspots (atom level), ori_token, select_fixed_atoms (pin residue CA), select_unfixed_sequence, is_non_loopy, inference_sampler.step_scale and gamma_0, compile_model]
+    conditioning_read_only_not_used: [infer_ori_strategy, select_buried/select_partially_buried/select_exposed (RASA; input atoms only), select_hbond_donor/acceptor (needs HBPLUS), unindex, partial_t (partial diffusion; not used, ligand-seeded variants prohibited by campaign rules), cyclic_chains (campaign default is linear), symmetry, classifier-free guidance]
+    sampler_settings_used: {step_scale: 3.0, gamma_0: 0.2, num_timesteps: null, diffusion_batch_size: 8, n_batches: 1, note: 'step_scale 3 and gamma_0 0.2 are the documented PPI low-temperature recommendation (convention); num_timesteps null means the RFD3 default 200'}
+    reproducibility: {seed_argument: 'seed=<int> (hydra override)', bitwise_reproducible: false, evidence: 'same seed 101 re-run (crop_hotspot_s101 vs _rep and _compile): 0/8 identical sha256; N-terminus-to-anchor distances agree within 0.0-1.1 A for 7/8 designs and 4.8 A for 1/8'}
+    performance_rtx3090:     # 1x RTX 3090 24 GB, driver 570.211.01, torch 2.11.0+cu128; inference_s excludes process start/model load (about 20-25 s)
+      - {system: 'crop+36 (256 tokens)', batch: 8, inference_s: '68.7-71.2', wall_s: '91-146 (first task of a job slower)', peak_gpu_mib: 6338}
+      - {system: 'crop+50 (270 tokens)', batch: 4, inference_s: 47.9, wall_s: 70.6, peak_gpu_mib: 7066}
+      - {system: 'full receptor+50 (434 tokens)', batch: 4, inference_s: 81.2, wall_s: 104.3, peak_gpu_mib: 14158}
+      - {system: 'full receptor+86 (470 tokens)', batch: 4, inference_s: 95.5, wall_s: 118.6, peak_gpu_mib: 17490}
+      - {system: 'crop+36 with compile_model=True', batch: 8, inference_s: 200.9, wall_s: 230.1, peak_gpu_mib: 6354, note: 'slower in a one-batch job (compilation cost); not recommended'}
+    throughput_estimate: {designs_per_gpu_hour_crop_L36_batch8_incl_load: 316, designs_per_gpu_hour_crop_L36_batch8_inference_only: 411, designs_per_gpu_hour_full_L86_batch4_incl_load: 121, a100: null, larger_batches: null, basis: 'measured single jobs on 1 RTX 3090'}
+    output_schema: '<name>_<key>_<batch>_model_<i>.cif.gz plus .json (keys diffused_index_map, metrics, specification, ckpt_path, seed; metrics = max_ca_deviation, n_chainbreaks, n_clashing.*, non_loop_fraction, loop_fraction, helix_fraction, sheet_fraction, num_ss_elements, radius_of_gyration, alanine_content, glycine_content, num_residues, diffused_com, fixed_com); binder = chain A (first chain of the contig), receptor chains follow'
+  rf3:
+    name: RoseTTAFold3 (AF3-like all-atom predictor)
+    role: additional independent predictor family for finalists (receptor as token-level template or sequence only; binder sequence only)
+    entrypoint: /gpfs/gibbs/pi/gerstein/yj329/GLP1R/envs/foundry/bin/rf3                # rf3 fold inputs=<json> out_dir=<dir> ckpt_path=<ckpt> ...
+    checkpoint: rf3_foundry_01_24_latest_remapped.ckpt
+    licence:
+      code: BSD-3-Clause (same Foundry repo)
+      weights: NOT STATED (same position as the RFD3 weights; upstream issue 399 names RFD2/RFD3 only)
+    licence_summary: BSD-3-Clause code; weights licence unstated
+    usable_for_submission_design: needs_user_decision
+    usable_rationale: >-
+      RF3 is used for evaluation, not generation, but its scores would enter ranking; same weights-licence uncertainty. Exploratory evaluation is
+      reversible (RF3 scores can be dropped from a ranking if the user decides against it).
+    verified_by_running: {jobs: [13240261, 13244203], runs: 10, samples: 50, failures: 0}
+    run_settings_used: {n_recycles: 10, num_steps: 50, diffusion_batch_size: 5, early_stopping_plddt_threshold: null, msa: 'none (single sequence; no MSA tool run)', seed: 1, note: 'num_steps 50 is the config default; the README quotes 200 as the standard (not tested)'}
+    template_modes: {receptor_template_only: 'receptor chain given as token-level template (template_selection R), binder free; data_contracts template_mode receptor_template_only', none: 'receptor sequence only; tested ONLY on the 220-residue crop, where RF3 did not reconstruct the receptor (CA frame RMSD 14-17 A); unusable for the crop, untested for the full receptor'}
+    performance_rtx3090:
+      - {system: 'crop+31/36/50 (251-270 tokens)', samples: 5, wall_s: '40-45', peak_gpu_mib: '4168-4288'}
+      - {system: 'full receptor+86 (470 tokens)', samples: 5, wall_s: 59, peak_gpu_mib: 6096}
+    throughput_estimate: {prediction_sets_per_gpu_hour_270_tokens: '80-90', samples_per_gpu_hour_270_tokens: '400-450', a100: null, basis: 'one trunk pass plus 5 diffusion samples is about 41 s incl. load, measured in one job'}
+    output_schema: '<name>/seed-<s>_sample-<k>/<name>_seed-<s>_sample-<k>_model.cif, <name>_confidences.json, <name>_summary_confidences.json, <name>_ranking_scores.csv; RF3-native metrics ptm, iptm, ranking_score, has_clash, plddt, pae; adapter adds interface PAE, ipSAE (adapter implementation, not validated against the reference ipsae.py), binder pLDDT, receptor-aligned geometry'
+  mpnn:
+    name: Foundry MPNN re-implementation (ProteinMPNN / SolubleMPNN weights, legacy format)
+    role: sequence design on RFD3 backbones (receptor chains fixed, binder chain designed)
+    entrypoint: /gpfs/gibbs/pi/gerstein/yj329/GLP1R/envs/foundry/bin/mpnn           # mpnn --config_json <json>
+    checkpoints: [proteinmpnn_v_48_020.pt, solublempnn_v_48_020.pt]
+    licence:
+      code: BSD-3-Clause (Foundry) wrapping MIT upstream models (dauparas/ProteinMPNN LICENSE MIT, Copyright 2022 Justas Dauparas)
+      weights: the files used are byte-identical (sha256) to the weight files in the MIT-licensed upstream repository (checked 2026-10-13T04:24:50Z)
+    licence_summary: MIT weights/code under a BSD-3-Clause wrapper
+    usable_for_submission_design: 'yes'
+    usable_rationale: licence read from primary source, weights byte-identical to MIT upstream files, installed and run on GPU (jobs 13240261 and 13244203, 4 steps, 0 failures)
+    verified_by_running: {jobs: [13240261, 13244203], settings: {temperature: 0.1, omit: [UNK, CYS], n_seqs_per_backbone: '4 (job 13240261), 2 (job 13244203)'}, wall_s_per_step: '15-16', peak_gpu_mib: 652}
+    caveats: ['Foundry README asks that benchmarking uses the original repos until the re-implementation is validated', 'output CIFs are backbone-only (4 atoms per binder residue): no side-chain contact or clash metric may be taken from them', 'MPNN fasta header confidence and sequence_recovery are MPNN-internal, not binding evidence']
+
+adapters:
+  rfd3_design.py:
+    path: scripts/rfd3_design.py
+    version: 0.1.0-prototype
+    sha256: f122daed751449825c7ac5cb848b2d716b21de38e6dbcc51170412d30952adc3
+    subcommands: [anchors, crop, prepare, run, analyze, mpnn, all]
+    inputs: 'receptor mmCIF (one chain; every other chain, ligand and water dropped and counted), anchors.json (receptor-derived buried-void centroids plus candidate hotspots), --keep-residues, --hotspot REGION=resid[:ATOM+ATOM], --mode hotspot|tip_pin|both_pins, --length N|MIN-MAX, --seed, --numbering auth|uniprot with --residue-map data/processed/structures/<model_id>/residue_map.tsv'
+    outputs_per_task: [manifest.json, DONE.json or FAILED.json, task.json, rfd3_spec.json, input/receptor_input.cif, input/input_residue_map.json, rfd3_out/, designs.tsv, run_result.json]
+    provenance_guard: 'written input re-read; allowed chains = receptor chain plus declared pin chains; only the 20 standard residues; a pin is one glycine token whose only fixed atom is a receptor-derived CA (checked on 4 inputs: tmp/foundry/exp/tasks/*/input/receptor_input.cif)'
+    cpu_check_2026_10_13: 'prepare with the structures-slice files data/processed/structures/6X18_active/receptor_only.cif and residue_map.tsv (--numbering uniprot) reproduced the earlier receptor_input.cif byte-for-byte (cmp); scratch output deleted'
+  rf3_predict.py:
+    path: scripts/rf3_predict.py
+    version: 0.1.0-prototype
+    sha256: 9b52a3ad5dfb2aaf8041571d5a93d19dccca48bbef6080754ec9879758aa1b83
+    inputs: 'receptor mmCIF plus --binder-seq (canonical 20 aa; no binder coordinates are ever read), --binder-name (TESTSEQ* for software tests), --template-mode receptor_template_only|none, --terminal-scenario mature|met_extended|tag_<name>, --seed, --n-samples, --anchors, optional post-hoc --design-cif (comparison only)'
+    outputs: [rf3_input.json, rf3_out/, rf3_result.json or FAILED.json, rf3_samples.tsv]
+    change_log: '2026-10-13 added min_binder_atom_to_rf3_receptor_atom_A and n_binder_atoms_closer_than_2p2A_to_rf3_receptor (distance to the RF3 predicted receptor); min_binder_receptor_atom_distance_A keeps its definition (distance to the INPUT receptor frame). Checked on the 5 demo samples by an independent recomputation (matches), re-parse only, no GPU.'
+
+gpu_jobs:        # partition pi_gerstein_gpu, 1x RTX 3090 (24 GB), account gerstein; total about 0.55 GPU-h (elapsed 4:49 + 19:51 + 6:10 + 2:23)
+  - {job: 13239886, name: foundry_rfd3_v1, node: r109u32n01, elapsed: '00:04:49', state: COMPLETED, script: tmp/foundry/rfd3_verify_1.sbatch, log: logs/foundry_rfd3_v1_13239886.out, content: 'RFD3 crop, hotspot and tip_pin, 8 designs each'}
+  - {job: 13240200, name: foundry_rfd3_v2, node: r109u24n01, elapsed: '00:19:51', state: COMPLETED, script: tmp/foundry/rfd3_verify_2.sbatch, log: logs/foundry_rfd3_v2_13240200.out, content: 'RFD3 both_pins L36/L50, tip_pin with hotspot-derived ori, non-loopy, crop L50, full L50/L86, same-seed repeat, compile_model'}
+  - {job: 13240261, name: foundry_mpnn_rf3_v3, node: r109u24n01, elapsed: '00:06:10', state: COMPLETED, script: tmp/foundry/foundry_v3_mpnn_rf3.sbatch, log: logs/foundry_mpnn_rf3_v3_13240261.out, content: 'MPNN x3 (2 backbones each), RF3 TESTSEQ x4 (crop template/none, crop+50, full+86), RF3 pipeline-test x3 (mature, met_extended, none)'}
+  - {job: 13244203, name: foundry_pinned_rf3_v4, node: r109u24n01, elapsed: '00:02:23', state: COMPLETED, script: tmp/foundry/foundry_v4_pinned_rf3.sbatch, log: logs/foundry_pinned_rf3_v4_13244203.out, content: 'MPNN on both_pins backbones, RF3 refold (receptor template only) of one MPNN sequence for 2 tip_pin and 1 both_pins backbone'}
+
+pending_user_decisions:
+  - id: foundry_weights_licence
+    question: May RFD3 and RF3 weights (files.ipd.uw.edu, no stated licence, upstream issue 399 unanswered) be used to produce designs and scores that enter the submission?
+    default_until_decided: exploratory/pilot use only; no RFD3-derived sequence in a submission slot; RF3 scores informational, not a ranking component
+    code_licence_is_clear: true

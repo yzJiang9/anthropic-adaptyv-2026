@@ -1,0 +1,88 @@
+# PROSPECTIVE CONFIRMATION of the post-hoc smoke observation: stage-1 tips with tip secondary structure fixed to "loop" and a local crop of 10 A (64 tips)
+# Hypothesis (a computational hypothesis, not a result): N-terminus-first tips are more frequent with a loop tip than with a helical tip in the local crop (smoke+pilot: loop 8/48, unspecified 13/112, helix 1/96)
+# Measurement that will confirm or refute it: N-first fraction and tip acceptance (Wilson) on fresh seeds; the arms share everything but the varied variable
+# Provenance: receptor coordinates of 6X18_active only (prepared crop, reference ligand chain absent); hotspot residues from regions.json; no ligand
+#   sequence or coordinates enter any input. Filter thresholds are native-relative screening conventions pending the control benchmark.
+recipe_id: smoke_confirm_loop_r10
+stage: smoke
+role: generation
+family: A_ext_peptide_25_39
+backend: boltzgen
+n_tasks_target: 4
+designs_per_task: 16
+seeds:
+  policy: sequential
+  base: 6600
+resources:
+  job_class: gpu_standard
+  time: 01:30:00
+  mem: 32G
+  cpus: 8
+inputs:
+  receptor_cif: data/processed/structures/6X18_active/receptor_only.cif
+  regions: data/processed/structures/6X18_active/regions.json
+  residue_map: data/processed/structures/6X18_active/residue_map.tsv
+  crop_json: data/processed/structures/6X18_active/crop.json
+prepare_command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate prepare-task --task-dir .'
+command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate run-task --task-dir .
+
+  '
+expected_outputs:
+- candidates.tsv
+- lineages.tsv
+- early_filter.tsv
+- task_result.json
+scheduling:
+  max_in_flight: 8
+  active: false
+  submit_mode: single
+description: 'PROSPECTIVE CONFIRMATION of the post-hoc smoke observation: stage-1 tips with tip secondary structure fixed to "loop" and a local crop of 10 A (64 tips)'
+hypothesis: 'N-terminus-first tips are more frequent with a loop tip than with a helical tip in the local crop (smoke+pilot: loop 8/48, unspecified 13/112, helix
+  1/96)'
+measurement: N-first fraction and tip acceptance (Wilson) on fresh seeds; the arms share everything but the varied variable
+params:
+  model_id: 6X18_active
+  crop: receptor_only
+  protocol: protein-anything
+  variant: staged_stage1
+  length:
+    choices:
+    - 10
+    - 12
+    - 14
+  tip:
+    k_choices:
+    - 8
+    ss_choices:
+    - loop
+    max_fraction: 1.0
+  anchor:
+    ss_choices:
+    - unspecified
+    len:
+    - 0
+    - 0
+  hotspots:
+    activation:
+      set: activation_core
+      tiers:
+      - measured_function
+      - observed_contact
+      n:
+      - 6
+      - 12
+    literature_text:
+      sets:
+      - deganutti_E364
+      p: 0.5
+  not_binding:
+    exterior_membrane: true
+  inverse_fold_num_sequences: 2
+  diffusion_batch_size: 8
+  budget: 10
+  early_filter:
+    overrides:
+      min_ecd_residues: 0
+  on_missing_filter: stop_after_design
+  refold_survivors: false
+  crop_radius_A: 10

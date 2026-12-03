@@ -1,0 +1,12 @@
+rank,candidate_id,method,molecule_class,length
+1,TF2-239e93fa07,rfd4p,protein,82
+2,TF2-d125812d2f,rfd4p,protein,73
+3,TF2-408ccc4f29,rfd4p,protein,99
+4,TF2-e31be6e282,rfd3-mpnn,protein,97
+5,TF2-7f88ee5758,rfd3-mpnn,protein,81
+6,TF2-ec715cf910,rfd3-mpnn,protein,70
+7,TF2-95826fa902,rfd3-mpnn,protein,98
+8,TF2-d6fad1d684,rfd3-mpnn,protein,70
+9,TF2-2c1e2ea022,rfd3-mpnn,protein,81
+10,TF2-ffff75b5cb,rfd3-mpnn,protein,97
+11,TF2-bea598b49f,rfd3-mpnn,protein,95

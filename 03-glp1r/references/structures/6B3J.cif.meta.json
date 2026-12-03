@@ -1,0 +1,19 @@
+{
+  "content_type": "chemical/x-cif",
+  "fetched_by": "glp1r_design.fetch_structures",
+  "final_url": "https://files.rcsb.org/download/6B3J.cif",
+  "http_status": 200,
+  "note": "RCSB mmCIF for 6B3J, saved untouched (never edited)",
+  "response_headers": {
+    "Content-Length": "228285",
+    "Content-Type": "chemical/x-cif",
+    "Date": "Tue, 13 Oct 2026 03:00:14 GMT",
+    "ETag": "\"3736931de5a5a6ebcbb1ec1f7837ebde-enc\"",
+    "Last-Modified": "Sun, 21 Sep 2025 23:46:46 GMT"
+  },
+  "retrieved_utc": "2026-10-13T03:00:14Z",
+  "saved_untouched": true,
+  "sha256": "dd9d0e5bf4457e6e79edb01d6bcae651dab75c465b7b017ba2150a25f06271df",
+  "size_bytes": 959248,
+  "source_url": "https://files.rcsb.org/download/6B3J.cif"
+}

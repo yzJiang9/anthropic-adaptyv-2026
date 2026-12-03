@@ -1,0 +1,84 @@
+{
+  "method": "Bio.Align.PairwiseAligner Bio.Align, mode=global, BLOSUM62, open_gap_score=-10.0 (first gapped residue), extend_gap_score=-0.5; gap of length n costs open+(n-1)*extend (EMBOSS-Needle-like defaults 10/0.5)",
+  "biopython_version": "1.88",
+  "score": 666.0,
+  "score_recomputed_independently": 666.0,
+  "n_optimal_alignments": 1,
+  "alignment_length": 157,
+  "aligned_pairs": 156,
+  "identical": 124,
+  "similar_blosum_gt0": 20,
+  "different_blosum_le0": 12,
+  "gap_columns": 1,
+  "gaps_in_human": 0,
+  "gaps_in_mouse": 1,
+  "identity_over_aligned_pairs": 0.7948717948717948,
+  "identity_over_human_length": 0.7898089171974523,
+  "identity_over_alignment_length": 0.7898089171974523,
+  "identity_over_mouse_length": 0.7948717948717948,
+  "similarity_over_aligned_pairs": 0.9230769230769231,
+  "page_claim": "79% identity (124 of 156 aligned residues)",
+  "page_claim_confirmed": true,
+  "gap": {
+    "column": 72,
+    "human_mature": 72,
+    "human_aa": "T",
+    "mouse_mature": null,
+    "mouse_aa": "-"
+  },
+  "gap_context": {
+    "human_block": "GQGCPSTHVLLTH",
+    "mouse_block": "GQGCPD-YVLLTH",
+    "first_alignment_column_of_block": 66,
+    "statement": "The single gap is in the mouse sequence opposite human mature T72 (UniProt P01375 148); all other 156 human residues pair 1:1 with the 156 mouse residues."
+  },
+  "alternative_single_gap_placements_scores": [
+    {
+      "unpaired_human_mature": 69,
+      "unpaired_human_aa": "C",
+      "score": 645.0,
+      "identical": 122
+    },
+    {
+      "unpaired_human_mature": 70,
+      "unpaired_human_aa": "P",
+      "score": 657.0,
+      "identical": 123
+    },
+    {
+      "unpaired_human_mature": 71,
+      "unpaired_human_aa": "S",
+      "score": 665.0,
+      "identical": 124
+    },
+    {
+      "unpaired_human_mature": 72,
+      "unpaired_human_aa": "T",
+      "score": 666.0,
+      "identical": 124
+    },
+    {
+      "unpaired_human_mature": 73,
+      "unpaired_human_aa": "H",
+      "score": 662.0,
+      "identical": 124
+    },
+    {
+      "unpaired_human_mature": 74,
+      "unpaired_human_aa": "V",
+      "score": 655.0,
+      "identical": 123
+    },
+    {
+      "unpaired_human_mature": 75,
+      "unpaired_human_aa": "L",
+      "score": 652.0,
+      "identical": 122
+    }
+  ],
+  "best_alternative_score": 666.0,
+  "mapping_rule_human_to_mouse": "mouse_mature = human_mature for human 1-71; human T72 has no mouse partner; mouse_mature = human_mature - 1 for human 73-157",
+  "mapping_rule_uniprot": "mouse_UniProt = human_UniProt + 3 for human mature 1-71; mouse_UniProt = human_UniProt + 2 for human mature 73-157",
+  "sensitivity_grid_all_same_as_primary": true,
+  "n_grid": 18
+}

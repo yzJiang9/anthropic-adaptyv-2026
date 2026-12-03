@@ -1,0 +1,4 @@
+species	pdb	ncs_oper_id	code	rotation_angle_deg	best_mapping	rmsd_A_to_B	rmsd_A_to_C	rmsd_B_to_A	rmsd_B_to_C	rmsd_C_to_A	rmsd_C_to_B
+human	1TNF	1	given	115.7621	A->B	1.3074	27.0089	28.5275	1.9733	2.5459	27.4708
+human	1TNF	2	given	123.7989	A->C	26.9763	0.9213	2.2899	26.8516	25.9044	2.2133
+human	1TNF	3	given	120.4147	C->A	1.6403	26.8593	27.452	1.311	1.2412	26.8283

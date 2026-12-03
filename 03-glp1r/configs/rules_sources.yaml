@@ -1,0 +1,344 @@
+# Sources snapshotted by `glp1r fetch rules` (module glp1r_design.fetch_rules) and compared by `glp1r audit rules`.
+#
+# Rules for this file
+#   * Every URL was DISCOVERED (link on a fetched page, the page's own sitemap/llms.txt index, or a search result for a third-party
+#     mirror); none was guessed. `discovered_from` says where. A source that cannot be fetched stays listed and is reported as a
+#     failure in fetch_report.json / reports/rules_audit.md (never silently dropped).
+#   * Plain HTTPS GET with the HTTP library's default client identity; no cookies, accounts, user identity, or browser impersonation.
+#     A bot-challenge page (e.g. Cloudflare) is recorded as a failure and is NOT circumvented.
+#   * `required: true` marks the organiser pages whose absence makes `glp1r audit rules` exit with code 4.
+#   * `primary: true` (exactly one) is the challenge page that requirement extraction parses.
+#   * Values under `defaults` are operational conventions (politeness / safety limits), not evidence-backed numbers.
+#
+# kinds: html | markdown | text | xml | pdf | pdb | json | dataset_csv (analysed in a temp file, only summary statistics are kept)
+
+version: 1
+
+defaults:
+  timeout_connect_s: 15      # convention
+  timeout_read_s: 60         # convention
+  retries: 2                 # convention: extra attempts after timeouts / HTTP 429 / 5xx; 4xx are not retried
+  delay_s: 0.5               # convention: pause between requests (politeness)
+  max_bytes: 31457280        # convention: 30 MiB cap per source; larger bodies are recorded as failures, not truncated
+  js_discovery: true         # fetch the page's script chunks once to verify the "Copy Markdown" template used to rebuild the FAQ text
+
+# FAQ-link bookkeeping: every link inside the challenge FAQ must be a snapshotted source (url or alias) or be listed here.
+excluded_links:
+  - url_prefix: "https://join.slack.com/"
+    reason: "invitation to a private Slack workspace; content is not public and no account is created"
+  - url_prefix: "https://github.com/oxpig/ANARCI"
+    reason: "antibody-numbering tool repository; relevant to nanobody/antibody classification only, not to GLP1R design rules"
+  - url_prefix: "https://github.com/anthropics/uplifting-biomolecular-modeling"
+    reason: "model-implementation code (tooling question handled by the backend tooling task, not a rules source)"
+  - url_prefix: "https://www.anthropic.com/research/"
+    reason: "Anthropic research blog posts (context for tools/prompts; contain no challenge rules)"
+  - url_prefix: "https://www-cdn.anthropic.com/e96b5807039a88168733d9687afe41dfbbd5de13.pdf"
+    reason: "20 MB technical report on optimised model implementations (tooling, not rules)"
+  - url_prefix: "https://huggingface.co/datasets/Anthropic/claude-protein-binder-design/"
+    reason: "dataset of earlier Claude designs (not a rules source)"
+  - url_prefix: "https://proteinbase.com/collections/gem-x-adaptyv-rbx1-binder-design-competition-submission-1-MrOsueW5Hi"
+    reason: "example submission collection from the RBX1 competition (not a rules source)"
+  - url_exact: "https://proteinbase.com"
+    reason: "site root (the Proteinbase account / sign-up page; no account is created)"
+
+# Early-warning terms counted on the challenge page and compared with the archived snapshot (see rules.DEFAULT_WATCH_TERMS;
+# a curated screening convention, not a grammar of rule changes).
+watch_terms: null   # null = use rules.DEFAULT_WATCH_TERMS
+
+sources:
+  # ------------------------------------------------------------------------------------------- organiser pages (Proteinbase)
+  - name: proteinbase_challenge_glp1r
+    url: https://proteinbase.com/competitions/anthropic-adaptyv-2026/challenges/glp1r
+    purpose: "Challenge 03 page: target, assay construct, objectives, submission requirements and the 20-item FAQ (primary rules source)"
+    kind: html
+    required: true
+    primary: true
+    discovered_from: "campaign reference list"
+
+  - name: proteinbase_competition_main
+    url: https://proteinbase.com/competitions/anthropic-adaptyv-2026
+    purpose: "Competition page: list of challenges (3 announced, 2 not yet), track definitions, schedule, competition-level FAQ"
+    kind: html
+    required: true
+    discovered_from: "link 'Anthropic x Adaptyv Competition' on the challenge page"
+    aliases: ["https://proteinbase.com/competitions/anthropic-adaptyv-2026#challenges"]
+
+  - name: proteinbase_competition_terms
+    url: https://proteinbase.com/competitions/anthropic-adaptyv-2026/terms
+    purpose: "Official Competition Terms (eligibility, tracks, testing numbers, biosecurity screening, publication / ODC-BY, IP)"
+    kind: html
+    required: true
+    discovered_from: "FAQ 16 link 'Official Competition Terms' on the challenge page; footer link on the competition page"
+
+  - name: proteinbase_competitions_index
+    url: https://proteinbase.com/competitions
+    purpose: "List of all Proteinbase competitions (finds new/other competitions); counters on it move daily"
+    kind: html
+    volatile: true
+    discovered_from: "top navigation 'Competitions' of every Proteinbase page"
+
+  - name: proteinbase_challenge_egfr
+    url: https://proteinbase.com/competitions/anthropic-adaptyv-2026/challenges/egfr
+    purpose: "Challenge 01 page: comparison of submission format / FAQ / molecule_class values with Challenge 03"
+    kind: html
+    discovered_from: "link on the competition page (challenge list)"
+
+  - name: proteinbase_challenge_tnf_alpha
+    url: https://proteinbase.com/competitions/anthropic-adaptyv-2026/challenges/tnf-alpha
+    purpose: "Challenge 02 page: comparison of submission format / FAQ / molecule_class values with Challenge 03"
+    kind: html
+    discovered_from: "link on the competition page (challenge list)"
+
+  - name: proteinbase_competition_rbx1
+    url: https://proteinbase.com/competitions/gem-adaptyv-rbx1
+    purpose: "Earlier Adaptyv competition (RBX1): earlier submission rules (<=250 aa, edit-distance novelty rule) for comparison"
+    kind: html
+    discovered_from: "competitions index page"
+
+  - name: proteinbase_competition_nipah
+    url: https://proteinbase.com/competitions/adaptyv-nipah-competition
+    purpose: "Earlier Adaptyv competition (Nipah): earlier selection/validation workflow for comparison"
+    kind: html
+    discovered_from: "competitions index page"
+
+  - name: proteinbase_competition_egfr_round2
+    url: https://proteinbase.com/competitions/adaptyv-egfr-binder2
+    purpose: "Earlier Adaptyv competition (EGFR round 2) for comparison"
+    kind: html
+    discovered_from: "competitions index page"
+
+  - name: proteinbase_submit_round3
+    url: https://proteinbase.com/competitions/anthropic-adaptyv-2026/rounds/3/submit
+    purpose: "Submission form of Challenge 03 (needs a Proteinbase login; recorded to document that its fields are NOT readable anonymously)"
+    kind: html
+    expect: login_required
+    discovered_from: "'Submit designs' link on the challenge page"
+
+  - name: proteinbase_challenge_structure_viewer_pdb
+    url: https://proteinbase.com/structures/94d497a2f2538c727a35284124aec660/human.pdb
+    purpose: "Structure shown in the challenge page viewer (organiser-trimmed 6X18: chains R and P). REFERENCE ONLY: it contains the known GLP-1 peptide, so it must never enter a generation input"
+    kind: pdb
+    discovered_from: "RSC props of the challenge page (targets[0].structure.url)"
+
+  - name: proteinbase_download_page
+    url: https://proteinbase.com/download
+    purpose: "Schema and licence of the public Proteinbase dataset (sequence / evaluations columns)"
+    kind: html
+    discovered_from: "top navigation 'Download' of every Proteinbase page"
+
+  - name: proteinbase_sitemap
+    url: https://proteinbase.com/sitemap.xml
+    purpose: "Discovery index: new competition/challenge pages would appear here (robots.txt points to it)"
+    kind: xml
+    volatile: true
+    discovered_from: "https://proteinbase.com/robots.txt (Sitemap: line)"
+
+  # ------------------------------------------------------------------------------------------- Adaptyv blog / service pages
+  - name: adaptyv_blog_novelty
+    url: https://www.adaptyvbio.com/blog/novelty
+    purpose: "Novelty annotation scale (1-4) cited by FAQ 8; sequence and structure thresholds"
+    kind: html
+    discovered_from: "FAQ 8 link 'latest blog post on novelty'"
+
+  - name: adaptyv_blog_index
+    url: https://www.adaptyvbio.com/blog
+    purpose: "Blog index: detects new posts about the competition, expression or GPCR assays"
+    kind: html
+    volatile: true
+    discovered_from: "FAQ 19 link 'Adaptyv's blog'"
+
+  - name: adaptyv_blog_anthropic_case_study
+    url: https://www.adaptyvbio.com/blog/anthropic-1
+    purpose: "Adaptyv's description of its sequence -> DNA -> cell-free expression -> measurement pipeline (Aug 2026 case study)"
+    kind: html
+    discovered_from: "blog index page"
+
+  - name: adaptyv_services_binding
+    url: https://www.adaptyvbio.com/services/binding
+    purpose: "Binding service page with FAQ (which side is immobilised, tags/linkers added, expression system)"
+    kind: html
+    discovered_from: "navigation of adaptyvbio.com blog pages"
+
+  - name: adaptyv_services_expression
+    url: https://www.adaptyvbio.com/services/expression
+    purpose: "Expression service page (protein types, yield statements)"
+    kind: html
+    discovered_from: "navigation of adaptyvbio.com blog pages"
+
+  - name: adaptyv_terms
+    url: https://www.adaptyvbio.com/terms
+    purpose: "Adaptyv Terms & Conditions, incorporated by reference into the Official Competition Terms"
+    kind: html
+    discovered_from: "Official Competition Terms preamble"
+
+  # ------------------------------------------------------------------------------------------- Adaptyv documentation (Mintlify)
+  - name: adaptyv_docs_llms_txt
+    url: https://docs.adaptyvbio.com/llms.txt
+    purpose: "Index of all documentation pages (the page list the .md sources below were taken from)"
+    kind: text
+    volatile: true
+    discovered_from: "HTTP Link header (rel=llms-txt) of https://docs.adaptyvbio.com"
+
+  - name: adaptyv_docs_llms_full
+    url: https://docs.adaptyvbio.com/llms-full.txt
+    purpose: "All documentation pages in one file (for completeness checks and grep)"
+    kind: text
+    discovered_from: "HTTP Link header (rel=llms-full-txt) of https://docs.adaptyvbio.com"
+
+  - name: adaptyv_doc_construct_tag_design
+    url: https://docs.adaptyvbio.com/wiki/technologies/construct-tag-design.md
+    purpose: "Standard tag construct appended to every binder (sequence, C-terminal default, N-terminal on request, Strep-Tactin capture)"
+    kind: markdown
+    discovered_from: "docs llms.txt index"
+
+  - name: adaptyv_doc_supported_formats
+    url: https://docs.adaptyvbio.com/docs/experiment-setup/supported-protein-formats.md
+    purpose: "Supported formats, length range (8-700 aa), peptides, expression systems"
+    kind: markdown
+    discovered_from: "docs llms.txt index"
+
+  - name: adaptyv_doc_cell_free_expression
+    url: https://docs.adaptyvbio.com/wiki/technologies/cell-free-protein-expression.md
+    purpose: "Cell-free (PURE-type) system, DNA template design, non-canonical residues, disulfides, yields"
+    kind: markdown
+    discovered_from: "docs llms.txt index"
+
+  - name: adaptyv_doc_expression
+    url: https://docs.adaptyvbio.com/docs/experiment-types/expression.md
+    purpose: "Expression assay (split-GFP calls) and the size-limit FAQ (short peptides limited by yield)"
+    kind: markdown
+    discovered_from: "docs llms.txt index"
+
+  - name: adaptyv_doc_binding
+    url: https://docs.adaptyvbio.com/docs/experiment-types/binding.md
+    purpose: "Binding screening / characterisation modes and labels"
+    kind: markdown
+    discovered_from: "docs llms.txt index"
+
+  - name: adaptyv_doc_bli_methods
+    url: https://docs.adaptyvbio.com/wiki/methods/bli-methods.md
+    purpose: "Standard BLI methods: DNA construct assembly, expression, capture step, buffer, concentration series"
+    kind: markdown
+    discovered_from: "docs llms.txt index"
+
+  - name: adaptyv_doc_bli
+    url: https://docs.adaptyvbio.com/wiki/technologies/BLI.md
+    purpose: "BLI overview (designed protein immobilised via Twin-Strep tag, target as analyte)"
+    kind: markdown
+    discovered_from: "docs llms.txt index"
+
+  - name: adaptyv_doc_spr_methods
+    url: https://docs.adaptyvbio.com/wiki/methods/spr-methods.md
+    purpose: "Standard SPR methods (Carterra LSA XT)"
+    kind: markdown
+    discovered_from: "docs llms.txt index"
+
+  - name: adaptyv_doc_split_gfp
+    url: https://docs.adaptyvbio.com/wiki/technologies/split-GFP.md
+    purpose: "Split-GFP11 quantification tag, tag is not cleaved before binding"
+    kind: markdown
+    discovered_from: "docs llms.txt index"
+
+  - name: adaptyv_doc_affinity_tag_purification
+    url: https://docs.adaptyvbio.com/wiki/technologies/affinity-tag-purification.md
+    purpose: "Tag positioning policy (C-terminal default for ~90% of proteins, N-terminal on request)"
+    kind: markdown
+    discovered_from: "docs llms.txt index"
+
+  - name: adaptyv_doc_target_proteins
+    url: https://docs.adaptyvbio.com/docs/experiment-setup/target-proteins.md
+    purpose: "Target requirements, membrane proteins (detergents/nanodiscs need feasibility testing), 'we do not run cell-based assays'"
+    kind: markdown
+    discovered_from: "docs llms.txt index"
+
+  - name: adaptyv_doc_faq
+    url: https://docs.adaptyvbio.com/docs/faq/overview.md
+    purpose: "Adaptyv FAQ: membrane receptors, formats, glycosylation, controls"
+    kind: markdown
+    discovered_from: "docs llms.txt index"
+
+  - name: adaptyv_doc_peptides
+    url: https://docs.adaptyvbio.com/wiki/proteins/peptides.md
+    purpose: "Peptide format page"
+    kind: markdown
+    discovered_from: "docs llms.txt index"
+
+  - name: adaptyv_doc_miniproteins
+    url: https://docs.adaptyvbio.com/wiki/proteins/miniproteins.md
+    purpose: "Miniprotein format page"
+    kind: markdown
+    discovered_from: "docs llms.txt index"
+
+  - name: adaptyv_doc_improve_expression
+    url: https://docs.adaptyvbio.com/guides/improve-protein-expression.md
+    purpose: "Sequence-level expression advice (unpaired cysteines, hydrophobic patches)"
+    kind: markdown
+    discovered_from: "docs llms.txt index"
+
+  - name: adaptyv_doc_binding_characterization
+    url: https://docs.adaptyvbio.com/guides/binding-characterization.md
+    purpose: "How the binding assay works; states the exact C-terminal tail ('Include all of it when you model the tagged construct')"
+    kind: markdown
+    discovered_from: "docs llms.txt index"
+
+  - name: adaptyv_docs_changelog
+    url: https://docs.adaptyvbio.com/changelog/changelog.md
+    purpose: "Documentation changelog (detects announced platform changes)"
+    kind: markdown
+    volatile: true
+    discovered_from: "docs llms.txt index"
+
+  # ------------------------------------------------------------------------------------------- receptor reagent
+  - name: sino_product_13944_h18h_dd
+    url: https://www.sinobiological.com/recombinant-proteins/human-glp1r-13944-h18h-dd
+    purpose: "Supplier product page of the binding reagent (datasheet, buffer, tags, mutation statement)"
+    kind: html
+    expect: cloudflare_challenge
+    discovered_from: "'Assay construct' link on the challenge page"
+
+  - name: labome_sino_13944_h18h_dd
+    url: https://www.labome.com/product/Sino-Biological/13944-H18H-DD.html
+    purpose: "THIRD-PARTY mirror of the supplier's catalogue entry (used only because the supplier page is bot-challenged); secondary evidence"
+    kind: html
+    discovered_from: "web search for the catalogue number (result list), 2026-10-13"
+
+  # ------------------------------------------------------------------------------------------- literature / primary evidence cited in reports
+  - name: biorxiv_egfr_competition_paper_full
+    url: https://www.biorxiv.org/content/10.1101/2025.04.17.648362v2.full
+    purpose: "Adaptyv EGFR competition post-analysis paper (FAQ 19): eligibility rules and affinity-characterisation workflow of earlier rounds"
+    kind: html
+    aliases: ["https://www.biorxiv.org/content/10.1101/2025.04.17.648362v2"]
+    discovered_from: "FAQ 19 link 'EGFR competition post-analysis paper' (full-text view of the same version)"
+
+  - name: anthropic_claude_protein_design_report_pdf
+    url: https://www-cdn.anthropic.com/30bf50e22a01388bb29bf077ee3f244531594b7a.pdf
+    purpose: "Anthropic technical report (FAQ 19) with the Adaptyv assay format used for 1,320 designs (design immobilised, target as analyte)"
+    kind: pdf
+    max_bytes: 16000000
+    evidence_only: true
+    discovered_from: "FAQ 19 link 'technical report' (Claude accelerates protein design)"
+
+  - name: pmc_pure_system_review
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10521753/
+    purpose: "Review 'Cell-Free PURE System: Evolution and Achievements': PURE component list (formyltransferase present; deformylase / aminopeptidase not listed)"
+    kind: html
+    evidence_only: true
+    discovered_from: "web search for PURE system initiation factors, 2026-10-13"
+
+  - name: pubmed_2684616_efetch
+    url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=2684616&retmode=xml
+    purpose: "PubMed record 2684616 (Suzuki et al. 1989), the N-terminal-boundary evidence cited in the plan and the campaign brief"
+    kind: xml
+    evidence_only: true
+    discovered_from: "PubMed id 2684616 is linked in docs/challenge_03_design_plan.md; fetched through the documented public NCBI E-utilities efetch endpoint (machine-readable form of https://pubmed.ncbi.nlm.nih.gov/2684616/)"
+
+  # ------------------------------------------------------------------------------------------- public dataset (summary statistics only)
+  - name: proteinbase_dataset_csv
+    url: https://storage.proteinbase.com/proteinbase_latest.csv
+    purpose: "Public Proteinbase table (sequence, evaluations): expression calls / initial-residue statistics by length; the CSV itself is NOT kept"
+    kind: dataset_csv
+    enabled: false          # opt in with `glp1r fetch rules --dataset-stats` (46 MB download)
+    max_bytes: 209715200
+    volatile: true
+    evidence_only: true
+    discovered_from: "'Download Full Dataset (CSV)' link on https://proteinbase.com/download"

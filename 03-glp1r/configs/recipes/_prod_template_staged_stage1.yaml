@@ -1,0 +1,88 @@
+# PRODUCTION TEMPLATE stage 1 of the staged variant (local receptor crop around the activation hotspots, 10-14 aa tips, tip-mode early filter), unbounded
+# Hypothesis (a computational hypothesis, not a result): tips with the N-terminus in the pocket are a rare (few percent) outcome that scales with independent sampling
+# Measurement that will confirm or refute it: tip acceptance by reason (Wilson); accepted tips feed `glp1r generate stage2-recipe --stage prod`
+# Provenance: receptor coordinates of 6X18_active only (prepared crop, reference ligand chain absent); hotspot residues from regions.json; no ligand
+#   sequence or coordinates enter any input. Filter thresholds are native-relative screening conventions pending the control benchmark.
+recipe_id: prod_template_staged_stage1
+stage: prod
+role: generation
+family: A_ext_peptide_25_39
+backend: boltzgen
+n_tasks_target: null
+designs_per_task: 32
+seeds:
+  policy: hash
+  base: 8000
+resources:
+  job_class: gpu_standard
+  time: 02:00:00
+  mem: 32G
+  cpus: 8
+inputs:
+  receptor_cif: data/processed/structures/6X18_active/receptor_only.cif
+  regions: data/processed/structures/6X18_active/regions.json
+  residue_map: data/processed/structures/6X18_active/residue_map.tsv
+  crop_json: data/processed/structures/6X18_active/crop.json
+prepare_command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate prepare-task --task-dir .'
+command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate run-task --task-dir .
+
+  '
+expected_outputs:
+- candidates.tsv
+- lineages.tsv
+- early_filter.tsv
+- task_result.json
+scheduling:
+  max_in_flight: 12
+  active: false
+  submit_mode: single
+description: PRODUCTION TEMPLATE stage 1 of the staged variant (local receptor crop around the activation hotspots, 10-14 aa tips, tip-mode early filter), unbounded
+hypothesis: tips with the N-terminus in the pocket are a rare (few percent) outcome that scales with independent sampling
+measurement: tip acceptance by reason (Wilson); accepted tips feed `glp1r generate stage2-recipe --stage prod`
+params:
+  model_id: 6X18_active
+  crop: receptor_only
+  protocol: protein-anything
+  variant: staged_stage1
+  length:
+    choices:
+    - 10
+    - 12
+    - 14
+  tip:
+    k_choices:
+    - 8
+    ss_choices:
+    - loop
+    - unspecified
+    max_fraction: 1.0
+  anchor:
+    ss_choices:
+    - unspecified
+    len:
+    - 0
+    - 0
+  hotspots:
+    activation:
+      set: activation_core
+      tiers:
+      - measured_function
+      - observed_contact
+      n:
+      - 6
+      - 12
+    literature_text:
+      sets:
+      - deganutti_E364
+      p: 0.5
+  not_binding:
+    exterior_membrane: true
+  inverse_fold_num_sequences: 2
+  diffusion_batch_size: 8
+  budget: 10
+  early_filter:
+    overrides:
+      min_ecd_residues: 0
+  on_missing_filter: stop_after_design
+  crop_radius_A: 12
+  refold_survivors: false

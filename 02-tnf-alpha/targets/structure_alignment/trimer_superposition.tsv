@@ -1,0 +1,7 @@
+mapping	cyclic_permutation	n_CA	rmsd_CA_trimer	rmsd_chain1	rmsd_chain2	rmsd_chain3	selected
+human->mouse A->A,B->B,C->C	true	444	1.4791	1.296	1.3055	1.7832	false
+human->mouse A->A,B->C,C->B	false	444	21.8807	21.1564	30.139	8.9636	false
+human->mouse A->B,B->A,C->C	false	444	21.8886	17.3513	30.8685	13.5423	false
+human->mouse A->B,B->C,C->A	true	444	1.4609	1.6283	1.5105	1.2122	false
+human->mouse A->C,B->A,C->B	true	444	1.4555	1.7921	0.985	1.4742	true
+human->mouse A->C,B->B,C->A	false	444	21.9306	19.5641	30.7015	10.8404	false

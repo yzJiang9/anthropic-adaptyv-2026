@@ -1,0 +1,14 @@
+# Plan addendum 2 (mouse track). Written before any factor result existed (only the first Boltz prediction of B0_s1 had finished). Adds descriptive categories only;
+# the pre-registered improvement rule of plan.yaml is NOT relaxed.
+classification_additions:
+  MIXED:
+    definition: >
+      R_f >= R_0 + 1 AND FP_f > FP_0 AND (R_f - R_0)/3 >= 2 * (FP_f - FP_0)/9 AND AUC_f >= AUC_0 AND human-control shift <= +0.10.
+      Reported as 'MIXED (not an improvement by the pre-registered rule)': the recovery-rate gain is at least twice the false-positive-rate increase, so the rise in false positives is
+      not 'comparable' in the task owner's wording, but plan.yaml demands no rise at all. Such a factor is a candidate for confirmation, nothing more.
+  seed_range_for_AF2: >
+    AF2 dropout is off and there is no MSA/sampling, so a seed may be inert. A0_s1 (seed 1) tests this. If AF2 seeds are inert, the AF2 'baseline range' is the model-to-model
+    difference (models 1,2 vs models 3-5 pooled in A5_pool5), and confirmation of an AF2 factor uses models 3-5 of the same factor setting.
+descriptive_extras_allowed: >
+  species pose agreement (binder CA RMSD between the mouse and the human prediction of the same sequence after C3-aware target superposition, mouse renumbered to human numbering),
+  mouse-human Spearman rho over the 14 sequences, and the label-informativeness sensitivity analysis. They are reported, they never decide a protocol.

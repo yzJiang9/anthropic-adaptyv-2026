@@ -1,0 +1,112 @@
+# x2model PRODUCTION candidate: stage-2 extension of 96 frozen unextended production tips (view x2m_6x18_prod_t96, one task per tip) with a spatially compact ECD/ECL1 anchor patch (~0.15 GPU-h per task, ~14 GPU-h in total)
+# Hypothesis (a computational hypothesis, not a result): a compact anchor patch (anchor_core, mode cluster) keeps the stage-2 productivity of the production anchor spec (smoke: 78.1% vs 69.9% of samples, 15/16 productive tips in both arms) and moves the extension of the SAME tip by more than the within-arm sampling spread (80% of 15 tips, one-sided sign test p = 0.018, not corrected for the four contrasts), adding independent productive roots (production so far: 21)
+# Measurement that will confirm or refute it: stage-2 acceptance per tip (root) and per sample, roots with >= 1 pass, pose/backbone clusters per root and new clusters against the production representatives, Boltz-2 receptor-template-only triage in the principal stratum; chains of one tip are NOT independent lineages
+# Provenance: generation inputs are receptor coordinates of the NAMED receptor model only (prepared crop, reference ligand chain absent) and, for stage 2, campaign-generated stage-1 tips of the frozen view
+#   (parents recorded in optimization_steps); hotspot residues come from that model's regions.json; no known-ligand sequence or coordinate enters any input. Acceptance = the frozen early filter
+#   (configs/geometry.yaml early_filter, native-relative to the named model) per independent lineage; never evidence of binding or activation.
+# INACTIVE: written by the x2model experimenter on the basis of the predeclared scale-up rule (reports/genexp_x2model_data/x2model_decisions.tsv); the integrator/coordinator decides activation (stage gate: `campaign decide`).
+recipe_id: prod_x2model_s2_clust
+stage: prod
+role: generation
+family: A_ext_peptide_40_50
+backend: boltzgen
+n_tasks_target: 96
+designs_per_task: 16
+seeds:
+  policy: hash
+  base: 541200
+resources:
+  job_class: gpu_standard
+  time: 02:00:00
+  mem: 24G
+  cpus: 4
+  option: lab_rtx3090
+  exclude_nodes:
+  - r103u13n01
+  - r106u37n01
+inputs:
+  receptor_cif: data/processed/structures/6X18_active/design_crop.cif
+  regions: data/processed/structures/6X18_active/regions.json
+  residue_map: data/processed/structures/6X18_active/residue_map.tsv
+  crop_json: data/processed/structures/6X18_active/crop.json
+prepare_command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate prepare-task --task-dir .'
+command: '{{ root }}/envs/analysis/bin/python -m glp1r_design.generate run-task --task-dir .
+
+  '
+expected_outputs:
+- candidates.tsv
+- lineages.tsv
+- early_filter.tsv
+- task_result.json
+scheduling:
+  max_in_flight: 8
+  active: false
+  submit_mode: single
+description: 'x2model PRODUCTION candidate: stage-2 extension of 96 frozen unextended production tips (view x2m_6x18_prod_t96, one task per tip) with a spatially
+  compact ECD/ECL1 anchor patch (~0.15 GPU-h per task, ~14 GPU-h in total)'
+hypothesis: 'a compact anchor patch (anchor_core, mode cluster) keeps the stage-2 productivity of the production anchor spec (smoke: 78.1% vs 69.9% of samples, 15/16
+  productive tips in both arms) and moves the extension of the SAME tip by more than the within-arm sampling spread (80% of 15 tips, one-sided sign test p = 0.018,
+  not corrected for the four contrasts), adding independent productive roots (production so far: 21)'
+measurement: stage-2 acceptance per tip (root) and per sample, roots with >= 1 pass, pose/backbone clusters per root and new clusters against the production representatives,
+  Boltz-2 receptor-template-only triage in the principal stratum; chains of one tip are NOT independent lineages
+params:
+  model_id: 6X18_active
+  crop: design_crop
+  protocol: protein-anything
+  variant: staged_stage2
+  length:
+    choices:
+    - 12
+  tip:
+    k_choices:
+    - 8
+    ss_choices:
+    - unspecified
+  anchor:
+    ss_choices:
+    - unspecified
+    - helix
+    len:
+    - 8
+    - 12
+  hotspots:
+    anchor:
+      set: anchor_core
+      tiers:
+      - measured_function
+      - observed_contact
+      n:
+      - 4
+      - 8
+      mode: cluster
+  not_binding:
+    exterior_membrane: true
+  inverse_fold_num_sequences: 2
+  diffusion_batch_size: 8
+  budget: 10
+  early_filter:
+    overrides: {}
+  on_missing_filter: stop_after_design
+  stage2:
+    parent_run: _x2model_views/x2m_6x18_prod_t96
+    extension_len:
+      choices:
+      - 30
+      - 32
+      - 34
+      - 36
+    extension_ss_choices:
+    - unspecified
+    - helix
+x_x2model:
+  smoke_arm: smoke_x2model_s2_a_clust
+  view: x2m_6x18_prod_t96
+  view_rule: reports/genexp_x2model_data/select_tips.py (containment >= 0.95 [post hoc predictor, 19/26 vs 2/31 productive tips in the inventory], 1 tip per tip cluster
+    and per draw, hash order salt prod96v1, quota 32/32/32 by length 10/12/14, excludes tips of the autopilot views and earlier x2model views)
+  decision_table: reports/genexp_x2model_data/x2model_decisions.tsv
+  rule: predeclared_criteria.json scale_up_rule (i, ii, iii, iv met)
+  caveats:
+  - 'evidence that the anchor patch diversifies is weak: no gain in pose/backbone cluster richness per tip (paired Wilcoxon p = 0.85 / 0.55), 8.5% new pose clusters
+    against the production representatives'
+  - tips with containment >= 0.95 are not representative of all tips (absolute stage-2 acceptance is higher than for the whole pool)
+  - 'the autopilot may select some of these tips later: the view excludes tips frozen in the autopilot views at creation time (2026-10-14T19:14Z) only'

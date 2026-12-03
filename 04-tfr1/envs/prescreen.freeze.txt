@@ -1,0 +1,9 @@
+antpack==0.3.8.6.2
+biopython==1.88
+click==8.5.0
+loguru==0.7.3
+numpy==2.5.4
+pandas==3.0.6
+python-dateutil==2.9.0.post0
+six==1.17.0
+-e git+https://github.com/adaptyvbio/binder-prescreen.git@1443ea1b7460b1fcbdcaefa564de290373694f29#egg=tnfa_prescreen
